@@ -211,6 +211,201 @@ void* __mldr_main_stack_top = NULL;
 static int kernel_major = -1;
 static int kernel_minor = -1;
 
+#ifdef __x86_64__
+// x86Sim: the iOS simulator's dyld shared cache. dyld_sim maps it privately with MAP_FIXED at the addresses the cache
+// was built for (x86_64: SHARED_REGION_BASE_X86_64 0x7FF800000000, 6 subcaches, 24 GB, no slide info), so it can't
+// move and every process maps the same file pages at the same addresses (clean pages stay shared in the page cache).
+// On macOS that range is the shared region and nothing else lives there; on Linux it is where the kernel puts a
+// randomized stack and the top-down mmap area. Reserve it (PROT_NONE, no commit) before anything is loaded so later
+// mmaps avoid it and dyld_sim's MAP_FIXED mappings replace the reservation. Only for processes that are given a cache
+// (DYLD_SHARED_CACHE_DIR). If the range is taken (about half the time with Linux stack ASLR), re-exec once with
+// ADDR_NO_RANDOMIZE: the stack is then just below TASK_SIZE, above the range, and children inherit the personality.
+// If it still can't be reserved, hide DYLD_SHARED_CACHE_DIR so dyld_sim runs without the cache instead of mapping
+// over live memory.
+#define SIM_SHARED_REGION_BASE 0x7FF800000000ULL
+#define SIM_SHARED_REGION_SIZE 0x600000000ULL
+
+static void reserve_sim_shared_region(char** argv, char** envp)
+{
+	static const char var[] = "DYLD_SHARED_CACHE_DIR=";
+	char* found = NULL;
+	for (char** e = envp; *e != NULL; ++e) {
+		if (strncmp(*e, var, sizeof(var) - 1) == 0) {
+			found = *e;
+			break;
+		}
+	}
+	if (found == NULL || getenv("X86SIM_NO_SHARED_REGION") != NULL)
+		return;
+
+	void* p = mmap((void*) SIM_SHARED_REGION_BASE, SIM_SHARED_REGION_SIZE, PROT_NONE,
+		MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE | MAP_FIXED_NOREPLACE, -1, 0);
+	if (p == (void*) SIM_SHARED_REGION_BASE)
+		return;
+	if (p != MAP_FAILED)
+		munmap(p, SIM_SHARED_REGION_SIZE); // a kernel without MAP_FIXED_NOREPLACE placed it elsewhere
+
+	int pers = personality(0xffffffff);
+	if (pers != -1 && !(pers & ADDR_NO_RANDOMIZE) && personality(pers | ADDR_NO_RANDOMIZE) != -1) {
+		execve("/proc/self/exe", argv, envp);
+		personality(pers);
+	}
+
+	fprintf(stderr, "mldr: shared region %#llx-%#llx is in use; running without the dyld shared cache\n",
+		SIM_SHARED_REGION_BASE, SIM_SHARED_REGION_BASE + SIM_SHARED_REGION_SIZE);
+	found[0] = '_'; // "_YLD_SHARED_CACHE_DIR": dyld_sim doesn't see it, children don't either
+}
+#endif
+
+#ifdef __x86_64__
+// x86Sim (arm64 plan, stage 1): Apple's arm64-only iOS-simulator binaries (iOS 27 runtime) run under a JIT. For an
+// arm64 program (runs_as_arm64: arm64-only, or universal in an arm64-only simulator runtime), mldr re-executes itself
+// on host/arm64host (an x86_64 macOS program installed next to mldr), which starts like any Darling process and then
+// runs the arm64 program in libarm64jit.so (dynarmic). DYLD_* variables are renamed X86SIM_A64_DYLD_* so Darling's
+// dyld doesn't act on them; libarm64jit gives them back to dyld_sim.
+// X86SIM_A64_EXE is the arm64 program (Darwin path); libsystem_kernel keys simulator behaviour on it.
+#define X86SIM_A64_SYSTEM_ROOT "/Volumes/SystemRoot"
+
+// The first bytes of a file (enough for mldr_fat_select) and its size; 0 bytes if it cannot be read.
+static size_t read_head(const char* path, uint8_t* buf, size_t len, uint64_t* size)
+{
+	struct stat st;
+	int fd = open(path, O_RDONLY | O_CLOEXEC);
+	*size = 0;
+	if (fd < 0)
+		return 0;
+	ssize_t n = fstat(fd, &st) == 0 ? pread(fd, buf, len, 0) : -1;
+	close(fd);
+	if (n <= 0)
+		return 0;
+	*size = (uint64_t) st.st_size;
+	return (size_t) n;
+}
+
+// Whether to run the program under the arm64 translator: an arm64-only Mach-O, or a universal one with an x86_64
+// slice too in a simulator process whose runtime is arm64-only (mldr_runs_as_arm64). DYLD_ROOT_PATH (a Darwin path;
+// X86SIM_A64_DYLD_ROOT_PATH where an arm64 parent's environment was passed on as is) marks a simulator process.
+static bool runs_as_arm64(const char* path, char** envp, const struct load_results* lr)
+{
+	static uint8_t exe[MLDR_FAT_MAX_HEADER], dyld_sim[MLDR_FAT_MAX_HEADER];
+	static char dyld_sim_path[8192];
+	uint64_t exe_size, dyld_sim_size = 0;
+	size_t exe_len = read_head(path, exe, sizeof(exe), &exe_size), dyld_sim_len = 0;
+	const char* root = NULL;
+
+	if (exe_len < 8)
+		return false;
+	for (char** e = envp; *e != NULL; ++e) {
+		if (strncmp(*e, "DYLD_ROOT_PATH=", sizeof("DYLD_ROOT_PATH=") - 1) == 0)
+			root = *e + sizeof("DYLD_ROOT_PATH=") - 1;
+		else if (root == NULL && strncmp(*e, "X86SIM_A64_DYLD_ROOT_PATH=", sizeof("X86SIM_A64_DYLD_ROOT_PATH=") - 1) == 0)
+			root = *e + sizeof("X86SIM_A64_DYLD_ROOT_PATH=") - 1;
+	}
+	if (root != NULL && *root != '\0') {
+		// the runtime's dyld_sim as a Linux path (as arm64_host_setup maps X86SIM_A64_EXE)
+		if (strncmp(root, X86SIM_A64_SYSTEM_ROOT "/", sizeof(X86SIM_A64_SYSTEM_ROOT)) == 0)
+			snprintf(dyld_sim_path, sizeof(dyld_sim_path), "%s/usr/lib/dyld_sim", root + sizeof(X86SIM_A64_SYSTEM_ROOT) - 1);
+		else
+			snprintf(dyld_sim_path, sizeof(dyld_sim_path), "%s%s/usr/lib/dyld_sim", lr->root_path ? lr->root_path : "", root);
+		dyld_sim_len = read_head(dyld_sim_path, dyld_sim, sizeof(dyld_sim), &dyld_sim_size);
+	}
+	return mldr_runs_as_arm64(exe, exe_len, exe_size, lr->bprefs, root != NULL && *root != '\0',
+		dyld_sim_len ? dyld_sim : NULL, dyld_sim_len, dyld_sim_size);
+}
+
+static void arm64_reexec(const char* filename, char** argv, char** envp, struct load_results* lr)
+{
+	static char self[4096], host[4200], jit[4200], darwin_path[8192];
+	if (!runs_as_arm64(filename, envp, lr))
+		return;
+	ssize_t len = readlink("/proc/self/exe", self, sizeof(self) - 1);
+	if (len <= 0) {
+		fprintf(stderr, "mldr: cannot find myself\n");
+		exit(1);
+	}
+	self[len] = '\0';
+	char* slash = strrchr(self, '/');
+	*slash = '\0';
+	snprintf(host, sizeof(host), "%s/arm64host", self);
+	snprintf(jit, sizeof(jit), "%s/libarm64jit.so", self);
+	*slash = '/';
+	if (access(host, R_OK) != 0 || access(jit, R_OK) != 0) {
+		fprintf(stderr, "mldr: %s is an arm64 binary and the arm64 runtime (%s, %s) is not installed\n", filename, host, jit);
+		exit(1);
+	}
+
+	// The program's path as Darwin processes see it (as setup_stack64 computes executable_path)
+	if (lr->root_path && strncmp(filename, lr->root_path, lr->root_path_length) == 0)
+		snprintf(darwin_path, sizeof(darwin_path), "%s", filename + lr->root_path_length);
+	else if (lr->root_path)
+		snprintf(darwin_path, sizeof(darwin_path), X86SIM_A64_SYSTEM_ROOT "%s", filename);
+	else
+		snprintf(darwin_path, sizeof(darwin_path), "%s", filename);
+
+	size_t envc = 0;
+	while (envp[envc])
+		envc++;
+	char** nenv = malloc((envc + 3) * sizeof(char*));
+	size_t k = 0;
+	for (size_t i = 0; i < envc; i++) {
+		if (strncmp(envp[i], "X86SIM_A64_EXE=", sizeof("X86SIM_A64_EXE=") - 1) == 0 || strncmp(envp[i], "X86SIM_A64_JIT=", sizeof("X86SIM_A64_JIT=") - 1) == 0)
+			continue;
+		if (strncmp(envp[i], "DYLD_", 5) == 0) {
+			char* r = malloc(strlen(envp[i]) + sizeof("X86SIM_A64_"));
+			strcpy(r, "X86SIM_A64_");
+			strcat(r, envp[i]);
+			nenv[k++] = r;
+		} else
+			nenv[k++] = envp[i];
+	}
+	nenv[k] = malloc(strlen(darwin_path) + sizeof("X86SIM_A64_EXE="));
+	strcpy(nenv[k], "X86SIM_A64_EXE=");
+	strcat(nenv[k++], darwin_path);
+	nenv[k] = malloc(strlen(jit) + sizeof("X86SIM_A64_JIT="));
+	strcpy(nenv[k], "X86SIM_A64_JIT=");
+	strcat(nenv[k++], jit);
+	nenv[k] = NULL;
+
+	// argv[1..] are the program's argv in both invocation forms ("mldr!file argv0 ..." and "mldr file ...")
+	size_t argc = 0;
+	while (argv[argc])
+		argc++;
+	char** nargv = malloc((argc + 2) * sizeof(char*));
+	nargv[0] = malloc(strlen(self) + strlen(host) + 2);
+	sprintf(nargv[0], "%s!%s", self, host);
+	for (size_t i = 1; i < argc; i++)
+		nargv[i] = argv[i];
+	if (argc < 2) {
+		nargv[1] = (char*) filename;
+		argc = 2;
+	}
+	nargv[argc] = NULL;
+	execve("/proc/self/exe", nargv, nenv);
+	fprintf(stderr, "mldr: cannot re-execute for %s: %s\n", filename, strerror(errno));
+	exit(1);
+}
+
+// In the re-executed arm64host: keep the arm64 shared cache's fixed range (0x1C0000000, 4 GB) free for dyld_sim, and
+// tell darlingserver the arm64 program is the executable (proc_pidpath, the process's platform).
+static const char* arm64_host_setup(struct load_results* lr)
+{
+	static char linux_path[8192];
+	const char* exe = getenv("X86SIM_A64_EXE");
+	if (exe == NULL)
+		return NULL;
+	mmap((void*) 0x1C0000000ULL, 0x100000000ULL, PROT_NONE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE | MAP_FIXED_NOREPLACE, -1, 0);
+	// the re-exec through /proc/self/exe named the Linux task "exe" (launchd's logs, proc_name): use the program's name
+	const char* base = strrchr(exe, '/');
+	prctl(PR_SET_NAME, base ? base + 1 : exe, 0, 0, 0);
+	if (strncmp(exe, X86SIM_A64_SYSTEM_ROOT "/", sizeof(X86SIM_A64_SYSTEM_ROOT)) == 0)
+		snprintf(linux_path, sizeof(linux_path), "%s", exe + sizeof(X86SIM_A64_SYSTEM_ROOT) - 1);
+	else if (lr->root_path)
+		snprintf(linux_path, sizeof(linux_path), "%s%s", lr->root_path, exe);
+	else
+		snprintf(linux_path, sizeof(linux_path), "%s", exe);
+	return linux_path;
+}
+#endif
 static unsigned int inherited_nofile[2];
 static bool have_inherited_nofile = false;
 
@@ -228,6 +423,11 @@ int main(int argc, char** argv, char** envp)
 	const char* external_guest;
 	cpu_type_t forced_arch;
 
+	// x86Sim: no transparent huge pages for Darling processes (inherited across fork/exec; arm64 guests already set
+	// it in libarm64jit's host.cpp). With the host's THP "always", the x86_64 daemons' sparse malloc/libdispatch
+	// regions were backed by 2 MB pages: iokitd ~66 of its ~70 MB PSS was AnonHugePages for a few KB actually used.
+	prctl(PR_SET_THP_DISABLE, 1, 0, 0, 0);
+
 	mldr_load_results.kernfd = -1;
 	mldr_load_results.argc = argc;
 	mldr_load_results.argv = argv;
@@ -236,6 +436,10 @@ int main(int argc, char** argv, char** envp)
 		++mldr_load_results.envc;
 	}
 	mldr_load_results.envp = envp;
+
+#ifdef __x86_64__
+	reserve_sim_shared_region(argv, envp);
+#endif
 
 	// A loader started by an external emulator cannot be given the path in argv[0] (the emulator sets it);
 	// see maybe_exec_external_emulator().
@@ -276,6 +480,10 @@ int main(int argc, char** argv, char** envp)
 	process_special_env(&mldr_load_results);
 
 	exec_path = filename;
+#ifdef __x86_64__
+	arm64_reexec(filename, argv, envp, &mldr_load_results);
+	const char* arm64_exe = arm64_host_setup(&mldr_load_results);
+#endif
 
 	// under an external emulator, the slice the outer mldr chose
 	forced_arch = (cpu_type_t) external_guest_cputype;
@@ -394,6 +602,10 @@ int main(int argc, char** argv, char** envp)
 		exit(1);
 	}
 
+#ifdef __x86_64__
+	if (arm64_exe != NULL)
+		filename = (char*) arm64_exe;
+#endif
 	if (dserver_rpc_set_executable_path(filename, strlen(filename)) < 0) {
 		fprintf(stderr, "Failed to tell darlingserver about our executable path\n");
 		exit(1);

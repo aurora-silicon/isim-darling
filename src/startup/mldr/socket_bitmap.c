@@ -1,7 +1,7 @@
 /*
 This file is part of Darling.
 
-Copyright (C) 2017 Lubos Dolezel
+Copyright (C) 2026 Lubos Dolezel
 
 Darling is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -185,11 +185,13 @@ int socket_bitmap_place(socket_bitmap_t* bitmap, int fd) {
 			// F_DUPFD finds none free above a slot that someone else holds: it fails with EMFILE although numbers
 			// below are free. A slot that is in use is skipped like the one in the case below; any other failure
 			// is final.
-			if (errno == EMFILE && fcntl(slot, F_GETFD) >= 0) {
+			int err = errno;
+			if (err == EMFILE && fcntl(slot, F_GETFD) >= 0) {
 				continue;
 			}
 
 			socket_bitmap_put(bitmap, slot);
+			errno = err;
 			return -1;
 		}
 
@@ -209,6 +211,8 @@ void socket_bitmap_fork_parent(socket_bitmap_t* bitmap) {
 }
 
 void socket_bitmap_fork_child(socket_bitmap_t* bitmap) {
-	// The forking thread owns the inherited lock; do not reinitialize live state.
-	pthread_mutex_unlock(&bitmap->mutex);
+	// x86Sim: a fresh mutex rather than an unlock. This also runs as elfcalls' postfork_child after the raw fork
+	// syscall (sys_fork), where no prepare step took the lock and another thread of the parent may have held it.
+	// The bitmap itself is never reallocated (see socket_bitmap_get), so there is no allocator state to repair.
+	pthread_mutex_init(&bitmap->mutex, NULL);
 }
