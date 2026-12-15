@@ -267,6 +267,20 @@ else()
 	add_custom_target(wrapgen)
 	add_custom_target(stuff)
 endif()
+# DARLING_BUILD_CC: the C compiler for programs that are built and run during the build (generators such as
+# ColorSync's genprofile). In a cross build that is the build machine's compiler (HOST_CC, CC_FOR_BUILD).
+if (DARLING_CROSS_BUILD)
+	if (HOST_CC)
+		set(DARLING_BUILD_CC "${HOST_CC}")
+	elseif (DEFINED ENV{CC_FOR_BUILD} AND NOT "$ENV{CC_FOR_BUILD}" STREQUAL "")
+		set(DARLING_BUILD_CC "$ENV{CC_FOR_BUILD}")
+	else()
+		set(DARLING_BUILD_CC "cc")
+	endif()
+else()
+	set(DARLING_BUILD_CC "${CMAKE_C_COMPILER}")
+endif()
+
 # add the Linux build of libsimple now
 add_subdirectory(libsimple "${CMAKE_CURRENT_BINARY_DIR}/libsimple-linux")
 add_subdirectory(external/darlingserver)

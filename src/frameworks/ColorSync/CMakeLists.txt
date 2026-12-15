@@ -53,7 +53,7 @@ set(colorsync_gen_dir "${CMAKE_CURRENT_BINARY_DIR}/gen")
 add_custom_command(
     OUTPUT "${colorsync_gen_dir}/genericrgb.icc" "${colorsync_gen_dir}/genericgray.icc"
     COMMAND ${CMAKE_COMMAND} -E make_directory "${colorsync_gen_dir}"
-    COMMAND ${CMAKE_C_COMPILER} -O1 -I "${CMAKE_CURRENT_SOURCE_DIR}/src"
+    COMMAND ${DARLING_BUILD_CC} -O1 -I "${CMAKE_CURRENT_SOURCE_DIR}/src"
         -o "${colorsync_gen_dir}/genprofile"
         "${CMAKE_CURRENT_SOURCE_DIR}/tools/genprofile.c" "${CMAKE_CURRENT_SOURCE_DIR}/src/ICCBuilder.c"
     COMMAND "${colorsync_gen_dir}/genprofile" genericrgb "${colorsync_gen_dir}/genericrgb.icc"

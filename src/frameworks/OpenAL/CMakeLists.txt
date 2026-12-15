@@ -94,7 +94,7 @@ set(openal_gen_dir "${CMAKE_CURRENT_BINARY_DIR}/gen")
 add_custom_command(
     OUTPUT "${openal_gen_dir}/bsinc_inc.h"
     COMMAND ${CMAKE_COMMAND} -E make_directory "${openal_gen_dir}"
-    COMMAND ${CMAKE_C_COMPILER} -O1 -o "${openal_gen_dir}/bsincgen"
+    COMMAND ${DARLING_BUILD_CC} -O1 -o "${openal_gen_dir}/bsincgen"
         "${OPENAL_SOFT_DIR}/native-tools/bsincgen.c" -lm
     COMMAND "${openal_gen_dir}/bsincgen" "${openal_gen_dir}/bsinc_inc.h"
     DEPENDS "${OPENAL_SOFT_DIR}/native-tools/bsincgen.c"
