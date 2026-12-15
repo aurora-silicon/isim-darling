@@ -517,7 +517,9 @@ if (COMPONENT_cli)
 	set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME "cli")
 
 	darling_add_unit(darling-dmg external/darling-dmg)
-	add_subdirectory(DiskImageMounter)
+	if (NOT "darling-dmg" IN_LIST DARLING_OMIT_UNITS)
+		add_subdirectory(DiskImageMounter) # links darling-dmg
+	endif()
 	add_subdirectory(Finder)
 	darling_add_unit(bomutils external/bomutils)
 	darling_add_unit(libutil external/libutil)
