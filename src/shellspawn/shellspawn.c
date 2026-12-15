@@ -68,6 +68,41 @@ void setupSigchild(void);
 void restoreSigchild(void);
 void reapAll(void);
 
+// A shellspawn child waits for its client's commands and for the shell's exit in one poll(): SIGCHLD writes a byte
+// to this pipe. It used to look for the exit every 50 ms, 20 wakeups a second for as long as the command ran (a
+// simulator's launchd_sim runs for the whole session).
+static int sigchld_pipe[2] = { -1, -1 };
+
+static void sigchld_wake(int sig)
+{
+	int saved = errno;
+	char c = 0;
+	(void) sig;
+	write(sigchld_pipe[1], &c, 1);
+	errno = saved;
+}
+
+static int setupSigchldPipe(void)
+{
+	if (pipe(sigchld_pipe) == -1)
+		return -1;
+	for (int i = 0; i < 2; i++)
+	{
+		int moved = shellspawn_move_above_stdio(sigchld_pipe[i]);
+		if (moved == -1)
+			return -1;
+		sigchld_pipe[i] = moved;
+		fcntl(moved, F_SETFD, FD_CLOEXEC);
+		fcntl(moved, F_SETFL, fcntl(moved, F_GETFL) | O_NONBLOCK);
+	}
+	struct sigaction action = {
+		.sa_handler = sigchld_wake,
+		.sa_flags = SA_NOCLDSTOP,
+	};
+	sigemptyset(&action.sa_mask);
+	return sigaction(SIGCHLD, &action, NULL);
+}
+
 int main(int argc, const char** argv)
 {
 	// Clients may disconnect at any time; writing to their socket must fail
@@ -395,6 +430,10 @@ void spawnShell(int fd)
 		pipefd[i] = moved;
 	}
 
+	// before the fork: an exit right after it must still wake the poll below
+	if (setupSigchldPipe() == -1)
+		goto err;
+
 	shell_pid = fork();
 	if (shell_pid == -1)
 		goto err;
@@ -415,6 +454,7 @@ void spawnShell(int fd)
 			shellspawn_close_streams(shellfd, STDERR_FILENO + 1);
 
 			signal(SIGPIPE, SIG_DFL);
+			signal(SIGCHLD, SIG_DFL);
 
 			execv(alloc_exec ? alloc_exec : login_shell, argv);
 		}
@@ -453,9 +493,11 @@ void spawnShell(int fd)
 
 	if (DBG) { puts("shellspawn: execv succeeded, entering poll loop"); fflush(stdout); }
 
-	struct pollfd pfd_in[1];
+	struct pollfd pfd_in[2];
 	pfd_in[0].fd = fd;
 	pfd_in[0].events = POLLIN;
+	pfd_in[1].fd = sigchld_pipe[0];
+	pfd_in[1].events = POLLIN;
 
 	while (true)
 	{
@@ -472,12 +514,19 @@ void spawnShell(int fd)
 			goto done_reaped;
 		}
 
-		int pret = poll(pfd_in, 1, 50);
+		// the SIGCHLD byte wakes it for the exit; the timeout is only a fallback
+		int pret = poll(pfd_in, 2, 1000);
 		if (pret < 0)
 		{
 			if (errno == EINTR)
 				continue;
 			break;
+		}
+		if (pret > 0 && (pfd_in[1].revents & POLLIN))
+		{
+			char drain[16];
+			while (read(sigchld_pipe[0], drain, sizeof(drain)) > 0)
+				;
 		}
 
 		if (pret > 0 && (pfd_in[0].revents & (POLLIN | POLLHUP | POLLERR)))
