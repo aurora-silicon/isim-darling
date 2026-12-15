@@ -2,7 +2,7 @@ project(private-frameworks)
 
 # this is mainly for frameworks that are required for Security,
 # since Security is built for both CLI and GUI
-if (COMPONENT_cli OR COMPONENT_dev_gui_common)
+if (COMPONENT_cli OR COMPONENT_dev_gui_common OR COMPONENT_isim)
 	set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME "cli_gui_common")
 
 	# these are also stubs, but they're needed for Security

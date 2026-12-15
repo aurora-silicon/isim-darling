@@ -17,7 +17,7 @@ endif()
 
 # this is mainly for frameworks that are required for Security,
 # since Security is built for both CLI and GUI
-if (COMPONENT_cli OR COMPONENT_dev_gui_common)
+if (COMPONENT_cli OR COMPONENT_dev_gui_common OR COMPONENT_isim)
 	set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME "cli_gui_common")
 
 	darling_add_unit(fw-CoreServices CoreServices)
@@ -69,6 +69,12 @@ if (COMPONENT_dev_gui_common)
 endif()
 
 # same here, except this is for stubs that Xcode needs
+# diskarbitrationd, a launchd job the simulator host starts on demand
+if (COMPONENT_isim AND NOT COMPONENT_dev_gui_stubs_common)
+	set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME "isim")
+	darling_add_unit(fw-DiskArbitration DiskArbitration)
+endif()
+
 if (COMPONENT_dev_gui_stubs_common)
 	set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME "cli_dev_gui_stubs_common")
 

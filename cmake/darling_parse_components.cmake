@@ -26,6 +26,10 @@ function(darling_parse_components_get_deps COMPONENT)
 		# WebKit is built on JavaScriptCore and on the GUI frameworks (AppKit,
 		# CoreText, QuartzCore), not on their developer stubs
 		set(COMPONENT_DEPS jsc gui_frameworks dev_gui_stubs_common PARENT_SCOPE)
+	elseif ("${COMPONENT}" STREQUAL "isim")
+		# the macOS side of the iOS simulator host: launchd and its jobs, Foundation, Security and iokitd,
+		# without the command-line tools, the GUI frameworks or the developer tools
+		set(COMPONENT_DEPS system iokitd PARENT_SCOPE)
 	elseif ("${COMPONENT}" STREQUAL "iokitd")
 		set(COMPONENT_DEPS system PARENT_SCOPE)
 	elseif ("${COMPONENT}" STREQUAL "stock")
@@ -79,7 +83,7 @@ function(darling_parse_components DARLING_RAW_COMPONENTS)
 	set(COMPONENT_core ON PARENT_SCOPE)
 
 	# first, set every component off
-	foreach(COMPONENT IN ITEMS system python ruby perl cli cli_dev cli_extra gui gui_frameworks gui_stubs jsc webkit dev_gui_common dev_gui_frameworks_common dev_gui_stubs_common)
+	foreach(COMPONENT IN ITEMS system python ruby perl cli cli_dev cli_extra gui gui_frameworks gui_stubs jsc webkit dev_gui_common dev_gui_frameworks_common dev_gui_stubs_common iokitd isim)
 		set("COMPONENT_${COMPONENT}" OFF PARENT_SCOPE)
 	endforeach()
 

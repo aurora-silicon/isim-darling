@@ -25,6 +25,15 @@ if (TARGET darling-m68k-elf AND DARLING_PPC)
 	wrap_elf(darling-m68k $<TARGET_FILE:darling-m68k-elf>)
 endif()
 
+if (COMPONENT_iokitd AND NOT COMPONENT_gui)
+	set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME iokitd)
+
+	wrap_elf(X11 libX11.so)
+	target_sources(X11 PRIVATE x11-locale.c)
+	wrap_elf(Xext libXext.so)
+	wrap_elf(XRandR libXrandr.so)
+endif()
+
 if (COMPONENT_gui)
 	set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME "gui")
 
