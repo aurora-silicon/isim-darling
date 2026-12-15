@@ -43,6 +43,9 @@ static const char* const serverEnvAllowlist[] = {
 	// plain number up to 1000 and uses its default for anything else, so the
 	// most a user can do with it is make the server spend a little more CPU.
 	"DSERVER_SPIN_US",
+	// How many batches of calls must have come in the last 17-34 ms before the
+	// main loop looks at all (0: after every call); the same plain-number rule.
+	"DSERVER_SPIN_MIN_BATCHES",
 	// WSL 1 detection, which selects workarounds for its kernel.
 	"WSLENV",
 	"WSL_INTEROP",
