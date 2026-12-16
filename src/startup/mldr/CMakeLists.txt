@@ -145,6 +145,10 @@ endif()
 
 target_compile_options(mldr PRIVATE -pthread)
 target_link_options(mldr PRIVATE -pthread)
+# mldr binds symbols from libc, ld.so and libgcc_s (__clear_cache) only. Without --as-needed it would also keep the
+# libstdc++ the C++ driver adds and the -lm below, and every Darling process would load and relocate them for nothing;
+# what dlopens a C++ library (the emulator backend) still gets libstdc++ through that library's own dependencies.
+target_link_options(mldr PRIVATE -Wl,--as-needed)
 
 if (DARLING_ANDROID_HOST)
 	# Bionic has no separate librt; its POSIX semaphores come from a separate library where it is provided.
