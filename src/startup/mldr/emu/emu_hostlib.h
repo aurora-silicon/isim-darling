@@ -77,7 +77,7 @@ struct emu_hl_type {
 	uint32_t count;
 	uint32_t size[EMU_HL_ABI_COUNT];
 	uint32_t align[EMU_HL_ABI_COUNT];
-	const char* name;
+	uint32_t name_off; // its spelling, in the library's strtab (emu_hl_name)
 };
 
 // Annotations of a struct field, from the .hostlib file
@@ -95,7 +95,7 @@ struct emu_hl_field {
 	uint8_t ann;
 	uint32_t count;
 	uint32_t offset_bits[EMU_HL_ABI_COUNT];
-	const char* name;
+	uint32_t name_off;                      // in the library's strtab (emu_hl_name)
 };
 
 // Annotations of a function, from the .hostlib file. `arg` is 1-based; 0 is the result.
@@ -125,7 +125,7 @@ struct emu_hl_ann {
 };
 
 struct emu_hl_func {
-	const char* name;
+	uint32_t name_off; // in the library's strtab (emu_hl_name)
 	uint16_t type;     // a FUNCTION
 	uint16_t ann_first;
 	uint16_t ann_count;
@@ -133,7 +133,7 @@ struct emu_hl_func {
 
 // A type the .hostlib file names (a typedef), for code that looks types up by name
 struct emu_hl_named {
-	const char* name;
+	uint32_t name_off; // in the library's strtab (emu_hl_name)
 	uint16_t type;
 };
 
@@ -161,8 +161,17 @@ struct emu_hl_library {
 	size_t nfuncs;
 	const struct emu_hl_named* named;  // sorted by name
 	size_t nnamed;
+	// The names of the types, fields and functions, NUL-terminated, at the offsets the rows give. Offsets rather than
+	// pointers keep the tables free of relocations: every process maps them from the file instead of copying them.
+	const char* strtab;
 	const struct emu_hl_layout* darwin_arm64;  // NULL if this library has no ARM64 description
 };
+
+// The name at offset `off` of lib's strtab: of one of its types, fields, functions or named types
+static inline const char* emu_hl_name(const struct emu_hl_library* lib, uint32_t off)
+{
+	return lib->strtab + off;
+}
 
 // The libraries mldr has descriptions of.
 extern const struct emu_hl_library* const emu_hl_libraries[];

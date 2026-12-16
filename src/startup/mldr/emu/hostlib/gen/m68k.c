@@ -4,18 +4,18 @@
 #include "../../emu_hostlib.h"
 
 static const struct emu_hl_type types[] = {
-	/* 0 */ { EMU_HL_FUNCTION, 0, 1, 0, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct m68k_ctx *)" },
-	/* 1 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "void" },
-	/* 2 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 3, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const struct m68k_ctx *" },
-	/* 3 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "const struct m68k_ctx" },
-	/* 4 */ { EMU_HL_FUNCTION, 0, 5, 1, 4, { 0, 0, 0 }, { 0, 0, 0 }, "struct m68k_ctx *(unsigned int, unsigned int, unsigned int, unsigned int)" },
-	/* 5 */ { EMU_HL_POINTER, 0, 3, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct m68k_ctx *" },
-	/* 6 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "unsigned int" },
-	/* 7 */ { EMU_HL_FUNCTION, 0, 1, 5, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct m68k_ctx *)" },
-	/* 8 */ { EMU_HL_FUNCTION, 0, 6, 6, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct m68k_ctx *)" },
-	/* 9 */ { EMU_HL_FUNCTION, 0, 6, 7, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct m68k_ctx *, unsigned int, unsigned int)" },
-	/* 10 */ { EMU_HL_FUNCTION, 0, 6, 10, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct m68k_ctx *, unsigned int)" },
-	/* 11 */ { EMU_HL_FUNCTION, 0, 1, 12, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct m68k_ctx *, unsigned int, unsigned int)" },
+	/* 0 */ { EMU_HL_FUNCTION, 0, 1, 0, 1, { 0, 0, 0 }, { 0, 0, 0 }, 0 }, // "void (const struct m68k_ctx *)"
+	/* 1 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 31 }, // "void"
+	/* 2 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 3, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 36 }, // "const struct m68k_ctx *"
+	/* 3 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 60 }, // "const struct m68k_ctx"
+	/* 4 */ { EMU_HL_FUNCTION, 0, 5, 1, 4, { 0, 0, 0 }, { 0, 0, 0 }, 82 }, // "struct m68k_ctx *(unsigned int, unsigned int, unsigned int, unsigned int)"
+	/* 5 */ { EMU_HL_POINTER, 0, 3, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 156 }, // "struct m68k_ctx *"
+	/* 6 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 174 }, // "unsigned int"
+	/* 7 */ { EMU_HL_FUNCTION, 0, 1, 5, 1, { 0, 0, 0 }, { 0, 0, 0 }, 187 }, // "void (struct m68k_ctx *)"
+	/* 8 */ { EMU_HL_FUNCTION, 0, 6, 6, 1, { 0, 0, 0 }, { 0, 0, 0 }, 212 }, // "unsigned int (const struct m68k_ctx *)"
+	/* 9 */ { EMU_HL_FUNCTION, 0, 6, 7, 3, { 0, 0, 0 }, { 0, 0, 0 }, 251 }, // "unsigned int (struct m68k_ctx *, unsigned int, unsigned int)"
+	/* 10 */ { EMU_HL_FUNCTION, 0, 6, 10, 2, { 0, 0, 0 }, { 0, 0, 0 }, 312 }, // "unsigned int (struct m68k_ctx *, unsigned int)"
+	/* 11 */ { EMU_HL_FUNCTION, 0, 1, 12, 3, { 0, 0, 0 }, { 0, 0, 0 }, 359 }, // "void (struct m68k_ctx *, unsigned int, unsigned int)"
 };
 
 static const struct emu_hl_field fields[] = {
@@ -35,18 +35,43 @@ static const struct emu_hl_named named[] = {
 };
 
 static const struct emu_hl_func funcs[] = {
-	{ "m68k_clock_sync", 0, 0, 0 },
-	{ "m68k_create", 4, 0, 0 },
-	{ "m68k_destroy", 7, 0, 1 },
-	{ "m68k_fault_address", 8, 1, 0 },
-	{ "m68k_run", 9, 1, 0 },
-	{ "m68k_set_address_bits", 10, 1, 0 },
-	{ "m68k_set_stub", 9, 1, 0 },
-	{ "m68k_trace_dump", 7, 1, 0 },
-	{ "m68k_trace_enabled", 8, 1, 0 },
-	{ "m68k_trace_set_lowmem_map", 11, 1, 0 },
-	{ "m68k_trace_set_traps", 11, 1, 0 },
+	{ 412, 0, 0, 0 }, // "m68k_clock_sync"
+	{ 428, 4, 0, 0 }, // "m68k_create"
+	{ 440, 7, 0, 1 }, // "m68k_destroy"
+	{ 453, 8, 1, 0 }, // "m68k_fault_address"
+	{ 472, 9, 1, 0 }, // "m68k_run"
+	{ 481, 10, 1, 0 }, // "m68k_set_address_bits"
+	{ 503, 9, 1, 0 }, // "m68k_set_stub"
+	{ 517, 7, 1, 0 }, // "m68k_trace_dump"
+	{ 533, 8, 1, 0 }, // "m68k_trace_enabled"
+	{ 552, 11, 1, 0 }, // "m68k_trace_set_lowmem_map"
+	{ 578, 11, 1, 0 }, // "m68k_trace_set_traps"
 };
+
+static const char strtab[] =
+	"void (const struct m68k_ctx *)\0"
+	"void\0"
+	"const struct m68k_ctx *\0"
+	"const struct m68k_ctx\0"
+	"struct m68k_ctx *(unsigned int, unsigned int, unsigned int, unsigned int)\0"
+	"struct m68k_ctx *\0"
+	"unsigned int\0"
+	"void (struct m68k_ctx *)\0"
+	"unsigned int (const struct m68k_ctx *)\0"
+	"unsigned int (struct m68k_ctx *, unsigned int, unsigned int)\0"
+	"unsigned int (struct m68k_ctx *, unsigned int)\0"
+	"void (struct m68k_ctx *, unsigned int, unsigned int)\0"
+	"m68k_clock_sync\0"
+	"m68k_create\0"
+	"m68k_destroy\0"
+	"m68k_fault_address\0"
+	"m68k_run\0"
+	"m68k_set_address_bits\0"
+	"m68k_set_stub\0"
+	"m68k_trace_dump\0"
+	"m68k_trace_enabled\0"
+	"m68k_trace_set_lowmem_map\0"
+	"m68k_trace_set_traps\0";
 
 const struct emu_hl_library emu_hl_lib_m68k = {
 	"m68k", "libdarling-m68k.so",
@@ -54,4 +79,5 @@ const struct emu_hl_library emu_hl_lib_m68k = {
 	fields, params, anns,
 	funcs, sizeof(funcs) / sizeof(funcs[0]),
 	named, 0,
+	strtab,
 };

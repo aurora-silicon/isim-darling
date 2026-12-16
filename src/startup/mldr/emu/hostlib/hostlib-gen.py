@@ -514,6 +514,32 @@ def c_str(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
+class StringTable:
+    """The names of a library's types, fields and functions, each once, as one array of NUL-terminated strings: rows
+    hold offsets into it, which need no relocation when mldr is loaded (pointers would make every process copy the
+    tables)."""
+
+    def __init__(self):
+        self.offsets = {}
+        self.strings = []
+        self.size = 0
+
+    def add(self, s):
+        if s not in self.offsets:
+            self.offsets[s] = self.size
+            self.strings.append(s)
+            self.size += len(s.encode()) + 1
+        return self.offsets[s]
+
+    def emit(self, o):
+        o.append("static const char strtab[] =")
+        if not self.strings:
+            o.append('\t""')
+        for s in self.strings:
+            o.append("\t" + c_str(s)[:-1] + '\\0"')
+        o[-1] += ";"
+
+
 def main():
     if len(sys.argv) not in (3, 4):
         die("usage: hostlib-gen.py <library>.hostlib gen/<library>.c [abi]")
@@ -663,17 +689,19 @@ def main():
     o.append("")
     o.append('#include "../../emu_hostlib.h"')
     o.append("")
+    strtab = StringTable()
     o.append("static const struct emu_hl_type types[] = {")
     for i, t in enumerate(types.types):
         flags = " | ".join(t["flags"]) or "0"
-        o.append("\t/* %d */ { EMU_HL_%s, %s, %d, %d, %d, { %d, %d, %d }, { %d, %d, %d }, %s }," % (
-            i, t["kind"], flags, t["ref"], t["first"], t["count"], *t["size"], *t["align"], c_str(t["name"])))
+        o.append("\t/* %d */ { EMU_HL_%s, %s, %d, %d, %d, { %d, %d, %d }, { %d, %d, %d }, %d }, // %s" % (
+            i, t["kind"], flags, t["ref"], t["first"], t["count"], *t["size"], *t["align"], strtab.add(t["name"]),
+            c_str(t["name"])))
     o.append("};")
     o.append("")
     o.append("static const struct emu_hl_field fields[] = {")
     for f in types.fields:
-        o.append("\t{ %d, %d, %s, %s, { %d, %d, %d }, %s }," % (f["type"], f["bits"], f["ann"], f["count"], *f["off"],
-                                                             c_str(f["name"])))
+        o.append("\t{ %d, %d, %s, %s, { %d, %d, %d }, %d }, // %s" % (f["type"], f["bits"], f["ann"], f["count"],
+                                                                   *f["off"], strtab.add(f["name"]), c_str(f["name"])))
     if not types.fields:
         o.append("\t{ 0, 0, 0, 0, { 0, 0, 0 }, 0 },")
     o.append("};")
@@ -694,15 +722,17 @@ def main():
     o.append("")
     o.append("static const struct emu_hl_named named[] = {")
     for n, tid in sorted(named):
-        o.append("\t{ %s, %d }," % (c_str(n), tid))
+        o.append("\t{ %d, %d }, // %s" % (strtab.add(n), tid, c_str(n)))
     if not named:
         o.append("\t{ 0, 0 },")
     o.append("};")
     o.append("")
     o.append("static const struct emu_hl_func funcs[] = {")
     for n, tid, first, count in func_rows:
-        o.append("\t{ %s, %d, %d, %d }," % (c_str(n), tid, first, count))
+        o.append("\t{ %d, %d, %d, %d }, // %s" % (strtab.add(n), tid, first, count, c_str(n)))
     o.append("};")
+    o.append("")
+    strtab.emit(o)
     o.append("")
     if arm64 is not None:
         o.append("static const struct emu_hl_type_layout arm64_types[] = {")
@@ -733,6 +763,7 @@ def main():
     o.append("\tfields, params, anns,")
     o.append("\tfuncs, sizeof(funcs) / sizeof(funcs[0]),")
     o.append("\tnamed, %d," % len(named))
+    o.append("\tstrtab,")
     if arm64 is not None:
         o.append("\t&darwin_arm64,")
     o.append("};")

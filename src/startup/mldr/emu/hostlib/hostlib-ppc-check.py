@@ -76,9 +76,9 @@ def read_tables(path):
     text = open(path).read()
     types, fields = [], []
     type_re = re.compile(r'\{ EMU_HL_(\w+), ([^,]+), (\d+), (\d+), (\d+), \{ (\d+), (\d+), (\d+) \}, '
-                         r'\{ (\d+), (\d+), (\d+) \}, ("(?:[^"\\]|\\.)*") \},')
-    field_re = re.compile(r'^\t\{ (\d+), (\d+), (\w+), (\d+), \{ (\d+), (\d+), (\d+) \}, ("(?:[^"\\]|\\.)*") \},',
-                          re.M)
+                         r'\{ (\d+), (\d+), (\d+) \}, \d+ \}, // ("(?:[^"\\]|\\.)*")')
+    field_re = re.compile(r'^\t\{ (\d+), (\d+), (\w+), (\d+), \{ (\d+), (\d+), (\d+) \}, '
+                          r'\d+ \}, // ("(?:[^"\\]|\\.)*")', re.M)
     for m in type_re.finditer(text):
         types.append({"kind": m.group(1), "flags": m.group(2), "ref": int(m.group(3)), "first": int(m.group(4)),
                       "count": int(m.group(5)), "size": [int(m.group(i)) for i in (6, 7, 8)],

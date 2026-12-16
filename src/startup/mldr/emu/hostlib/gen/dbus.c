@@ -4,308 +4,308 @@
 #include "../../emu_hostlib.h"
 
 static const struct emu_hl_type types[] = {
-	/* 0 */ { EMU_HL_FUNCTION, 0, 1, 0, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusAddressEntry **)" },
-	/* 1 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "void" },
-	/* 2 */ { EMU_HL_POINTER, 0, 3, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct DBusAddressEntry **" },
-	/* 3 */ { EMU_HL_POINTER, 0, 4, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct DBusAddressEntry *" },
-	/* 4 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct DBusAddressEntry" },
-	/* 5 */ { EMU_HL_FUNCTION, 0, 6, 1, 1, { 0, 0, 0 }, { 0, 0, 0 }, "const char *(struct DBusAddressEntry *)" },
-	/* 6 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 7, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const char *" },
-	/* 7 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "const char" },
-	/* 8 */ { EMU_HL_FUNCTION, 0, 6, 2, 2, { 0, 0, 0 }, { 0, 0, 0 }, "const char *(struct DBusAddressEntry *, const char *)" },
-	/* 9 */ { EMU_HL_FUNCTION, 0, 10, 4, 1, { 0, 0, 0 }, { 0, 0, 0 }, "char *(const char *)" },
-	/* 10 */ { EMU_HL_POINTER, 0, 11, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "char *" },
-	/* 11 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "char" },
-	/* 12 */ { EMU_HL_FUNCTION, 0, 10, 5, 2, { 0, 0, 0 }, { 0, 0, 0 }, "char *(const char *, struct DBusError *)" },
-	/* 13 */ { EMU_HL_POINTER, 0, 14, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct DBusError *" },
-	/* 14 */ { EMU_HL_STRUCT, EMU_HL_F_BITFIELDS, 0, 0, 8, { 16, 32, 16 }, { 4, 8, 4 }, "struct DBusError" },
-	/* 15 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "unsigned int" },
-	/* 16 */ { EMU_HL_POINTER, 0, 1, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void *" },
-	/* 17 */ { EMU_HL_FUNCTION, 0, 1, 7, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusConnection *, const char *, struct DBusError *)" },
-	/* 18 */ { EMU_HL_POINTER, 0, 19, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct DBusConnection *" },
-	/* 19 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct DBusConnection" },
-	/* 20 */ { EMU_HL_FUNCTION, 0, 18, 10, 2, { 0, 0, 0 }, { 0, 0, 0 }, "struct DBusConnection *(DBusBusType, struct DBusError *)" },
-	/* 21 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "DBusBusType" },
-	/* 22 */ { EMU_HL_FUNCTION, 0, 10, 12, 2, { 0, 0, 0 }, { 0, 0, 0 }, "char *(struct DBusConnection *, struct DBusError *)" },
-	/* 23 */ { EMU_HL_FUNCTION, 0, 6, 14, 1, { 0, 0, 0 }, { 0, 0, 0 }, "const char *(struct DBusConnection *)" },
-	/* 24 */ { EMU_HL_FUNCTION, 0, 25, 15, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned long (struct DBusConnection *, const char *, struct DBusError *)" },
-	/* 25 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned long" },
-	/* 26 */ { EMU_HL_FUNCTION, 0, 15, 18, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusConnection *, const char *, struct DBusError *)" },
-	/* 27 */ { EMU_HL_FUNCTION, 0, 15, 21, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusConnection *, struct DBusError *)" },
-	/* 28 */ { EMU_HL_FUNCTION, 0, 29, 23, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct DBusConnection *, const char *, struct DBusError *)" },
-	/* 29 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "int" },
-	/* 30 */ { EMU_HL_FUNCTION, 0, 29, 26, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct DBusConnection *, const char *, unsigned int, struct DBusError *)" },
-	/* 31 */ { EMU_HL_FUNCTION, 0, 15, 30, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusConnection *, const char *)" },
-	/* 32 */ { EMU_HL_FUNCTION, 0, 15, 32, 5, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusConnection *, const char *, unsigned int, unsigned int *, struct DBusError *)" },
-	/* 33 */ { EMU_HL_POINTER, 0, 15, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned int *" },
-	/* 34 */ { EMU_HL_FUNCTION, 0, 15, 41, 4, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusConnection *, DBusHandlerResult (*)(struct DBusConnection *, struct DBusMessage *, void *), void *, void (*)(void *))" },
-	/* 35 */ { EMU_HL_POINTER, 0, 36, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "DBusHandlerResult (*)(struct DBusConnection *, struct DBusMessage *, void *)" },
-	/* 36 */ { EMU_HL_FUNCTION, 0, 37, 37, 3, { 0, 0, 0 }, { 0, 0, 0 }, "DBusHandlerResult (struct DBusConnection *, struct DBusMessage *, void *)" },
-	/* 37 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "DBusHandlerResult" },
-	/* 38 */ { EMU_HL_POINTER, 0, 39, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct DBusMessage *" },
-	/* 39 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct DBusMessage" },
-	/* 40 */ { EMU_HL_POINTER, 0, 41, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(void *)" },
-	/* 41 */ { EMU_HL_FUNCTION, 0, 1, 40, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (void *)" },
-	/* 42 */ { EMU_HL_FUNCTION, 0, 15, 45, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (int *)" },
-	/* 43 */ { EMU_HL_POINTER, 0, 29, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "int *" },
-	/* 44 */ { EMU_HL_FUNCTION, 0, 38, 46, 1, { 0, 0, 0 }, { 0, 0, 0 }, "struct DBusMessage *(struct DBusConnection *)" },
-	/* 45 */ { EMU_HL_FUNCTION, 0, 15, 47, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusConnection *, int)" },
-	/* 46 */ { EMU_HL_FUNCTION, 0, 1, 49, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusConnection *)" },
-	/* 47 */ { EMU_HL_FUNCTION, 0, 48, 50, 1, { 0, 0, 0 }, { 0, 0, 0 }, "DBusDispatchStatus (struct DBusConnection *)" },
-	/* 48 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "DBusDispatchStatus" },
-	/* 49 */ { EMU_HL_FUNCTION, 0, 1, 51, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (int *)" },
-	/* 50 */ { EMU_HL_FUNCTION, 0, 1, 52, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusConnection *, struct DBusPreallocatedSend *)" },
-	/* 51 */ { EMU_HL_POINTER, 0, 52, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct DBusPreallocatedSend *" },
-	/* 52 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct DBusPreallocatedSend" },
-	/* 53 */ { EMU_HL_FUNCTION, 0, 15, 54, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusConnection *, void **, int *)" },
-	/* 54 */ { EMU_HL_POINTER, 0, 16, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void **" },
-	/* 55 */ { EMU_HL_FUNCTION, 0, 16, 57, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void *(struct DBusConnection *, int)" },
-	/* 56 */ { EMU_HL_FUNCTION, 0, 15, 59, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusConnection *)" },
-	/* 57 */ { EMU_HL_FUNCTION, 0, 58, 60, 1, { 0, 0, 0 }, { 0, 0, 0 }, "long (struct DBusConnection *)" },
-	/* 58 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "long" },
-	/* 59 */ { EMU_HL_FUNCTION, 0, 15, 61, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusConnection *, const char *, void **)" },
-	/* 60 */ { EMU_HL_FUNCTION, 0, 10, 64, 1, { 0, 0, 0 }, { 0, 0, 0 }, "char *(struct DBusConnection *)" },
-	/* 61 */ { EMU_HL_FUNCTION, 0, 15, 65, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusConnection *, int *)" },
-	/* 62 */ { EMU_HL_FUNCTION, 0, 15, 67, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusConnection *, unsigned long *)" },
-	/* 63 */ { EMU_HL_POINTER, 0, 25, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned long *" },
-	/* 64 */ { EMU_HL_FUNCTION, 0, 15, 69, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusConnection *, char **)" },
-	/* 65 */ { EMU_HL_POINTER, 0, 10, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "char **" },
-	/* 66 */ { EMU_HL_FUNCTION, 0, 15, 71, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusConnection *, const char *, char ***)" },
-	/* 67 */ { EMU_HL_POINTER, 0, 65, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "char ***" },
-	/* 68 */ { EMU_HL_FUNCTION, 0, 18, 74, 2, { 0, 0, 0 }, { 0, 0, 0 }, "struct DBusConnection *(const char *, struct DBusError *)" },
-	/* 69 */ { EMU_HL_FUNCTION, 0, 51, 76, 1, { 0, 0, 0 }, { 0, 0, 0 }, "struct DBusPreallocatedSend *(struct DBusConnection *)" },
-	/* 70 */ { EMU_HL_FUNCTION, 0, 18, 77, 1, { 0, 0, 0 }, { 0, 0, 0 }, "struct DBusConnection *(struct DBusConnection *)" },
-	/* 71 */ { EMU_HL_FUNCTION, 0, 15, 80, 4, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusConnection *, const char *, const struct DBusObjectPathVTable *, void *)" },
-	/* 72 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 73, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const struct DBusObjectPathVTable *" },
-	/* 73 */ { EMU_HL_STRUCT, 0, 0, 8, 6, { 24, 48, 24 }, { 4, 8, 4 }, "const struct DBusObjectPathVTable" },
-	/* 74 */ { EMU_HL_POINTER, 0, 75, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct DBusConnection *, void *)" },
-	/* 75 */ { EMU_HL_FUNCTION, 0, 1, 78, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusConnection *, void *)" },
-	/* 76 */ { EMU_HL_FUNCTION, 0, 1, 84, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusConnection *, DBusHandlerResult (*)(struct DBusConnection *, struct DBusMessage *, void *), void *)" },
-	/* 77 */ { EMU_HL_FUNCTION, 0, 1, 87, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusConnection *, struct DBusMessage *)" },
-	/* 78 */ { EMU_HL_FUNCTION, 0, 15, 89, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusConnection *, struct DBusMessage *, unsigned int *)" },
-	/* 79 */ { EMU_HL_FUNCTION, 0, 1, 92, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusConnection *, struct DBusPreallocatedSend *, struct DBusMessage *, unsigned int *)" },
-	/* 80 */ { EMU_HL_FUNCTION, 0, 15, 96, 4, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusConnection *, struct DBusMessage *, struct DBusPendingCall **, int)" },
-	/* 81 */ { EMU_HL_POINTER, 0, 82, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct DBusPendingCall **" },
-	/* 82 */ { EMU_HL_POINTER, 0, 83, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct DBusPendingCall *" },
-	/* 83 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct DBusPendingCall" },
-	/* 84 */ { EMU_HL_FUNCTION, 0, 38, 100, 4, { 0, 0, 0 }, { 0, 0, 0 }, "struct DBusMessage *(struct DBusConnection *, struct DBusMessage *, int, struct DBusError *)" },
-	/* 85 */ { EMU_HL_FUNCTION, 0, 1, 104, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusConnection *, unsigned int)" },
-	/* 86 */ { EMU_HL_FUNCTION, 0, 1, 106, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int)" },
-	/* 87 */ { EMU_HL_FUNCTION, 0, 15, 107, 4, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusConnection *, int, void *, void (*)(void *))" },
-	/* 88 */ { EMU_HL_FUNCTION, 0, 1, 114, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusConnection *, void (*)(struct DBusConnection *, DBusDispatchStatus, void *), void *, void (*)(void *))" },
-	/* 89 */ { EMU_HL_POINTER, 0, 90, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct DBusConnection *, DBusDispatchStatus, void *)" },
-	/* 90 */ { EMU_HL_FUNCTION, 0, 1, 111, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusConnection *, DBusDispatchStatus, void *)" },
-	/* 91 */ { EMU_HL_FUNCTION, 0, 1, 118, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusConnection *, long)" },
-	/* 92 */ { EMU_HL_FUNCTION, 0, 15, 124, 6, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusConnection *, unsigned int (*)(struct DBusTimeout *, void *), void (*)(struct DBusTimeout *, void *), void (*)(struct DBusTimeout *, void *), void *, void (*)(void *))" },
-	/* 93 */ { EMU_HL_POINTER, 0, 94, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned int (*)(struct DBusTimeout *, void *)" },
-	/* 94 */ { EMU_HL_FUNCTION, 0, 15, 120, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusTimeout *, void *)" },
-	/* 95 */ { EMU_HL_POINTER, 0, 96, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct DBusTimeout *" },
-	/* 96 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct DBusTimeout" },
-	/* 97 */ { EMU_HL_POINTER, 0, 98, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct DBusTimeout *, void *)" },
-	/* 98 */ { EMU_HL_FUNCTION, 0, 1, 122, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusTimeout *, void *)" },
-	/* 99 */ { EMU_HL_FUNCTION, 0, 1, 133, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusConnection *, unsigned int (*)(struct DBusConnection *, unsigned long, void *), void *, void (*)(void *))" },
-	/* 100 */ { EMU_HL_POINTER, 0, 101, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned int (*)(struct DBusConnection *, unsigned long, void *)" },
-	/* 101 */ { EMU_HL_FUNCTION, 0, 15, 130, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusConnection *, unsigned long, void *)" },
-	/* 102 */ { EMU_HL_FUNCTION, 0, 1, 137, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusConnection *, void (*)(void *), void *, void (*)(void *))" },
-	/* 103 */ { EMU_HL_FUNCTION, 0, 15, 145, 6, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusConnection *, unsigned int (*)(struct DBusWatch *, void *), void (*)(struct DBusWatch *, void *), void (*)(struct DBusWatch *, void *), void *, void (*)(void *))" },
-	/* 104 */ { EMU_HL_POINTER, 0, 105, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned int (*)(struct DBusWatch *, void *)" },
-	/* 105 */ { EMU_HL_FUNCTION, 0, 15, 141, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusWatch *, void *)" },
-	/* 106 */ { EMU_HL_POINTER, 0, 107, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct DBusWatch *" },
-	/* 107 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct DBusWatch" },
-	/* 108 */ { EMU_HL_POINTER, 0, 109, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct DBusWatch *, void *)" },
-	/* 109 */ { EMU_HL_FUNCTION, 0, 1, 143, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusWatch *, void *)" },
-	/* 110 */ { EMU_HL_FUNCTION, 0, 1, 154, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusConnection *, unsigned int (*)(struct DBusConnection *, const char *, void *), void *, void (*)(void *))" },
-	/* 111 */ { EMU_HL_POINTER, 0, 112, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned int (*)(struct DBusConnection *, const char *, void *)" },
-	/* 112 */ { EMU_HL_FUNCTION, 0, 15, 151, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusConnection *, const char *, void *)" },
-	/* 113 */ { EMU_HL_FUNCTION, 0, 15, 158, 5, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusConnection *, const char *, const struct DBusObjectPathVTable *, void *, struct DBusError *)" },
-	/* 114 */ { EMU_HL_FUNCTION, 0, 1, 163, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusError *)" },
-	/* 115 */ { EMU_HL_FUNCTION, 0, 15, 164, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct DBusError *, const char *)" },
-	/* 116 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 14, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const struct DBusError *" },
-	/* 117 */ { EMU_HL_FUNCTION, 0, 15, 166, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct DBusError *)" },
-	/* 118 */ { EMU_HL_FUNCTION, 0, 1, 167, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (char **)" },
-	/* 119 */ { EMU_HL_FUNCTION, 0, 10, 168, 0, { 0, 0, 0 }, { 0, 0, 0 }, "char *(void)" },
-	/* 120 */ { EMU_HL_FUNCTION, 0, 1, 168, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (int *, int *, int *)" },
-	/* 121 */ { EMU_HL_FUNCTION, 0, 16, 171, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void *(unsigned long)" },
-	/* 122 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned long" },
-	/* 123 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 15, 172, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusMessage *, int, ...)" },
-	/* 124 */ { EMU_HL_FUNCTION, 0, 15, 174, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusMessage *, int, struct __va_list_tag *)" },
-	/* 125 */ { EMU_HL_POINTER, 0, 126, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct __va_list_tag *" },
-	/* 126 */ { EMU_HL_FOREIGN, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct __va_list_tag" },
-	/* 127 */ { EMU_HL_FUNCTION, 0, 15, 177, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusMessage *)" },
-	/* 128 */ { EMU_HL_FUNCTION, 0, 38, 178, 1, { 0, 0, 0 }, { 0, 0, 0 }, "struct DBusMessage *(const struct DBusMessage *)" },
-	/* 129 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 39, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const struct DBusMessage *" },
-	/* 130 */ { EMU_HL_FUNCTION, 0, 38, 179, 3, { 0, 0, 0 }, { 0, 0, 0 }, "struct DBusMessage *(const char *, int, struct DBusError *)" },
-	/* 131 */ { EMU_HL_FUNCTION, 0, 29, 182, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (const char *, int)" },
-	/* 132 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 15, 184, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusMessage *, struct DBusError *, int, ...)" },
-	/* 133 */ { EMU_HL_FUNCTION, 0, 15, 187, 4, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusMessage *, struct DBusError *, int, struct __va_list_tag *)" },
-	/* 134 */ { EMU_HL_FUNCTION, 0, 6, 191, 1, { 0, 0, 0 }, { 0, 0, 0 }, "const char *(struct DBusMessage *)" },
-	/* 135 */ { EMU_HL_FUNCTION, 0, 16, 192, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void *(struct DBusMessage *, int)" },
-	/* 136 */ { EMU_HL_FUNCTION, 0, 15, 194, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusMessage *, char ***)" },
-	/* 137 */ { EMU_HL_FUNCTION, 0, 29, 196, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct DBusMessage *)" },
-	/* 138 */ { EMU_HL_FUNCTION, 0, 15, 197, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusMessage *, const char *)" },
-	/* 139 */ { EMU_HL_FUNCTION, 0, 15, 199, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusMessage *, const char *, const char *)" },
-	/* 140 */ { EMU_HL_FUNCTION, 0, 1, 202, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusMessageIter *, struct DBusMessageIter *)" },
-	/* 141 */ { EMU_HL_POINTER, 0, 142, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct DBusMessageIter *" },
-	/* 142 */ { EMU_HL_STRUCT, 0, 0, 14, 14, { 56, 72, 56 }, { 4, 8, 4 }, "struct DBusMessageIter" },
-	/* 143 */ { EMU_HL_FUNCTION, 0, 15, 204, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusMessageIter *, int, const void *)" },
-	/* 144 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 145, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const void *" },
-	/* 145 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "const void" },
-	/* 146 */ { EMU_HL_FUNCTION, 0, 15, 207, 4, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusMessageIter *, int, const void *, int)" },
-	/* 147 */ { EMU_HL_FUNCTION, 0, 15, 211, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusMessageIter *, struct DBusMessageIter *)" },
-	/* 148 */ { EMU_HL_FUNCTION, 0, 29, 213, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct DBusMessageIter *)" },
-	/* 149 */ { EMU_HL_FUNCTION, 0, 1, 214, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusMessageIter *, void *)" },
-	/* 150 */ { EMU_HL_FUNCTION, 0, 1, 216, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusMessageIter *, void *, int *)" },
-	/* 151 */ { EMU_HL_FUNCTION, 0, 10, 219, 1, { 0, 0, 0 }, { 0, 0, 0 }, "char *(struct DBusMessageIter *)" },
-	/* 152 */ { EMU_HL_FUNCTION, 0, 15, 220, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusMessageIter *)" },
-	/* 153 */ { EMU_HL_FUNCTION, 0, 15, 221, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusMessage *, struct DBusMessageIter *)" },
-	/* 154 */ { EMU_HL_FUNCTION, 0, 1, 223, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusMessage *, struct DBusMessageIter *)" },
-	/* 155 */ { EMU_HL_FUNCTION, 0, 1, 225, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusMessageIter *)" },
-	/* 156 */ { EMU_HL_FUNCTION, 0, 15, 226, 4, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusMessageIter *, int, const char *, struct DBusMessageIter *)" },
-	/* 157 */ { EMU_HL_FUNCTION, 0, 1, 230, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusMessage *)" },
-	/* 158 */ { EMU_HL_FUNCTION, 0, 15, 231, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusMessage *, char **, int *)" },
-	/* 159 */ { EMU_HL_FUNCTION, 0, 38, 234, 1, { 0, 0, 0 }, { 0, 0, 0 }, "struct DBusMessage *(int)" },
-	/* 160 */ { EMU_HL_FUNCTION, 0, 38, 235, 3, { 0, 0, 0 }, { 0, 0, 0 }, "struct DBusMessage *(struct DBusMessage *, const char *, const char *)" },
-	/* 161 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 38, 238, 3, { 0, 0, 0 }, { 0, 0, 0 }, "struct DBusMessage *(struct DBusMessage *, const char *, const char *, ...)" },
-	/* 162 */ { EMU_HL_FUNCTION, 0, 38, 241, 4, { 0, 0, 0 }, { 0, 0, 0 }, "struct DBusMessage *(const char *, const char *, const char *, const char *)" },
-	/* 163 */ { EMU_HL_FUNCTION, 0, 38, 245, 1, { 0, 0, 0 }, { 0, 0, 0 }, "struct DBusMessage *(struct DBusMessage *)" },
-	/* 164 */ { EMU_HL_FUNCTION, 0, 38, 246, 3, { 0, 0, 0 }, { 0, 0, 0 }, "struct DBusMessage *(const char *, const char *, const char *)" },
-	/* 165 */ { EMU_HL_FUNCTION, 0, 1, 249, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusMessage *, unsigned int)" },
-	/* 166 */ { EMU_HL_FUNCTION, 0, 15, 251, 4, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusMessage *, int, void *, void (*)(void *))" },
-	/* 167 */ { EMU_HL_FUNCTION, 0, 15, 255, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusMessage *, unsigned int)" },
-	/* 168 */ { EMU_HL_FUNCTION, 0, 29, 257, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (const char *)" },
-	/* 169 */ { EMU_HL_FUNCTION, 0, 6, 258, 1, { 0, 0, 0 }, { 0, 0, 0 }, "const char *(int)" },
-	/* 170 */ { EMU_HL_FUNCTION, 0, 1, 259, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusError *, struct DBusError *)" },
-	/* 171 */ { EMU_HL_FUNCTION, 0, 15, 261, 4, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const char *, struct DBusAddressEntry ***, int *, struct DBusError *)" },
-	/* 172 */ { EMU_HL_POINTER, 0, 2, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct DBusAddressEntry ***" },
-	/* 173 */ { EMU_HL_FUNCTION, 0, 1, 265, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusPendingCall *)" },
-	/* 174 */ { EMU_HL_FUNCTION, 0, 15, 266, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusPendingCall *)" },
-	/* 175 */ { EMU_HL_FUNCTION, 0, 16, 267, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void *(struct DBusPendingCall *, int)" },
-	/* 176 */ { EMU_HL_FUNCTION, 0, 82, 269, 1, { 0, 0, 0 }, { 0, 0, 0 }, "struct DBusPendingCall *(struct DBusPendingCall *)" },
-	/* 177 */ { EMU_HL_FUNCTION, 0, 15, 270, 4, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusPendingCall *, int, void *, void (*)(void *))" },
-	/* 178 */ { EMU_HL_FUNCTION, 0, 15, 276, 4, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusPendingCall *, void (*)(struct DBusPendingCall *, void *), void *, void (*)(void *))" },
-	/* 179 */ { EMU_HL_POINTER, 0, 180, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct DBusPendingCall *, void *)" },
-	/* 180 */ { EMU_HL_FUNCTION, 0, 1, 274, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusPendingCall *, void *)" },
-	/* 181 */ { EMU_HL_FUNCTION, 0, 38, 280, 1, { 0, 0, 0 }, { 0, 0, 0 }, "struct DBusMessage *(struct DBusPendingCall *)" },
-	/* 182 */ { EMU_HL_FUNCTION, 0, 16, 281, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void *(void *, unsigned long)" },
-	/* 183 */ { EMU_HL_FUNCTION, 0, 1, 283, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusServer *)" },
-	/* 184 */ { EMU_HL_POINTER, 0, 185, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct DBusServer *" },
-	/* 185 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct DBusServer" },
-	/* 186 */ { EMU_HL_FUNCTION, 0, 10, 284, 1, { 0, 0, 0 }, { 0, 0, 0 }, "char *(struct DBusServer *)" },
-	/* 187 */ { EMU_HL_FUNCTION, 0, 16, 285, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void *(struct DBusServer *, int)" },
-	/* 188 */ { EMU_HL_FUNCTION, 0, 15, 287, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusServer *)" },
-	/* 189 */ { EMU_HL_FUNCTION, 0, 184, 288, 2, { 0, 0, 0 }, { 0, 0, 0 }, "struct DBusServer *(const char *, struct DBusError *)" },
-	/* 190 */ { EMU_HL_FUNCTION, 0, 184, 290, 1, { 0, 0, 0 }, { 0, 0, 0 }, "struct DBusServer *(struct DBusServer *)" },
-	/* 191 */ { EMU_HL_FUNCTION, 0, 15, 291, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusServer *, const char **)" },
-	/* 192 */ { EMU_HL_POINTER, 0, 6, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const char **" },
-	/* 193 */ { EMU_HL_FUNCTION, 0, 15, 293, 4, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusServer *, int, void *, void (*)(void *))" },
-	/* 194 */ { EMU_HL_FUNCTION, 0, 1, 300, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusServer *, void (*)(struct DBusServer *, struct DBusConnection *, void *), void *, void (*)(void *))" },
-	/* 195 */ { EMU_HL_POINTER, 0, 196, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct DBusServer *, struct DBusConnection *, void *)" },
-	/* 196 */ { EMU_HL_FUNCTION, 0, 1, 297, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusServer *, struct DBusConnection *, void *)" },
-	/* 197 */ { EMU_HL_FUNCTION, 0, 15, 304, 6, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusServer *, unsigned int (*)(struct DBusTimeout *, void *), void (*)(struct DBusTimeout *, void *), void (*)(struct DBusTimeout *, void *), void *, void (*)(void *))" },
-	/* 198 */ { EMU_HL_FUNCTION, 0, 15, 310, 6, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusServer *, unsigned int (*)(struct DBusWatch *, void *), void (*)(struct DBusWatch *, void *), void (*)(struct DBusWatch *, void *), void *, void (*)(void *))" },
-	/* 199 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 1, 316, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusError *, const char *, const char *, ...)" },
-	/* 200 */ { EMU_HL_FUNCTION, 0, 1, 319, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusError *, const char *, const char *)" },
-	/* 201 */ { EMU_HL_FUNCTION, 0, 15, 322, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusError *, struct DBusMessage *)" },
-	/* 202 */ { EMU_HL_FUNCTION, 0, 15, 324, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const char *, const char *)" },
-	/* 203 */ { EMU_HL_FUNCTION, 0, 1, 326, 0, { 0, 0, 0 }, { 0, 0, 0 }, "void (void)" },
-	/* 204 */ { EMU_HL_FUNCTION, 0, 29, 326, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (const DBusSignatureIter *)" },
-	/* 205 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 206, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const DBusSignatureIter *" },
-	/* 206 */ { EMU_HL_STRUCT, 0, 0, 28, 5, { 20, 32, 20 }, { 4, 8, 4 }, "const DBusSignatureIter" },
-	/* 207 */ { EMU_HL_FUNCTION, 0, 10, 327, 1, { 0, 0, 0 }, { 0, 0, 0 }, "char *(const DBusSignatureIter *)" },
-	/* 208 */ { EMU_HL_FUNCTION, 0, 1, 328, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (DBusSignatureIter *, const char *)" },
-	/* 209 */ { EMU_HL_POINTER, 0, 206, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "DBusSignatureIter *" },
-	/* 210 */ { EMU_HL_FUNCTION, 0, 15, 330, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (DBusSignatureIter *)" },
-	/* 211 */ { EMU_HL_FUNCTION, 0, 1, 331, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (const DBusSignatureIter *, DBusSignatureIter *)" },
-	/* 212 */ { EMU_HL_FUNCTION, 0, 15, 333, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const char *, struct DBusError *)" },
-	/* 213 */ { EMU_HL_FUNCTION, 0, 15, 343, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const DBusThreadFunctions *)" },
-	/* 214 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 215, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const DBusThreadFunctions *" },
-	/* 215 */ { EMU_HL_STRUCT, 0, 0, 33, 19, { 76, 152, 76 }, { 4, 8, 4 }, "const DBusThreadFunctions" },
-	/* 216 */ { EMU_HL_POINTER, 0, 217, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct DBusMutex *(*)(void)" },
-	/* 217 */ { EMU_HL_FUNCTION, 0, 218, 335, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct DBusMutex *(void)" },
-	/* 218 */ { EMU_HL_POINTER, 0, 219, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct DBusMutex *" },
-	/* 219 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct DBusMutex" },
-	/* 220 */ { EMU_HL_POINTER, 0, 221, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct DBusMutex *)" },
-	/* 221 */ { EMU_HL_FUNCTION, 0, 1, 335, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusMutex *)" },
-	/* 222 */ { EMU_HL_POINTER, 0, 223, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned int (*)(struct DBusMutex *)" },
-	/* 223 */ { EMU_HL_FUNCTION, 0, 15, 336, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusMutex *)" },
-	/* 224 */ { EMU_HL_POINTER, 0, 225, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct DBusCondVar *(*)(void)" },
-	/* 225 */ { EMU_HL_FUNCTION, 0, 226, 337, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct DBusCondVar *(void)" },
-	/* 226 */ { EMU_HL_POINTER, 0, 227, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct DBusCondVar *" },
-	/* 227 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct DBusCondVar" },
-	/* 228 */ { EMU_HL_POINTER, 0, 229, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct DBusCondVar *)" },
-	/* 229 */ { EMU_HL_FUNCTION, 0, 1, 337, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusCondVar *)" },
-	/* 230 */ { EMU_HL_POINTER, 0, 231, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct DBusCondVar *, struct DBusMutex *)" },
-	/* 231 */ { EMU_HL_FUNCTION, 0, 1, 338, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusCondVar *, struct DBusMutex *)" },
-	/* 232 */ { EMU_HL_POINTER, 0, 233, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned int (*)(struct DBusCondVar *, struct DBusMutex *, int)" },
-	/* 233 */ { EMU_HL_FUNCTION, 0, 15, 340, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusCondVar *, struct DBusMutex *, int)" },
-	/* 234 */ { EMU_HL_POINTER, 0, 203, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(void)" },
-	/* 235 */ { EMU_HL_FUNCTION, 0, 15, 344, 0, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (void)" },
-	/* 236 */ { EMU_HL_FUNCTION, 0, 16, 344, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void *(struct DBusTimeout *)" },
-	/* 237 */ { EMU_HL_FUNCTION, 0, 15, 345, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusTimeout *)" },
-	/* 238 */ { EMU_HL_FUNCTION, 0, 29, 346, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct DBusTimeout *)" },
-	/* 239 */ { EMU_HL_FUNCTION, 0, 1, 347, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusTimeout *, void *, void (*)(void *))" },
-	/* 240 */ { EMU_HL_FUNCTION, 0, 10, 350, 1, { 0, 0, 0 }, { 0, 0, 0 }, "char *(struct DBusError *)" },
-	/* 241 */ { EMU_HL_FUNCTION, 0, 15, 351, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (int)" },
-	/* 242 */ { EMU_HL_FUNCTION, 0, 16, 352, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void *(struct DBusWatch *)" },
-	/* 243 */ { EMU_HL_FUNCTION, 0, 15, 353, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusWatch *)" },
-	/* 244 */ { EMU_HL_FUNCTION, 0, 29, 354, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct DBusWatch *)" },
-	/* 245 */ { EMU_HL_FUNCTION, 0, 15, 355, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct DBusWatch *, unsigned int)" },
-	/* 246 */ { EMU_HL_FUNCTION, 0, 1, 357, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct DBusWatch *, void *, void (*)(void *))" },
+	/* 0 */ { EMU_HL_FUNCTION, 0, 1, 0, 1, { 0, 0, 0 }, { 0, 0, 0 }, 0 }, // "void (struct DBusAddressEntry **)"
+	/* 1 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 34 }, // "void"
+	/* 2 */ { EMU_HL_POINTER, 0, 3, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 39 }, // "struct DBusAddressEntry **"
+	/* 3 */ { EMU_HL_POINTER, 0, 4, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 66 }, // "struct DBusAddressEntry *"
+	/* 4 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 92 }, // "struct DBusAddressEntry"
+	/* 5 */ { EMU_HL_FUNCTION, 0, 6, 1, 1, { 0, 0, 0 }, { 0, 0, 0 }, 116 }, // "const char *(struct DBusAddressEntry *)"
+	/* 6 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 7, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 156 }, // "const char *"
+	/* 7 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 169 }, // "const char"
+	/* 8 */ { EMU_HL_FUNCTION, 0, 6, 2, 2, { 0, 0, 0 }, { 0, 0, 0 }, 180 }, // "const char *(struct DBusAddressEntry *, const char *)"
+	/* 9 */ { EMU_HL_FUNCTION, 0, 10, 4, 1, { 0, 0, 0 }, { 0, 0, 0 }, 234 }, // "char *(const char *)"
+	/* 10 */ { EMU_HL_POINTER, 0, 11, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 255 }, // "char *"
+	/* 11 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 262 }, // "char"
+	/* 12 */ { EMU_HL_FUNCTION, 0, 10, 5, 2, { 0, 0, 0 }, { 0, 0, 0 }, 267 }, // "char *(const char *, struct DBusError *)"
+	/* 13 */ { EMU_HL_POINTER, 0, 14, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 308 }, // "struct DBusError *"
+	/* 14 */ { EMU_HL_STRUCT, EMU_HL_F_BITFIELDS, 0, 0, 8, { 16, 32, 16 }, { 4, 8, 4 }, 327 }, // "struct DBusError"
+	/* 15 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 344 }, // "unsigned int"
+	/* 16 */ { EMU_HL_POINTER, 0, 1, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 357 }, // "void *"
+	/* 17 */ { EMU_HL_FUNCTION, 0, 1, 7, 3, { 0, 0, 0 }, { 0, 0, 0 }, 364 }, // "void (struct DBusConnection *, const char *, struct DBusError *)"
+	/* 18 */ { EMU_HL_POINTER, 0, 19, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 429 }, // "struct DBusConnection *"
+	/* 19 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 453 }, // "struct DBusConnection"
+	/* 20 */ { EMU_HL_FUNCTION, 0, 18, 10, 2, { 0, 0, 0 }, { 0, 0, 0 }, 475 }, // "struct DBusConnection *(DBusBusType, struct DBusError *)"
+	/* 21 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 532 }, // "DBusBusType"
+	/* 22 */ { EMU_HL_FUNCTION, 0, 10, 12, 2, { 0, 0, 0 }, { 0, 0, 0 }, 544 }, // "char *(struct DBusConnection *, struct DBusError *)"
+	/* 23 */ { EMU_HL_FUNCTION, 0, 6, 14, 1, { 0, 0, 0 }, { 0, 0, 0 }, 596 }, // "const char *(struct DBusConnection *)"
+	/* 24 */ { EMU_HL_FUNCTION, 0, 25, 15, 3, { 0, 0, 0 }, { 0, 0, 0 }, 634 }, // "unsigned long (struct DBusConnection *, const char *, struct DBusError *)"
+	/* 25 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 708 }, // "unsigned long"
+	/* 26 */ { EMU_HL_FUNCTION, 0, 15, 18, 3, { 0, 0, 0 }, { 0, 0, 0 }, 722 }, // "unsigned int (struct DBusConnection *, const char *, struct DBusError *)"
+	/* 27 */ { EMU_HL_FUNCTION, 0, 15, 21, 2, { 0, 0, 0 }, { 0, 0, 0 }, 795 }, // "unsigned int (struct DBusConnection *, struct DBusError *)"
+	/* 28 */ { EMU_HL_FUNCTION, 0, 29, 23, 3, { 0, 0, 0 }, { 0, 0, 0 }, 854 }, // "int (struct DBusConnection *, const char *, struct DBusError *)"
+	/* 29 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 918 }, // "int"
+	/* 30 */ { EMU_HL_FUNCTION, 0, 29, 26, 4, { 0, 0, 0 }, { 0, 0, 0 }, 922 }, // "int (struct DBusConnection *, const char *, unsigned int, struct DBusError *)"
+	/* 31 */ { EMU_HL_FUNCTION, 0, 15, 30, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1000 }, // "unsigned int (struct DBusConnection *, const char *)"
+	/* 32 */ { EMU_HL_FUNCTION, 0, 15, 32, 5, { 0, 0, 0 }, { 0, 0, 0 }, 1053 }, // "unsigned int (struct DBusConnection *, const char *, unsigned int, unsigned int *, struct DBusError *)"
+	/* 33 */ { EMU_HL_POINTER, 0, 15, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1156 }, // "unsigned int *"
+	/* 34 */ { EMU_HL_FUNCTION, 0, 15, 41, 4, { 0, 0, 0 }, { 0, 0, 0 }, 1171 }, // "unsigned int (struct DBusConnection *, DBusHandlerResult (*)(struct DBusConnection *, struct DBusMessage *, void *), void *, void (*)(void *))"
+	/* 35 */ { EMU_HL_POINTER, 0, 36, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1314 }, // "DBusHandlerResult (*)(struct DBusConnection *, struct DBusMessage *, void *)"
+	/* 36 */ { EMU_HL_FUNCTION, 0, 37, 37, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1391 }, // "DBusHandlerResult (struct DBusConnection *, struct DBusMessage *, void *)"
+	/* 37 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1465 }, // "DBusHandlerResult"
+	/* 38 */ { EMU_HL_POINTER, 0, 39, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1483 }, // "struct DBusMessage *"
+	/* 39 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1504 }, // "struct DBusMessage"
+	/* 40 */ { EMU_HL_POINTER, 0, 41, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1523 }, // "void (*)(void *)"
+	/* 41 */ { EMU_HL_FUNCTION, 0, 1, 40, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1540 }, // "void (void *)"
+	/* 42 */ { EMU_HL_FUNCTION, 0, 15, 45, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1554 }, // "unsigned int (int *)"
+	/* 43 */ { EMU_HL_POINTER, 0, 29, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1575 }, // "int *"
+	/* 44 */ { EMU_HL_FUNCTION, 0, 38, 46, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1581 }, // "struct DBusMessage *(struct DBusConnection *)"
+	/* 45 */ { EMU_HL_FUNCTION, 0, 15, 47, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1627 }, // "unsigned int (struct DBusConnection *, int)"
+	/* 46 */ { EMU_HL_FUNCTION, 0, 1, 49, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1671 }, // "void (struct DBusConnection *)"
+	/* 47 */ { EMU_HL_FUNCTION, 0, 48, 50, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1702 }, // "DBusDispatchStatus (struct DBusConnection *)"
+	/* 48 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1747 }, // "DBusDispatchStatus"
+	/* 49 */ { EMU_HL_FUNCTION, 0, 1, 51, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1766 }, // "void (int *)"
+	/* 50 */ { EMU_HL_FUNCTION, 0, 1, 52, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1779 }, // "void (struct DBusConnection *, struct DBusPreallocatedSend *)"
+	/* 51 */ { EMU_HL_POINTER, 0, 52, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1841 }, // "struct DBusPreallocatedSend *"
+	/* 52 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1871 }, // "struct DBusPreallocatedSend"
+	/* 53 */ { EMU_HL_FUNCTION, 0, 15, 54, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1899 }, // "unsigned int (struct DBusConnection *, void **, int *)"
+	/* 54 */ { EMU_HL_POINTER, 0, 16, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1954 }, // "void **"
+	/* 55 */ { EMU_HL_FUNCTION, 0, 16, 57, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1962 }, // "void *(struct DBusConnection *, int)"
+	/* 56 */ { EMU_HL_FUNCTION, 0, 15, 59, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1999 }, // "unsigned int (struct DBusConnection *)"
+	/* 57 */ { EMU_HL_FUNCTION, 0, 58, 60, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2038 }, // "long (struct DBusConnection *)"
+	/* 58 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2069 }, // "long"
+	/* 59 */ { EMU_HL_FUNCTION, 0, 15, 61, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2074 }, // "unsigned int (struct DBusConnection *, const char *, void **)"
+	/* 60 */ { EMU_HL_FUNCTION, 0, 10, 64, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2136 }, // "char *(struct DBusConnection *)"
+	/* 61 */ { EMU_HL_FUNCTION, 0, 15, 65, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2168 }, // "unsigned int (struct DBusConnection *, int *)"
+	/* 62 */ { EMU_HL_FUNCTION, 0, 15, 67, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2214 }, // "unsigned int (struct DBusConnection *, unsigned long *)"
+	/* 63 */ { EMU_HL_POINTER, 0, 25, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2270 }, // "unsigned long *"
+	/* 64 */ { EMU_HL_FUNCTION, 0, 15, 69, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2286 }, // "unsigned int (struct DBusConnection *, char **)"
+	/* 65 */ { EMU_HL_POINTER, 0, 10, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2334 }, // "char **"
+	/* 66 */ { EMU_HL_FUNCTION, 0, 15, 71, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2342 }, // "unsigned int (struct DBusConnection *, const char *, char ***)"
+	/* 67 */ { EMU_HL_POINTER, 0, 65, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2405 }, // "char ***"
+	/* 68 */ { EMU_HL_FUNCTION, 0, 18, 74, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2414 }, // "struct DBusConnection *(const char *, struct DBusError *)"
+	/* 69 */ { EMU_HL_FUNCTION, 0, 51, 76, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2472 }, // "struct DBusPreallocatedSend *(struct DBusConnection *)"
+	/* 70 */ { EMU_HL_FUNCTION, 0, 18, 77, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2527 }, // "struct DBusConnection *(struct DBusConnection *)"
+	/* 71 */ { EMU_HL_FUNCTION, 0, 15, 80, 4, { 0, 0, 0 }, { 0, 0, 0 }, 2576 }, // "unsigned int (struct DBusConnection *, const char *, const struct DBusObjectPathVTable *, void *)"
+	/* 72 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 73, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2674 }, // "const struct DBusObjectPathVTable *"
+	/* 73 */ { EMU_HL_STRUCT, 0, 0, 8, 6, { 24, 48, 24 }, { 4, 8, 4 }, 2710 }, // "const struct DBusObjectPathVTable"
+	/* 74 */ { EMU_HL_POINTER, 0, 75, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2744 }, // "void (*)(struct DBusConnection *, void *)"
+	/* 75 */ { EMU_HL_FUNCTION, 0, 1, 78, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2786 }, // "void (struct DBusConnection *, void *)"
+	/* 76 */ { EMU_HL_FUNCTION, 0, 1, 84, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2825 }, // "void (struct DBusConnection *, DBusHandlerResult (*)(struct DBusConnection *, struct DBusMessage *, void *), void *)"
+	/* 77 */ { EMU_HL_FUNCTION, 0, 1, 87, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2942 }, // "void (struct DBusConnection *, struct DBusMessage *)"
+	/* 78 */ { EMU_HL_FUNCTION, 0, 15, 89, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2995 }, // "unsigned int (struct DBusConnection *, struct DBusMessage *, unsigned int *)"
+	/* 79 */ { EMU_HL_FUNCTION, 0, 1, 92, 4, { 0, 0, 0 }, { 0, 0, 0 }, 3072 }, // "void (struct DBusConnection *, struct DBusPreallocatedSend *, struct DBusMessage *, unsigned int *)"
+	/* 80 */ { EMU_HL_FUNCTION, 0, 15, 96, 4, { 0, 0, 0 }, { 0, 0, 0 }, 3172 }, // "unsigned int (struct DBusConnection *, struct DBusMessage *, struct DBusPendingCall **, int)"
+	/* 81 */ { EMU_HL_POINTER, 0, 82, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3265 }, // "struct DBusPendingCall **"
+	/* 82 */ { EMU_HL_POINTER, 0, 83, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3291 }, // "struct DBusPendingCall *"
+	/* 83 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 3316 }, // "struct DBusPendingCall"
+	/* 84 */ { EMU_HL_FUNCTION, 0, 38, 100, 4, { 0, 0, 0 }, { 0, 0, 0 }, 3339 }, // "struct DBusMessage *(struct DBusConnection *, struct DBusMessage *, int, struct DBusError *)"
+	/* 85 */ { EMU_HL_FUNCTION, 0, 1, 104, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3432 }, // "void (struct DBusConnection *, unsigned int)"
+	/* 86 */ { EMU_HL_FUNCTION, 0, 1, 106, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3477 }, // "void (unsigned int)"
+	/* 87 */ { EMU_HL_FUNCTION, 0, 15, 107, 4, { 0, 0, 0 }, { 0, 0, 0 }, 3497 }, // "unsigned int (struct DBusConnection *, int, void *, void (*)(void *))"
+	/* 88 */ { EMU_HL_FUNCTION, 0, 1, 114, 4, { 0, 0, 0 }, { 0, 0, 0 }, 3567 }, // "void (struct DBusConnection *, void (*)(struct DBusConnection *, DBusDispatchStatus, void *), void *, void (*)(void *))"
+	/* 89 */ { EMU_HL_POINTER, 0, 90, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3687 }, // "void (*)(struct DBusConnection *, DBusDispatchStatus, void *)"
+	/* 90 */ { EMU_HL_FUNCTION, 0, 1, 111, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3749 }, // "void (struct DBusConnection *, DBusDispatchStatus, void *)"
+	/* 91 */ { EMU_HL_FUNCTION, 0, 1, 118, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3808 }, // "void (struct DBusConnection *, long)"
+	/* 92 */ { EMU_HL_FUNCTION, 0, 15, 124, 6, { 0, 0, 0 }, { 0, 0, 0 }, 3845 }, // "unsigned int (struct DBusConnection *, unsigned int (*)(struct DBusTimeout *, void *), void (*)(struct DBusTimeout *, void *), void (*)(struct DBusTimeout *, void *), void *, void (*)(void *))"
+	/* 93 */ { EMU_HL_POINTER, 0, 94, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4038 }, // "unsigned int (*)(struct DBusTimeout *, void *)"
+	/* 94 */ { EMU_HL_FUNCTION, 0, 15, 120, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4085 }, // "unsigned int (struct DBusTimeout *, void *)"
+	/* 95 */ { EMU_HL_POINTER, 0, 96, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4129 }, // "struct DBusTimeout *"
+	/* 96 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 4150 }, // "struct DBusTimeout"
+	/* 97 */ { EMU_HL_POINTER, 0, 98, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4169 }, // "void (*)(struct DBusTimeout *, void *)"
+	/* 98 */ { EMU_HL_FUNCTION, 0, 1, 122, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4208 }, // "void (struct DBusTimeout *, void *)"
+	/* 99 */ { EMU_HL_FUNCTION, 0, 1, 133, 4, { 0, 0, 0 }, { 0, 0, 0 }, 4244 }, // "void (struct DBusConnection *, unsigned int (*)(struct DBusConnection *, unsigned long, void *), void *, void (*)(void *))"
+	/* 100 */ { EMU_HL_POINTER, 0, 101, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4367 }, // "unsigned int (*)(struct DBusConnection *, unsigned long, void *)"
+	/* 101 */ { EMU_HL_FUNCTION, 0, 15, 130, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4432 }, // "unsigned int (struct DBusConnection *, unsigned long, void *)"
+	/* 102 */ { EMU_HL_FUNCTION, 0, 1, 137, 4, { 0, 0, 0 }, { 0, 0, 0 }, 4494 }, // "void (struct DBusConnection *, void (*)(void *), void *, void (*)(void *))"
+	/* 103 */ { EMU_HL_FUNCTION, 0, 15, 145, 6, { 0, 0, 0 }, { 0, 0, 0 }, 4569 }, // "unsigned int (struct DBusConnection *, unsigned int (*)(struct DBusWatch *, void *), void (*)(struct DBusWatch *, void *), void (*)(struct DBusWatch *, void *), void *, void (*)(void *))"
+	/* 104 */ { EMU_HL_POINTER, 0, 105, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4756 }, // "unsigned int (*)(struct DBusWatch *, void *)"
+	/* 105 */ { EMU_HL_FUNCTION, 0, 15, 141, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4801 }, // "unsigned int (struct DBusWatch *, void *)"
+	/* 106 */ { EMU_HL_POINTER, 0, 107, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4843 }, // "struct DBusWatch *"
+	/* 107 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 4862 }, // "struct DBusWatch"
+	/* 108 */ { EMU_HL_POINTER, 0, 109, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4879 }, // "void (*)(struct DBusWatch *, void *)"
+	/* 109 */ { EMU_HL_FUNCTION, 0, 1, 143, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4916 }, // "void (struct DBusWatch *, void *)"
+	/* 110 */ { EMU_HL_FUNCTION, 0, 1, 154, 4, { 0, 0, 0 }, { 0, 0, 0 }, 4950 }, // "void (struct DBusConnection *, unsigned int (*)(struct DBusConnection *, const char *, void *), void *, void (*)(void *))"
+	/* 111 */ { EMU_HL_POINTER, 0, 112, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5072 }, // "unsigned int (*)(struct DBusConnection *, const char *, void *)"
+	/* 112 */ { EMU_HL_FUNCTION, 0, 15, 151, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5136 }, // "unsigned int (struct DBusConnection *, const char *, void *)"
+	/* 113 */ { EMU_HL_FUNCTION, 0, 15, 158, 5, { 0, 0, 0 }, { 0, 0, 0 }, 5197 }, // "unsigned int (struct DBusConnection *, const char *, const struct DBusObjectPathVTable *, void *, struct DBusError *)"
+	/* 114 */ { EMU_HL_FUNCTION, 0, 1, 163, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5315 }, // "void (struct DBusError *)"
+	/* 115 */ { EMU_HL_FUNCTION, 0, 15, 164, 2, { 0, 0, 0 }, { 0, 0, 0 }, 5341 }, // "unsigned int (const struct DBusError *, const char *)"
+	/* 116 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 14, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5395 }, // "const struct DBusError *"
+	/* 117 */ { EMU_HL_FUNCTION, 0, 15, 166, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5420 }, // "unsigned int (const struct DBusError *)"
+	/* 118 */ { EMU_HL_FUNCTION, 0, 1, 167, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5460 }, // "void (char **)"
+	/* 119 */ { EMU_HL_FUNCTION, 0, 10, 168, 0, { 0, 0, 0 }, { 0, 0, 0 }, 5475 }, // "char *(void)"
+	/* 120 */ { EMU_HL_FUNCTION, 0, 1, 168, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5488 }, // "void (int *, int *, int *)"
+	/* 121 */ { EMU_HL_FUNCTION, 0, 16, 171, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5515 }, // "void *(unsigned long)"
+	/* 122 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 708 }, // "unsigned long"
+	/* 123 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 15, 172, 2, { 0, 0, 0 }, { 0, 0, 0 }, 5537 }, // "unsigned int (struct DBusMessage *, int, ...)"
+	/* 124 */ { EMU_HL_FUNCTION, 0, 15, 174, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5583 }, // "unsigned int (struct DBusMessage *, int, struct __va_list_tag *)"
+	/* 125 */ { EMU_HL_POINTER, 0, 126, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5648 }, // "struct __va_list_tag *"
+	/* 126 */ { EMU_HL_FOREIGN, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 5671 }, // "struct __va_list_tag"
+	/* 127 */ { EMU_HL_FUNCTION, 0, 15, 177, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5692 }, // "unsigned int (struct DBusMessage *)"
+	/* 128 */ { EMU_HL_FUNCTION, 0, 38, 178, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5728 }, // "struct DBusMessage *(const struct DBusMessage *)"
+	/* 129 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 39, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5777 }, // "const struct DBusMessage *"
+	/* 130 */ { EMU_HL_FUNCTION, 0, 38, 179, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5804 }, // "struct DBusMessage *(const char *, int, struct DBusError *)"
+	/* 131 */ { EMU_HL_FUNCTION, 0, 29, 182, 2, { 0, 0, 0 }, { 0, 0, 0 }, 5864 }, // "int (const char *, int)"
+	/* 132 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 15, 184, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5888 }, // "unsigned int (struct DBusMessage *, struct DBusError *, int, ...)"
+	/* 133 */ { EMU_HL_FUNCTION, 0, 15, 187, 4, { 0, 0, 0 }, { 0, 0, 0 }, 5954 }, // "unsigned int (struct DBusMessage *, struct DBusError *, int, struct __va_list_tag *)"
+	/* 134 */ { EMU_HL_FUNCTION, 0, 6, 191, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6039 }, // "const char *(struct DBusMessage *)"
+	/* 135 */ { EMU_HL_FUNCTION, 0, 16, 192, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6074 }, // "void *(struct DBusMessage *, int)"
+	/* 136 */ { EMU_HL_FUNCTION, 0, 15, 194, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6108 }, // "unsigned int (struct DBusMessage *, char ***)"
+	/* 137 */ { EMU_HL_FUNCTION, 0, 29, 196, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6154 }, // "int (struct DBusMessage *)"
+	/* 138 */ { EMU_HL_FUNCTION, 0, 15, 197, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6181 }, // "unsigned int (struct DBusMessage *, const char *)"
+	/* 139 */ { EMU_HL_FUNCTION, 0, 15, 199, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6231 }, // "unsigned int (struct DBusMessage *, const char *, const char *)"
+	/* 140 */ { EMU_HL_FUNCTION, 0, 1, 202, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6295 }, // "void (struct DBusMessageIter *, struct DBusMessageIter *)"
+	/* 141 */ { EMU_HL_POINTER, 0, 142, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6353 }, // "struct DBusMessageIter *"
+	/* 142 */ { EMU_HL_STRUCT, 0, 0, 14, 14, { 56, 72, 56 }, { 4, 8, 4 }, 6378 }, // "struct DBusMessageIter"
+	/* 143 */ { EMU_HL_FUNCTION, 0, 15, 204, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6401 }, // "unsigned int (struct DBusMessageIter *, int, const void *)"
+	/* 144 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 145, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6460 }, // "const void *"
+	/* 145 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 6473 }, // "const void"
+	/* 146 */ { EMU_HL_FUNCTION, 0, 15, 207, 4, { 0, 0, 0 }, { 0, 0, 0 }, 6484 }, // "unsigned int (struct DBusMessageIter *, int, const void *, int)"
+	/* 147 */ { EMU_HL_FUNCTION, 0, 15, 211, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6548 }, // "unsigned int (struct DBusMessageIter *, struct DBusMessageIter *)"
+	/* 148 */ { EMU_HL_FUNCTION, 0, 29, 213, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6614 }, // "int (struct DBusMessageIter *)"
+	/* 149 */ { EMU_HL_FUNCTION, 0, 1, 214, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6645 }, // "void (struct DBusMessageIter *, void *)"
+	/* 150 */ { EMU_HL_FUNCTION, 0, 1, 216, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6685 }, // "void (struct DBusMessageIter *, void *, int *)"
+	/* 151 */ { EMU_HL_FUNCTION, 0, 10, 219, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6732 }, // "char *(struct DBusMessageIter *)"
+	/* 152 */ { EMU_HL_FUNCTION, 0, 15, 220, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6765 }, // "unsigned int (struct DBusMessageIter *)"
+	/* 153 */ { EMU_HL_FUNCTION, 0, 15, 221, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6805 }, // "unsigned int (struct DBusMessage *, struct DBusMessageIter *)"
+	/* 154 */ { EMU_HL_FUNCTION, 0, 1, 223, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6867 }, // "void (struct DBusMessage *, struct DBusMessageIter *)"
+	/* 155 */ { EMU_HL_FUNCTION, 0, 1, 225, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6921 }, // "void (struct DBusMessageIter *)"
+	/* 156 */ { EMU_HL_FUNCTION, 0, 15, 226, 4, { 0, 0, 0 }, { 0, 0, 0 }, 6953 }, // "unsigned int (struct DBusMessageIter *, int, const char *, struct DBusMessageIter *)"
+	/* 157 */ { EMU_HL_FUNCTION, 0, 1, 230, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7038 }, // "void (struct DBusMessage *)"
+	/* 158 */ { EMU_HL_FUNCTION, 0, 15, 231, 3, { 0, 0, 0 }, { 0, 0, 0 }, 7066 }, // "unsigned int (struct DBusMessage *, char **, int *)"
+	/* 159 */ { EMU_HL_FUNCTION, 0, 38, 234, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7118 }, // "struct DBusMessage *(int)"
+	/* 160 */ { EMU_HL_FUNCTION, 0, 38, 235, 3, { 0, 0, 0 }, { 0, 0, 0 }, 7144 }, // "struct DBusMessage *(struct DBusMessage *, const char *, const char *)"
+	/* 161 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 38, 238, 3, { 0, 0, 0 }, { 0, 0, 0 }, 7215 }, // "struct DBusMessage *(struct DBusMessage *, const char *, const char *, ...)"
+	/* 162 */ { EMU_HL_FUNCTION, 0, 38, 241, 4, { 0, 0, 0 }, { 0, 0, 0 }, 7291 }, // "struct DBusMessage *(const char *, const char *, const char *, const char *)"
+	/* 163 */ { EMU_HL_FUNCTION, 0, 38, 245, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7368 }, // "struct DBusMessage *(struct DBusMessage *)"
+	/* 164 */ { EMU_HL_FUNCTION, 0, 38, 246, 3, { 0, 0, 0 }, { 0, 0, 0 }, 7411 }, // "struct DBusMessage *(const char *, const char *, const char *)"
+	/* 165 */ { EMU_HL_FUNCTION, 0, 1, 249, 2, { 0, 0, 0 }, { 0, 0, 0 }, 7474 }, // "void (struct DBusMessage *, unsigned int)"
+	/* 166 */ { EMU_HL_FUNCTION, 0, 15, 251, 4, { 0, 0, 0 }, { 0, 0, 0 }, 7516 }, // "unsigned int (struct DBusMessage *, int, void *, void (*)(void *))"
+	/* 167 */ { EMU_HL_FUNCTION, 0, 15, 255, 2, { 0, 0, 0 }, { 0, 0, 0 }, 7583 }, // "unsigned int (struct DBusMessage *, unsigned int)"
+	/* 168 */ { EMU_HL_FUNCTION, 0, 29, 257, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7633 }, // "int (const char *)"
+	/* 169 */ { EMU_HL_FUNCTION, 0, 6, 258, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7652 }, // "const char *(int)"
+	/* 170 */ { EMU_HL_FUNCTION, 0, 1, 259, 2, { 0, 0, 0 }, { 0, 0, 0 }, 7670 }, // "void (struct DBusError *, struct DBusError *)"
+	/* 171 */ { EMU_HL_FUNCTION, 0, 15, 261, 4, { 0, 0, 0 }, { 0, 0, 0 }, 7716 }, // "unsigned int (const char *, struct DBusAddressEntry ***, int *, struct DBusError *)"
+	/* 172 */ { EMU_HL_POINTER, 0, 2, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7800 }, // "struct DBusAddressEntry ***"
+	/* 173 */ { EMU_HL_FUNCTION, 0, 1, 265, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7828 }, // "void (struct DBusPendingCall *)"
+	/* 174 */ { EMU_HL_FUNCTION, 0, 15, 266, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7860 }, // "unsigned int (struct DBusPendingCall *)"
+	/* 175 */ { EMU_HL_FUNCTION, 0, 16, 267, 2, { 0, 0, 0 }, { 0, 0, 0 }, 7900 }, // "void *(struct DBusPendingCall *, int)"
+	/* 176 */ { EMU_HL_FUNCTION, 0, 82, 269, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7938 }, // "struct DBusPendingCall *(struct DBusPendingCall *)"
+	/* 177 */ { EMU_HL_FUNCTION, 0, 15, 270, 4, { 0, 0, 0 }, { 0, 0, 0 }, 7989 }, // "unsigned int (struct DBusPendingCall *, int, void *, void (*)(void *))"
+	/* 178 */ { EMU_HL_FUNCTION, 0, 15, 276, 4, { 0, 0, 0 }, { 0, 0, 0 }, 8060 }, // "unsigned int (struct DBusPendingCall *, void (*)(struct DBusPendingCall *, void *), void *, void (*)(void *))"
+	/* 179 */ { EMU_HL_POINTER, 0, 180, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8170 }, // "void (*)(struct DBusPendingCall *, void *)"
+	/* 180 */ { EMU_HL_FUNCTION, 0, 1, 274, 2, { 0, 0, 0 }, { 0, 0, 0 }, 8213 }, // "void (struct DBusPendingCall *, void *)"
+	/* 181 */ { EMU_HL_FUNCTION, 0, 38, 280, 1, { 0, 0, 0 }, { 0, 0, 0 }, 8253 }, // "struct DBusMessage *(struct DBusPendingCall *)"
+	/* 182 */ { EMU_HL_FUNCTION, 0, 16, 281, 2, { 0, 0, 0 }, { 0, 0, 0 }, 8300 }, // "void *(void *, unsigned long)"
+	/* 183 */ { EMU_HL_FUNCTION, 0, 1, 283, 1, { 0, 0, 0 }, { 0, 0, 0 }, 8330 }, // "void (struct DBusServer *)"
+	/* 184 */ { EMU_HL_POINTER, 0, 185, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8357 }, // "struct DBusServer *"
+	/* 185 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 8377 }, // "struct DBusServer"
+	/* 186 */ { EMU_HL_FUNCTION, 0, 10, 284, 1, { 0, 0, 0 }, { 0, 0, 0 }, 8395 }, // "char *(struct DBusServer *)"
+	/* 187 */ { EMU_HL_FUNCTION, 0, 16, 285, 2, { 0, 0, 0 }, { 0, 0, 0 }, 8423 }, // "void *(struct DBusServer *, int)"
+	/* 188 */ { EMU_HL_FUNCTION, 0, 15, 287, 1, { 0, 0, 0 }, { 0, 0, 0 }, 8456 }, // "unsigned int (struct DBusServer *)"
+	/* 189 */ { EMU_HL_FUNCTION, 0, 184, 288, 2, { 0, 0, 0 }, { 0, 0, 0 }, 8491 }, // "struct DBusServer *(const char *, struct DBusError *)"
+	/* 190 */ { EMU_HL_FUNCTION, 0, 184, 290, 1, { 0, 0, 0 }, { 0, 0, 0 }, 8545 }, // "struct DBusServer *(struct DBusServer *)"
+	/* 191 */ { EMU_HL_FUNCTION, 0, 15, 291, 2, { 0, 0, 0 }, { 0, 0, 0 }, 8586 }, // "unsigned int (struct DBusServer *, const char **)"
+	/* 192 */ { EMU_HL_POINTER, 0, 6, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8636 }, // "const char **"
+	/* 193 */ { EMU_HL_FUNCTION, 0, 15, 293, 4, { 0, 0, 0 }, { 0, 0, 0 }, 8650 }, // "unsigned int (struct DBusServer *, int, void *, void (*)(void *))"
+	/* 194 */ { EMU_HL_FUNCTION, 0, 1, 300, 4, { 0, 0, 0 }, { 0, 0, 0 }, 8716 }, // "void (struct DBusServer *, void (*)(struct DBusServer *, struct DBusConnection *, void *), void *, void (*)(void *))"
+	/* 195 */ { EMU_HL_POINTER, 0, 196, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8833 }, // "void (*)(struct DBusServer *, struct DBusConnection *, void *)"
+	/* 196 */ { EMU_HL_FUNCTION, 0, 1, 297, 3, { 0, 0, 0 }, { 0, 0, 0 }, 8896 }, // "void (struct DBusServer *, struct DBusConnection *, void *)"
+	/* 197 */ { EMU_HL_FUNCTION, 0, 15, 304, 6, { 0, 0, 0 }, { 0, 0, 0 }, 8956 }, // "unsigned int (struct DBusServer *, unsigned int (*)(struct DBusTimeout *, void *), void (*)(struct DBusTimeout *, void *), void (*)(struct DBusTimeout *, void *), void *, void (*)(void *))"
+	/* 198 */ { EMU_HL_FUNCTION, 0, 15, 310, 6, { 0, 0, 0 }, { 0, 0, 0 }, 9145 }, // "unsigned int (struct DBusServer *, unsigned int (*)(struct DBusWatch *, void *), void (*)(struct DBusWatch *, void *), void (*)(struct DBusWatch *, void *), void *, void (*)(void *))"
+	/* 199 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 1, 316, 3, { 0, 0, 0 }, { 0, 0, 0 }, 9328 }, // "void (struct DBusError *, const char *, const char *, ...)"
+	/* 200 */ { EMU_HL_FUNCTION, 0, 1, 319, 3, { 0, 0, 0 }, { 0, 0, 0 }, 9387 }, // "void (struct DBusError *, const char *, const char *)"
+	/* 201 */ { EMU_HL_FUNCTION, 0, 15, 322, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9441 }, // "unsigned int (struct DBusError *, struct DBusMessage *)"
+	/* 202 */ { EMU_HL_FUNCTION, 0, 15, 324, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9497 }, // "unsigned int (const char *, const char *)"
+	/* 203 */ { EMU_HL_FUNCTION, 0, 1, 326, 0, { 0, 0, 0 }, { 0, 0, 0 }, 9539 }, // "void (void)"
+	/* 204 */ { EMU_HL_FUNCTION, 0, 29, 326, 1, { 0, 0, 0 }, { 0, 0, 0 }, 9551 }, // "int (const DBusSignatureIter *)"
+	/* 205 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 206, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9583 }, // "const DBusSignatureIter *"
+	/* 206 */ { EMU_HL_STRUCT, 0, 0, 28, 5, { 20, 32, 20 }, { 4, 8, 4 }, 9609 }, // "const DBusSignatureIter"
+	/* 207 */ { EMU_HL_FUNCTION, 0, 10, 327, 1, { 0, 0, 0 }, { 0, 0, 0 }, 9633 }, // "char *(const DBusSignatureIter *)"
+	/* 208 */ { EMU_HL_FUNCTION, 0, 1, 328, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9667 }, // "void (DBusSignatureIter *, const char *)"
+	/* 209 */ { EMU_HL_POINTER, 0, 206, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9708 }, // "DBusSignatureIter *"
+	/* 210 */ { EMU_HL_FUNCTION, 0, 15, 330, 1, { 0, 0, 0 }, { 0, 0, 0 }, 9728 }, // "unsigned int (DBusSignatureIter *)"
+	/* 211 */ { EMU_HL_FUNCTION, 0, 1, 331, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9763 }, // "void (const DBusSignatureIter *, DBusSignatureIter *)"
+	/* 212 */ { EMU_HL_FUNCTION, 0, 15, 333, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9817 }, // "unsigned int (const char *, struct DBusError *)"
+	/* 213 */ { EMU_HL_FUNCTION, 0, 15, 343, 1, { 0, 0, 0 }, { 0, 0, 0 }, 9865 }, // "unsigned int (const DBusThreadFunctions *)"
+	/* 214 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 215, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9908 }, // "const DBusThreadFunctions *"
+	/* 215 */ { EMU_HL_STRUCT, 0, 0, 33, 19, { 76, 152, 76 }, { 4, 8, 4 }, 9936 }, // "const DBusThreadFunctions"
+	/* 216 */ { EMU_HL_POINTER, 0, 217, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9962 }, // "struct DBusMutex *(*)(void)"
+	/* 217 */ { EMU_HL_FUNCTION, 0, 218, 335, 0, { 0, 0, 0 }, { 0, 0, 0 }, 9990 }, // "struct DBusMutex *(void)"
+	/* 218 */ { EMU_HL_POINTER, 0, 219, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10015 }, // "struct DBusMutex *"
+	/* 219 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 10034 }, // "struct DBusMutex"
+	/* 220 */ { EMU_HL_POINTER, 0, 221, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10051 }, // "void (*)(struct DBusMutex *)"
+	/* 221 */ { EMU_HL_FUNCTION, 0, 1, 335, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10080 }, // "void (struct DBusMutex *)"
+	/* 222 */ { EMU_HL_POINTER, 0, 223, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10106 }, // "unsigned int (*)(struct DBusMutex *)"
+	/* 223 */ { EMU_HL_FUNCTION, 0, 15, 336, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10143 }, // "unsigned int (struct DBusMutex *)"
+	/* 224 */ { EMU_HL_POINTER, 0, 225, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10177 }, // "struct DBusCondVar *(*)(void)"
+	/* 225 */ { EMU_HL_FUNCTION, 0, 226, 337, 0, { 0, 0, 0 }, { 0, 0, 0 }, 10207 }, // "struct DBusCondVar *(void)"
+	/* 226 */ { EMU_HL_POINTER, 0, 227, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10234 }, // "struct DBusCondVar *"
+	/* 227 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 10255 }, // "struct DBusCondVar"
+	/* 228 */ { EMU_HL_POINTER, 0, 229, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10274 }, // "void (*)(struct DBusCondVar *)"
+	/* 229 */ { EMU_HL_FUNCTION, 0, 1, 337, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10305 }, // "void (struct DBusCondVar *)"
+	/* 230 */ { EMU_HL_POINTER, 0, 231, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10333 }, // "void (*)(struct DBusCondVar *, struct DBusMutex *)"
+	/* 231 */ { EMU_HL_FUNCTION, 0, 1, 338, 2, { 0, 0, 0 }, { 0, 0, 0 }, 10384 }, // "void (struct DBusCondVar *, struct DBusMutex *)"
+	/* 232 */ { EMU_HL_POINTER, 0, 233, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10432 }, // "unsigned int (*)(struct DBusCondVar *, struct DBusMutex *, int)"
+	/* 233 */ { EMU_HL_FUNCTION, 0, 15, 340, 3, { 0, 0, 0 }, { 0, 0, 0 }, 10496 }, // "unsigned int (struct DBusCondVar *, struct DBusMutex *, int)"
+	/* 234 */ { EMU_HL_POINTER, 0, 203, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10557 }, // "void (*)(void)"
+	/* 235 */ { EMU_HL_FUNCTION, 0, 15, 344, 0, { 0, 0, 0 }, { 0, 0, 0 }, 10572 }, // "unsigned int (void)"
+	/* 236 */ { EMU_HL_FUNCTION, 0, 16, 344, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10592 }, // "void *(struct DBusTimeout *)"
+	/* 237 */ { EMU_HL_FUNCTION, 0, 15, 345, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10621 }, // "unsigned int (struct DBusTimeout *)"
+	/* 238 */ { EMU_HL_FUNCTION, 0, 29, 346, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10657 }, // "int (struct DBusTimeout *)"
+	/* 239 */ { EMU_HL_FUNCTION, 0, 1, 347, 3, { 0, 0, 0 }, { 0, 0, 0 }, 10684 }, // "void (struct DBusTimeout *, void *, void (*)(void *))"
+	/* 240 */ { EMU_HL_FUNCTION, 0, 10, 350, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10738 }, // "char *(struct DBusError *)"
+	/* 241 */ { EMU_HL_FUNCTION, 0, 15, 351, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10765 }, // "unsigned int (int)"
+	/* 242 */ { EMU_HL_FUNCTION, 0, 16, 352, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10784 }, // "void *(struct DBusWatch *)"
+	/* 243 */ { EMU_HL_FUNCTION, 0, 15, 353, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10811 }, // "unsigned int (struct DBusWatch *)"
+	/* 244 */ { EMU_HL_FUNCTION, 0, 29, 354, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10845 }, // "int (struct DBusWatch *)"
+	/* 245 */ { EMU_HL_FUNCTION, 0, 15, 355, 2, { 0, 0, 0 }, { 0, 0, 0 }, 10870 }, // "unsigned int (struct DBusWatch *, unsigned int)"
+	/* 246 */ { EMU_HL_FUNCTION, 0, 1, 357, 3, { 0, 0, 0 }, { 0, 0, 0 }, 10918 }, // "void (struct DBusWatch *, void *, void (*)(void *))"
 };
 
 static const struct emu_hl_field fields[] = {
-	{ 6, 0, EMU_HL_FA_STRING, 0, { 0, 0, 0 }, "name" },
-	{ 6, 0, EMU_HL_FA_STRING, 0, { 32, 64, 32 }, "message" },
-	{ 15, 1, 0, 0, { 64, 128, 64 }, "dummy1" },
-	{ 15, 1, 0, 0, { 65, 129, 65 }, "dummy2" },
-	{ 15, 1, 0, 0, { 66, 130, 66 }, "dummy3" },
-	{ 15, 1, 0, 0, { 67, 131, 67 }, "dummy4" },
-	{ 15, 1, 0, 0, { 68, 132, 68 }, "dummy5" },
-	{ 16, 0, 0, 0, { 96, 192, 96 }, "padding1" },
-	{ 74, 0, 0, 0, { 0, 0, 0 }, "unregister_function" },
-	{ 35, 0, 0, 0, { 32, 64, 32 }, "message_function" },
-	{ 40, 0, 0, 0, { 64, 128, 64 }, "dbus_internal_pad1" },
-	{ 40, 0, 0, 0, { 96, 192, 96 }, "dbus_internal_pad2" },
-	{ 40, 0, 0, 0, { 128, 256, 128 }, "dbus_internal_pad3" },
-	{ 40, 0, 0, 0, { 160, 320, 160 }, "dbus_internal_pad4" },
-	{ 16, 0, 0, 0, { 0, 0, 0 }, "dummy1" },
-	{ 16, 0, 0, 0, { 32, 64, 32 }, "dummy2" },
-	{ 15, 0, 0, 0, { 64, 128, 64 }, "dummy3" },
-	{ 29, 0, 0, 0, { 96, 160, 96 }, "dummy4" },
-	{ 29, 0, 0, 0, { 128, 192, 128 }, "dummy5" },
-	{ 29, 0, 0, 0, { 160, 224, 160 }, "dummy6" },
-	{ 29, 0, 0, 0, { 192, 256, 192 }, "dummy7" },
-	{ 29, 0, 0, 0, { 224, 288, 224 }, "dummy8" },
-	{ 29, 0, 0, 0, { 256, 320, 256 }, "dummy9" },
-	{ 29, 0, 0, 0, { 288, 352, 288 }, "dummy10" },
-	{ 29, 0, 0, 0, { 320, 384, 320 }, "dummy11" },
-	{ 29, 0, 0, 0, { 352, 416, 352 }, "pad1" },
-	{ 16, 0, 0, 0, { 384, 448, 384 }, "pad2" },
-	{ 16, 0, 0, 0, { 416, 512, 416 }, "pad3" },
-	{ 16, 0, 0, 0, { 0, 0, 0 }, "dummy1" },
-	{ 16, 0, 0, 0, { 32, 64, 32 }, "dummy2" },
-	{ 15, 0, 0, 0, { 64, 128, 64 }, "dummy8" },
-	{ 29, 0, 0, 0, { 96, 160, 96 }, "dummy12" },
-	{ 29, 0, 0, 0, { 128, 192, 128 }, "dummy17" },
-	{ 15, 0, 0, 0, { 0, 0, 0 }, "mask" },
-	{ 216, 0, 0, 0, { 32, 64, 32 }, "mutex_new" },
-	{ 220, 0, 0, 0, { 64, 128, 64 }, "mutex_free" },
-	{ 222, 0, 0, 0, { 96, 192, 96 }, "mutex_lock" },
-	{ 222, 0, 0, 0, { 128, 256, 128 }, "mutex_unlock" },
-	{ 224, 0, 0, 0, { 160, 320, 160 }, "condvar_new" },
-	{ 228, 0, 0, 0, { 192, 384, 192 }, "condvar_free" },
-	{ 230, 0, 0, 0, { 224, 448, 224 }, "condvar_wait" },
-	{ 232, 0, 0, 0, { 256, 512, 256 }, "condvar_wait_timeout" },
-	{ 228, 0, 0, 0, { 288, 576, 288 }, "condvar_wake_one" },
-	{ 228, 0, 0, 0, { 320, 640, 320 }, "condvar_wake_all" },
-	{ 216, 0, 0, 0, { 352, 704, 352 }, "recursive_mutex_new" },
-	{ 220, 0, 0, 0, { 384, 768, 384 }, "recursive_mutex_free" },
-	{ 220, 0, 0, 0, { 416, 832, 416 }, "recursive_mutex_lock" },
-	{ 220, 0, 0, 0, { 448, 896, 448 }, "recursive_mutex_unlock" },
-	{ 234, 0, 0, 0, { 480, 960, 480 }, "padding1" },
-	{ 234, 0, 0, 0, { 512, 1024, 512 }, "padding2" },
-	{ 234, 0, 0, 0, { 544, 1088, 544 }, "padding3" },
-	{ 234, 0, 0, 0, { 576, 1152, 576 }, "padding4" },
+	{ 6, 0, EMU_HL_FA_STRING, 0, { 0, 0, 0 }, 10970 }, // "name"
+	{ 6, 0, EMU_HL_FA_STRING, 0, { 32, 64, 32 }, 10975 }, // "message"
+	{ 15, 1, 0, 0, { 64, 128, 64 }, 10983 }, // "dummy1"
+	{ 15, 1, 0, 0, { 65, 129, 65 }, 10990 }, // "dummy2"
+	{ 15, 1, 0, 0, { 66, 130, 66 }, 10997 }, // "dummy3"
+	{ 15, 1, 0, 0, { 67, 131, 67 }, 11004 }, // "dummy4"
+	{ 15, 1, 0, 0, { 68, 132, 68 }, 11011 }, // "dummy5"
+	{ 16, 0, 0, 0, { 96, 192, 96 }, 11018 }, // "padding1"
+	{ 74, 0, 0, 0, { 0, 0, 0 }, 11027 }, // "unregister_function"
+	{ 35, 0, 0, 0, { 32, 64, 32 }, 11047 }, // "message_function"
+	{ 40, 0, 0, 0, { 64, 128, 64 }, 11064 }, // "dbus_internal_pad1"
+	{ 40, 0, 0, 0, { 96, 192, 96 }, 11083 }, // "dbus_internal_pad2"
+	{ 40, 0, 0, 0, { 128, 256, 128 }, 11102 }, // "dbus_internal_pad3"
+	{ 40, 0, 0, 0, { 160, 320, 160 }, 11121 }, // "dbus_internal_pad4"
+	{ 16, 0, 0, 0, { 0, 0, 0 }, 10983 }, // "dummy1"
+	{ 16, 0, 0, 0, { 32, 64, 32 }, 10990 }, // "dummy2"
+	{ 15, 0, 0, 0, { 64, 128, 64 }, 10997 }, // "dummy3"
+	{ 29, 0, 0, 0, { 96, 160, 96 }, 11004 }, // "dummy4"
+	{ 29, 0, 0, 0, { 128, 192, 128 }, 11011 }, // "dummy5"
+	{ 29, 0, 0, 0, { 160, 224, 160 }, 11140 }, // "dummy6"
+	{ 29, 0, 0, 0, { 192, 256, 192 }, 11147 }, // "dummy7"
+	{ 29, 0, 0, 0, { 224, 288, 224 }, 11154 }, // "dummy8"
+	{ 29, 0, 0, 0, { 256, 320, 256 }, 11161 }, // "dummy9"
+	{ 29, 0, 0, 0, { 288, 352, 288 }, 11168 }, // "dummy10"
+	{ 29, 0, 0, 0, { 320, 384, 320 }, 11176 }, // "dummy11"
+	{ 29, 0, 0, 0, { 352, 416, 352 }, 11184 }, // "pad1"
+	{ 16, 0, 0, 0, { 384, 448, 384 }, 11189 }, // "pad2"
+	{ 16, 0, 0, 0, { 416, 512, 416 }, 11194 }, // "pad3"
+	{ 16, 0, 0, 0, { 0, 0, 0 }, 10983 }, // "dummy1"
+	{ 16, 0, 0, 0, { 32, 64, 32 }, 10990 }, // "dummy2"
+	{ 15, 0, 0, 0, { 64, 128, 64 }, 11154 }, // "dummy8"
+	{ 29, 0, 0, 0, { 96, 160, 96 }, 11199 }, // "dummy12"
+	{ 29, 0, 0, 0, { 128, 192, 128 }, 11207 }, // "dummy17"
+	{ 15, 0, 0, 0, { 0, 0, 0 }, 11215 }, // "mask"
+	{ 216, 0, 0, 0, { 32, 64, 32 }, 11220 }, // "mutex_new"
+	{ 220, 0, 0, 0, { 64, 128, 64 }, 11230 }, // "mutex_free"
+	{ 222, 0, 0, 0, { 96, 192, 96 }, 11241 }, // "mutex_lock"
+	{ 222, 0, 0, 0, { 128, 256, 128 }, 11252 }, // "mutex_unlock"
+	{ 224, 0, 0, 0, { 160, 320, 160 }, 11265 }, // "condvar_new"
+	{ 228, 0, 0, 0, { 192, 384, 192 }, 11277 }, // "condvar_free"
+	{ 230, 0, 0, 0, { 224, 448, 224 }, 11290 }, // "condvar_wait"
+	{ 232, 0, 0, 0, { 256, 512, 256 }, 11303 }, // "condvar_wait_timeout"
+	{ 228, 0, 0, 0, { 288, 576, 288 }, 11324 }, // "condvar_wake_one"
+	{ 228, 0, 0, 0, { 320, 640, 320 }, 11341 }, // "condvar_wake_all"
+	{ 216, 0, 0, 0, { 352, 704, 352 }, 11358 }, // "recursive_mutex_new"
+	{ 220, 0, 0, 0, { 384, 768, 384 }, 11378 }, // "recursive_mutex_free"
+	{ 220, 0, 0, 0, { 416, 832, 416 }, 11399 }, // "recursive_mutex_lock"
+	{ 220, 0, 0, 0, { 448, 896, 448 }, 11420 }, // "recursive_mutex_unlock"
+	{ 234, 0, 0, 0, { 480, 960, 480 }, 11018 }, // "padding1"
+	{ 234, 0, 0, 0, { 512, 1024, 512 }, 11443 }, // "padding2"
+	{ 234, 0, 0, 0, { 544, 1088, 544 }, 11452 }, // "padding3"
+	{ 234, 0, 0, 0, { 576, 1152, 576 }, 11461 }, // "padding4"
 };
 
 static const uint16_t params[] = {
@@ -343,248 +343,780 @@ static const struct emu_hl_named named[] = {
 };
 
 static const struct emu_hl_func funcs[] = {
-	{ "dbus_address_entries_free", 0, 0, 0 },
-	{ "dbus_address_entry_get_method", 5, 0, 0 },
-	{ "dbus_address_entry_get_value", 8, 0, 0 },
-	{ "dbus_address_escape_value", 9, 0, 0 },
-	{ "dbus_address_unescape_value", 12, 0, 0 },
-	{ "dbus_bus_add_match", 17, 0, 0 },
-	{ "dbus_bus_get", 20, 0, 0 },
-	{ "dbus_bus_get_id", 22, 0, 0 },
-	{ "dbus_bus_get_private", 20, 0, 0 },
-	{ "dbus_bus_get_unique_name", 23, 0, 0 },
-	{ "dbus_bus_get_unix_user", 24, 0, 0 },
-	{ "dbus_bus_name_has_owner", 26, 0, 0 },
-	{ "dbus_bus_register", 27, 0, 0 },
-	{ "dbus_bus_release_name", 28, 0, 0 },
-	{ "dbus_bus_remove_match", 17, 0, 0 },
-	{ "dbus_bus_request_name", 30, 0, 0 },
-	{ "dbus_bus_set_unique_name", 31, 0, 0 },
-	{ "dbus_bus_start_service_by_name", 32, 0, 0 },
-	{ "dbus_connection_add_filter", 34, 0, 0 },
-	{ "dbus_connection_allocate_data_slot", 42, 0, 0 },
-	{ "dbus_connection_borrow_message", 44, 0, 0 },
-	{ "dbus_connection_can_send_type", 45, 0, 0 },
-	{ "dbus_connection_close", 46, 0, 0 },
-	{ "dbus_connection_dispatch", 47, 0, 0 },
-	{ "dbus_connection_flush", 46, 0, 0 },
-	{ "dbus_connection_free_data_slot", 49, 0, 0 },
-	{ "dbus_connection_free_preallocated_send", 50, 0, 0 },
-	{ "dbus_connection_get_adt_audit_session_data", 53, 0, 0 },
-	{ "dbus_connection_get_data", 55, 0, 0 },
-	{ "dbus_connection_get_dispatch_status", 47, 0, 0 },
-	{ "dbus_connection_get_is_anonymous", 56, 0, 0 },
-	{ "dbus_connection_get_is_authenticated", 56, 0, 0 },
-	{ "dbus_connection_get_is_connected", 56, 0, 0 },
-	{ "dbus_connection_get_max_message_size", 57, 0, 0 },
-	{ "dbus_connection_get_max_message_unix_fds", 57, 0, 0 },
-	{ "dbus_connection_get_max_received_size", 57, 0, 0 },
-	{ "dbus_connection_get_max_received_unix_fds", 57, 0, 0 },
-	{ "dbus_connection_get_object_path_data", 59, 0, 0 },
-	{ "dbus_connection_get_outgoing_size", 57, 0, 0 },
-	{ "dbus_connection_get_outgoing_unix_fds", 57, 0, 0 },
-	{ "dbus_connection_get_server_id", 60, 0, 0 },
-	{ "dbus_connection_get_socket", 61, 0, 0 },
-	{ "dbus_connection_get_unix_fd", 61, 0, 0 },
-	{ "dbus_connection_get_unix_process_id", 62, 0, 0 },
-	{ "dbus_connection_get_unix_user", 62, 0, 0 },
-	{ "dbus_connection_get_windows_user", 64, 0, 0 },
-	{ "dbus_connection_has_messages_to_send", 56, 0, 0 },
-	{ "dbus_connection_list_registered", 66, 0, 0 },
-	{ "dbus_connection_open", 68, 0, 0 },
-	{ "dbus_connection_open_private", 68, 0, 0 },
-	{ "dbus_connection_pop_message", 44, 0, 0 },
-	{ "dbus_connection_preallocate_send", 69, 0, 0 },
-	{ "dbus_connection_read_write", 45, 0, 0 },
-	{ "dbus_connection_read_write_dispatch", 45, 0, 0 },
-	{ "dbus_connection_ref", 70, 0, 0 },
-	{ "dbus_connection_register_fallback", 71, 0, 0 },
-	{ "dbus_connection_register_object_path", 71, 0, 0 },
-	{ "dbus_connection_remove_filter", 76, 0, 0 },
-	{ "dbus_connection_return_message", 77, 0, 0 },
-	{ "dbus_connection_send", 78, 0, 0 },
-	{ "dbus_connection_send_preallocated", 79, 0, 0 },
-	{ "dbus_connection_send_with_reply", 80, 0, 0 },
-	{ "dbus_connection_send_with_reply_and_block", 84, 0, 0 },
-	{ "dbus_connection_set_allow_anonymous", 85, 0, 0 },
-	{ "dbus_connection_set_builtin_filters_enabled", 85, 0, 0 },
-	{ "dbus_connection_set_change_sigpipe", 86, 0, 0 },
-	{ "dbus_connection_set_data", 87, 0, 0 },
-	{ "dbus_connection_set_dispatch_status_function", 88, 0, 0 },
-	{ "dbus_connection_set_exit_on_disconnect", 85, 0, 0 },
-	{ "dbus_connection_set_max_message_size", 91, 0, 0 },
-	{ "dbus_connection_set_max_message_unix_fds", 91, 0, 0 },
-	{ "dbus_connection_set_max_received_size", 91, 0, 0 },
-	{ "dbus_connection_set_max_received_unix_fds", 91, 0, 0 },
-	{ "dbus_connection_set_route_peer_messages", 85, 0, 0 },
-	{ "dbus_connection_set_timeout_functions", 92, 0, 0 },
-	{ "dbus_connection_set_unix_user_function", 99, 0, 0 },
-	{ "dbus_connection_set_wakeup_main_function", 102, 0, 0 },
-	{ "dbus_connection_set_watch_functions", 103, 0, 0 },
-	{ "dbus_connection_set_windows_user_function", 110, 0, 0 },
-	{ "dbus_connection_steal_borrowed_message", 77, 0, 0 },
-	{ "dbus_connection_try_register_fallback", 113, 0, 0 },
-	{ "dbus_connection_try_register_object_path", 113, 0, 0 },
-	{ "dbus_connection_unref", 46, 0, 0 },
-	{ "dbus_connection_unregister_object_path", 31, 0, 0 },
-	{ "dbus_error_free", 114, 0, 0 },
-	{ "dbus_error_has_name", 115, 0, 0 },
-	{ "dbus_error_init", 114, 0, 0 },
-	{ "dbus_error_is_set", 117, 0, 0 },
-	{ "dbus_free", 41, 0, 0 },
-	{ "dbus_free_string_array", 118, 0, 0 },
-	{ "dbus_get_local_machine_id", 119, 0, 0 },
-	{ "dbus_get_version", 120, 0, 0 },
-	{ "dbus_malloc", 121, 0, 0 },
-	{ "dbus_malloc0", 121, 0, 0 },
-	{ "dbus_message_allocate_data_slot", 42, 0, 0 },
-	{ "dbus_message_append_args", 123, 0, 0 },
-	{ "dbus_message_append_args_valist", 124, 0, 0 },
-	{ "dbus_message_contains_unix_fds", 127, 0, 0 },
-	{ "dbus_message_copy", 128, 0, 0 },
-	{ "dbus_message_demarshal", 130, 0, 0 },
-	{ "dbus_message_demarshal_bytes_needed", 131, 0, 0 },
-	{ "dbus_message_free_data_slot", 49, 0, 0 },
-	{ "dbus_message_get_allow_interactive_authorization", 127, 0, 0 },
-	{ "dbus_message_get_args", 132, 0, 0 },
-	{ "dbus_message_get_args_valist", 133, 0, 0 },
-	{ "dbus_message_get_auto_start", 127, 0, 0 },
-	{ "dbus_message_get_container_instance", 134, 0, 0 },
-	{ "dbus_message_get_data", 135, 0, 0 },
-	{ "dbus_message_get_destination", 134, 0, 0 },
-	{ "dbus_message_get_error_name", 134, 0, 0 },
-	{ "dbus_message_get_interface", 134, 0, 0 },
-	{ "dbus_message_get_member", 134, 0, 0 },
-	{ "dbus_message_get_no_reply", 127, 0, 0 },
-	{ "dbus_message_get_path", 134, 0, 0 },
-	{ "dbus_message_get_path_decomposed", 136, 0, 0 },
-	{ "dbus_message_get_reply_serial", 127, 0, 0 },
-	{ "dbus_message_get_sender", 134, 0, 0 },
-	{ "dbus_message_get_serial", 127, 0, 0 },
-	{ "dbus_message_get_signature", 134, 0, 0 },
-	{ "dbus_message_get_type", 137, 0, 0 },
-	{ "dbus_message_has_destination", 138, 0, 0 },
-	{ "dbus_message_has_interface", 138, 0, 0 },
-	{ "dbus_message_has_member", 138, 0, 0 },
-	{ "dbus_message_has_path", 138, 0, 0 },
-	{ "dbus_message_has_sender", 138, 0, 0 },
-	{ "dbus_message_has_signature", 138, 0, 0 },
-	{ "dbus_message_is_error", 138, 0, 0 },
-	{ "dbus_message_is_method_call", 139, 0, 0 },
-	{ "dbus_message_is_signal", 139, 0, 0 },
-	{ "dbus_message_iter_abandon_container", 140, 0, 0 },
-	{ "dbus_message_iter_abandon_container_if_open", 140, 0, 0 },
-	{ "dbus_message_iter_append_basic", 143, 0, 0 },
-	{ "dbus_message_iter_append_fixed_array", 146, 0, 0 },
-	{ "dbus_message_iter_close_container", 147, 0, 0 },
-	{ "dbus_message_iter_get_arg_type", 148, 0, 0 },
-	{ "dbus_message_iter_get_array_len", 148, 0, 0 },
-	{ "dbus_message_iter_get_basic", 149, 0, 0 },
-	{ "dbus_message_iter_get_element_count", 148, 0, 0 },
-	{ "dbus_message_iter_get_element_type", 148, 0, 0 },
-	{ "dbus_message_iter_get_fixed_array", 150, 0, 0 },
-	{ "dbus_message_iter_get_signature", 151, 0, 0 },
-	{ "dbus_message_iter_has_next", 152, 0, 0 },
-	{ "dbus_message_iter_init", 153, 0, 0 },
-	{ "dbus_message_iter_init_append", 154, 0, 0 },
-	{ "dbus_message_iter_init_closed", 155, 0, 0 },
-	{ "dbus_message_iter_next", 152, 0, 0 },
-	{ "dbus_message_iter_open_container", 156, 0, 0 },
-	{ "dbus_message_iter_recurse", 140, 0, 0 },
-	{ "dbus_message_lock", 157, 0, 0 },
-	{ "dbus_message_marshal", 158, 0, 0 },
-	{ "dbus_message_new", 159, 0, 0 },
-	{ "dbus_message_new_error", 160, 0, 0 },
-	{ "dbus_message_new_error_printf", 161, 0, 0 },
-	{ "dbus_message_new_method_call", 162, 0, 0 },
-	{ "dbus_message_new_method_return", 163, 0, 0 },
-	{ "dbus_message_new_signal", 164, 0, 0 },
-	{ "dbus_message_ref", 163, 0, 0 },
-	{ "dbus_message_set_allow_interactive_authorization", 165, 0, 0 },
-	{ "dbus_message_set_auto_start", 165, 0, 0 },
-	{ "dbus_message_set_container_instance", 138, 0, 0 },
-	{ "dbus_message_set_data", 166, 0, 0 },
-	{ "dbus_message_set_destination", 138, 0, 0 },
-	{ "dbus_message_set_error_name", 138, 0, 0 },
-	{ "dbus_message_set_interface", 138, 0, 0 },
-	{ "dbus_message_set_member", 138, 0, 0 },
-	{ "dbus_message_set_no_reply", 165, 0, 0 },
-	{ "dbus_message_set_path", 138, 0, 0 },
-	{ "dbus_message_set_reply_serial", 167, 0, 0 },
-	{ "dbus_message_set_sender", 138, 0, 0 },
-	{ "dbus_message_set_serial", 165, 0, 0 },
-	{ "dbus_message_type_from_string", 168, 0, 0 },
-	{ "dbus_message_type_to_string", 169, 0, 0 },
-	{ "dbus_message_unref", 157, 0, 0 },
-	{ "dbus_move_error", 170, 0, 0 },
-	{ "dbus_parse_address", 171, 0, 0 },
-	{ "dbus_pending_call_allocate_data_slot", 42, 0, 0 },
-	{ "dbus_pending_call_block", 173, 0, 0 },
-	{ "dbus_pending_call_cancel", 173, 0, 0 },
-	{ "dbus_pending_call_free_data_slot", 49, 0, 0 },
-	{ "dbus_pending_call_get_completed", 174, 0, 0 },
-	{ "dbus_pending_call_get_data", 175, 0, 0 },
-	{ "dbus_pending_call_ref", 176, 0, 0 },
-	{ "dbus_pending_call_set_data", 177, 0, 0 },
-	{ "dbus_pending_call_set_notify", 178, 0, 0 },
-	{ "dbus_pending_call_steal_reply", 181, 0, 0 },
-	{ "dbus_pending_call_unref", 173, 0, 0 },
-	{ "dbus_realloc", 182, 0, 0 },
-	{ "dbus_server_allocate_data_slot", 42, 0, 0 },
-	{ "dbus_server_disconnect", 183, 0, 0 },
-	{ "dbus_server_free_data_slot", 49, 0, 0 },
-	{ "dbus_server_get_address", 186, 0, 0 },
-	{ "dbus_server_get_data", 187, 0, 0 },
-	{ "dbus_server_get_id", 186, 0, 0 },
-	{ "dbus_server_get_is_connected", 188, 0, 0 },
-	{ "dbus_server_listen", 189, 0, 0 },
-	{ "dbus_server_ref", 190, 0, 0 },
-	{ "dbus_server_set_auth_mechanisms", 191, 0, 0 },
-	{ "dbus_server_set_data", 193, 0, 0 },
-	{ "dbus_server_set_new_connection_function", 194, 0, 0 },
-	{ "dbus_server_set_timeout_functions", 197, 0, 0 },
-	{ "dbus_server_set_watch_functions", 198, 0, 0 },
-	{ "dbus_server_unref", 183, 0, 0 },
-	{ "dbus_set_error", 199, 0, 0 },
-	{ "dbus_set_error_const", 200, 0, 0 },
-	{ "dbus_set_error_from_message", 201, 0, 0 },
-	{ "dbus_setenv", 202, 0, 0 },
-	{ "dbus_shutdown", 203, 0, 0 },
-	{ "dbus_signature_iter_get_current_type", 204, 0, 0 },
-	{ "dbus_signature_iter_get_element_type", 204, 0, 0 },
-	{ "dbus_signature_iter_get_signature", 207, 0, 0 },
-	{ "dbus_signature_iter_init", 208, 0, 0 },
-	{ "dbus_signature_iter_next", 210, 0, 0 },
-	{ "dbus_signature_iter_recurse", 211, 0, 0 },
-	{ "dbus_signature_validate", 212, 0, 0 },
-	{ "dbus_signature_validate_single", 212, 0, 0 },
-	{ "dbus_threads_init", 213, 0, 0 },
-	{ "dbus_threads_init_default", 235, 0, 0 },
-	{ "dbus_timeout_get_data", 236, 0, 0 },
-	{ "dbus_timeout_get_enabled", 237, 0, 0 },
-	{ "dbus_timeout_get_interval", 238, 0, 0 },
-	{ "dbus_timeout_handle", 237, 0, 0 },
-	{ "dbus_timeout_set_data", 239, 0, 0 },
-	{ "dbus_try_get_local_machine_id", 240, 0, 0 },
-	{ "dbus_type_is_basic", 241, 0, 0 },
-	{ "dbus_type_is_container", 241, 0, 0 },
-	{ "dbus_type_is_fixed", 241, 0, 0 },
-	{ "dbus_type_is_valid", 241, 0, 0 },
-	{ "dbus_validate_bus_name", 212, 0, 0 },
-	{ "dbus_validate_error_name", 212, 0, 0 },
-	{ "dbus_validate_interface", 212, 0, 0 },
-	{ "dbus_validate_member", 212, 0, 0 },
-	{ "dbus_validate_path", 212, 0, 0 },
-	{ "dbus_validate_utf8", 212, 0, 0 },
-	{ "dbus_watch_get_data", 242, 0, 0 },
-	{ "dbus_watch_get_enabled", 243, 0, 0 },
-	{ "dbus_watch_get_fd", 244, 0, 0 },
-	{ "dbus_watch_get_flags", 243, 0, 0 },
-	{ "dbus_watch_get_socket", 244, 0, 0 },
-	{ "dbus_watch_get_unix_fd", 244, 0, 0 },
-	{ "dbus_watch_handle", 245, 0, 0 },
-	{ "dbus_watch_set_data", 246, 0, 0 },
+	{ 11470, 0, 0, 0 }, // "dbus_address_entries_free"
+	{ 11496, 5, 0, 0 }, // "dbus_address_entry_get_method"
+	{ 11526, 8, 0, 0 }, // "dbus_address_entry_get_value"
+	{ 11555, 9, 0, 0 }, // "dbus_address_escape_value"
+	{ 11581, 12, 0, 0 }, // "dbus_address_unescape_value"
+	{ 11609, 17, 0, 0 }, // "dbus_bus_add_match"
+	{ 11628, 20, 0, 0 }, // "dbus_bus_get"
+	{ 11641, 22, 0, 0 }, // "dbus_bus_get_id"
+	{ 11657, 20, 0, 0 }, // "dbus_bus_get_private"
+	{ 11678, 23, 0, 0 }, // "dbus_bus_get_unique_name"
+	{ 11703, 24, 0, 0 }, // "dbus_bus_get_unix_user"
+	{ 11726, 26, 0, 0 }, // "dbus_bus_name_has_owner"
+	{ 11750, 27, 0, 0 }, // "dbus_bus_register"
+	{ 11768, 28, 0, 0 }, // "dbus_bus_release_name"
+	{ 11790, 17, 0, 0 }, // "dbus_bus_remove_match"
+	{ 11812, 30, 0, 0 }, // "dbus_bus_request_name"
+	{ 11834, 31, 0, 0 }, // "dbus_bus_set_unique_name"
+	{ 11859, 32, 0, 0 }, // "dbus_bus_start_service_by_name"
+	{ 11890, 34, 0, 0 }, // "dbus_connection_add_filter"
+	{ 11917, 42, 0, 0 }, // "dbus_connection_allocate_data_slot"
+	{ 11952, 44, 0, 0 }, // "dbus_connection_borrow_message"
+	{ 11983, 45, 0, 0 }, // "dbus_connection_can_send_type"
+	{ 12013, 46, 0, 0 }, // "dbus_connection_close"
+	{ 12035, 47, 0, 0 }, // "dbus_connection_dispatch"
+	{ 12060, 46, 0, 0 }, // "dbus_connection_flush"
+	{ 12082, 49, 0, 0 }, // "dbus_connection_free_data_slot"
+	{ 12113, 50, 0, 0 }, // "dbus_connection_free_preallocated_send"
+	{ 12152, 53, 0, 0 }, // "dbus_connection_get_adt_audit_session_data"
+	{ 12195, 55, 0, 0 }, // "dbus_connection_get_data"
+	{ 12220, 47, 0, 0 }, // "dbus_connection_get_dispatch_status"
+	{ 12256, 56, 0, 0 }, // "dbus_connection_get_is_anonymous"
+	{ 12289, 56, 0, 0 }, // "dbus_connection_get_is_authenticated"
+	{ 12326, 56, 0, 0 }, // "dbus_connection_get_is_connected"
+	{ 12359, 57, 0, 0 }, // "dbus_connection_get_max_message_size"
+	{ 12396, 57, 0, 0 }, // "dbus_connection_get_max_message_unix_fds"
+	{ 12437, 57, 0, 0 }, // "dbus_connection_get_max_received_size"
+	{ 12475, 57, 0, 0 }, // "dbus_connection_get_max_received_unix_fds"
+	{ 12517, 59, 0, 0 }, // "dbus_connection_get_object_path_data"
+	{ 12554, 57, 0, 0 }, // "dbus_connection_get_outgoing_size"
+	{ 12588, 57, 0, 0 }, // "dbus_connection_get_outgoing_unix_fds"
+	{ 12626, 60, 0, 0 }, // "dbus_connection_get_server_id"
+	{ 12656, 61, 0, 0 }, // "dbus_connection_get_socket"
+	{ 12683, 61, 0, 0 }, // "dbus_connection_get_unix_fd"
+	{ 12711, 62, 0, 0 }, // "dbus_connection_get_unix_process_id"
+	{ 12747, 62, 0, 0 }, // "dbus_connection_get_unix_user"
+	{ 12777, 64, 0, 0 }, // "dbus_connection_get_windows_user"
+	{ 12810, 56, 0, 0 }, // "dbus_connection_has_messages_to_send"
+	{ 12847, 66, 0, 0 }, // "dbus_connection_list_registered"
+	{ 12879, 68, 0, 0 }, // "dbus_connection_open"
+	{ 12900, 68, 0, 0 }, // "dbus_connection_open_private"
+	{ 12929, 44, 0, 0 }, // "dbus_connection_pop_message"
+	{ 12957, 69, 0, 0 }, // "dbus_connection_preallocate_send"
+	{ 12990, 45, 0, 0 }, // "dbus_connection_read_write"
+	{ 13017, 45, 0, 0 }, // "dbus_connection_read_write_dispatch"
+	{ 13053, 70, 0, 0 }, // "dbus_connection_ref"
+	{ 13073, 71, 0, 0 }, // "dbus_connection_register_fallback"
+	{ 13107, 71, 0, 0 }, // "dbus_connection_register_object_path"
+	{ 13144, 76, 0, 0 }, // "dbus_connection_remove_filter"
+	{ 13174, 77, 0, 0 }, // "dbus_connection_return_message"
+	{ 13205, 78, 0, 0 }, // "dbus_connection_send"
+	{ 13226, 79, 0, 0 }, // "dbus_connection_send_preallocated"
+	{ 13260, 80, 0, 0 }, // "dbus_connection_send_with_reply"
+	{ 13292, 84, 0, 0 }, // "dbus_connection_send_with_reply_and_block"
+	{ 13334, 85, 0, 0 }, // "dbus_connection_set_allow_anonymous"
+	{ 13370, 85, 0, 0 }, // "dbus_connection_set_builtin_filters_enabled"
+	{ 13414, 86, 0, 0 }, // "dbus_connection_set_change_sigpipe"
+	{ 13449, 87, 0, 0 }, // "dbus_connection_set_data"
+	{ 13474, 88, 0, 0 }, // "dbus_connection_set_dispatch_status_function"
+	{ 13519, 85, 0, 0 }, // "dbus_connection_set_exit_on_disconnect"
+	{ 13558, 91, 0, 0 }, // "dbus_connection_set_max_message_size"
+	{ 13595, 91, 0, 0 }, // "dbus_connection_set_max_message_unix_fds"
+	{ 13636, 91, 0, 0 }, // "dbus_connection_set_max_received_size"
+	{ 13674, 91, 0, 0 }, // "dbus_connection_set_max_received_unix_fds"
+	{ 13716, 85, 0, 0 }, // "dbus_connection_set_route_peer_messages"
+	{ 13756, 92, 0, 0 }, // "dbus_connection_set_timeout_functions"
+	{ 13794, 99, 0, 0 }, // "dbus_connection_set_unix_user_function"
+	{ 13833, 102, 0, 0 }, // "dbus_connection_set_wakeup_main_function"
+	{ 13874, 103, 0, 0 }, // "dbus_connection_set_watch_functions"
+	{ 13910, 110, 0, 0 }, // "dbus_connection_set_windows_user_function"
+	{ 13952, 77, 0, 0 }, // "dbus_connection_steal_borrowed_message"
+	{ 13991, 113, 0, 0 }, // "dbus_connection_try_register_fallback"
+	{ 14029, 113, 0, 0 }, // "dbus_connection_try_register_object_path"
+	{ 14070, 46, 0, 0 }, // "dbus_connection_unref"
+	{ 14092, 31, 0, 0 }, // "dbus_connection_unregister_object_path"
+	{ 14131, 114, 0, 0 }, // "dbus_error_free"
+	{ 14147, 115, 0, 0 }, // "dbus_error_has_name"
+	{ 14167, 114, 0, 0 }, // "dbus_error_init"
+	{ 14183, 117, 0, 0 }, // "dbus_error_is_set"
+	{ 14201, 41, 0, 0 }, // "dbus_free"
+	{ 14211, 118, 0, 0 }, // "dbus_free_string_array"
+	{ 14234, 119, 0, 0 }, // "dbus_get_local_machine_id"
+	{ 14260, 120, 0, 0 }, // "dbus_get_version"
+	{ 14277, 121, 0, 0 }, // "dbus_malloc"
+	{ 14289, 121, 0, 0 }, // "dbus_malloc0"
+	{ 14302, 42, 0, 0 }, // "dbus_message_allocate_data_slot"
+	{ 14334, 123, 0, 0 }, // "dbus_message_append_args"
+	{ 14359, 124, 0, 0 }, // "dbus_message_append_args_valist"
+	{ 14391, 127, 0, 0 }, // "dbus_message_contains_unix_fds"
+	{ 14422, 128, 0, 0 }, // "dbus_message_copy"
+	{ 14440, 130, 0, 0 }, // "dbus_message_demarshal"
+	{ 14463, 131, 0, 0 }, // "dbus_message_demarshal_bytes_needed"
+	{ 14499, 49, 0, 0 }, // "dbus_message_free_data_slot"
+	{ 14527, 127, 0, 0 }, // "dbus_message_get_allow_interactive_authorization"
+	{ 14576, 132, 0, 0 }, // "dbus_message_get_args"
+	{ 14598, 133, 0, 0 }, // "dbus_message_get_args_valist"
+	{ 14627, 127, 0, 0 }, // "dbus_message_get_auto_start"
+	{ 14655, 134, 0, 0 }, // "dbus_message_get_container_instance"
+	{ 14691, 135, 0, 0 }, // "dbus_message_get_data"
+	{ 14713, 134, 0, 0 }, // "dbus_message_get_destination"
+	{ 14742, 134, 0, 0 }, // "dbus_message_get_error_name"
+	{ 14770, 134, 0, 0 }, // "dbus_message_get_interface"
+	{ 14797, 134, 0, 0 }, // "dbus_message_get_member"
+	{ 14821, 127, 0, 0 }, // "dbus_message_get_no_reply"
+	{ 14847, 134, 0, 0 }, // "dbus_message_get_path"
+	{ 14869, 136, 0, 0 }, // "dbus_message_get_path_decomposed"
+	{ 14902, 127, 0, 0 }, // "dbus_message_get_reply_serial"
+	{ 14932, 134, 0, 0 }, // "dbus_message_get_sender"
+	{ 14956, 127, 0, 0 }, // "dbus_message_get_serial"
+	{ 14980, 134, 0, 0 }, // "dbus_message_get_signature"
+	{ 15007, 137, 0, 0 }, // "dbus_message_get_type"
+	{ 15029, 138, 0, 0 }, // "dbus_message_has_destination"
+	{ 15058, 138, 0, 0 }, // "dbus_message_has_interface"
+	{ 15085, 138, 0, 0 }, // "dbus_message_has_member"
+	{ 15109, 138, 0, 0 }, // "dbus_message_has_path"
+	{ 15131, 138, 0, 0 }, // "dbus_message_has_sender"
+	{ 15155, 138, 0, 0 }, // "dbus_message_has_signature"
+	{ 15182, 138, 0, 0 }, // "dbus_message_is_error"
+	{ 15204, 139, 0, 0 }, // "dbus_message_is_method_call"
+	{ 15232, 139, 0, 0 }, // "dbus_message_is_signal"
+	{ 15255, 140, 0, 0 }, // "dbus_message_iter_abandon_container"
+	{ 15291, 140, 0, 0 }, // "dbus_message_iter_abandon_container_if_open"
+	{ 15335, 143, 0, 0 }, // "dbus_message_iter_append_basic"
+	{ 15366, 146, 0, 0 }, // "dbus_message_iter_append_fixed_array"
+	{ 15403, 147, 0, 0 }, // "dbus_message_iter_close_container"
+	{ 15437, 148, 0, 0 }, // "dbus_message_iter_get_arg_type"
+	{ 15468, 148, 0, 0 }, // "dbus_message_iter_get_array_len"
+	{ 15500, 149, 0, 0 }, // "dbus_message_iter_get_basic"
+	{ 15528, 148, 0, 0 }, // "dbus_message_iter_get_element_count"
+	{ 15564, 148, 0, 0 }, // "dbus_message_iter_get_element_type"
+	{ 15599, 150, 0, 0 }, // "dbus_message_iter_get_fixed_array"
+	{ 15633, 151, 0, 0 }, // "dbus_message_iter_get_signature"
+	{ 15665, 152, 0, 0 }, // "dbus_message_iter_has_next"
+	{ 15692, 153, 0, 0 }, // "dbus_message_iter_init"
+	{ 15715, 154, 0, 0 }, // "dbus_message_iter_init_append"
+	{ 15745, 155, 0, 0 }, // "dbus_message_iter_init_closed"
+	{ 15775, 152, 0, 0 }, // "dbus_message_iter_next"
+	{ 15798, 156, 0, 0 }, // "dbus_message_iter_open_container"
+	{ 15831, 140, 0, 0 }, // "dbus_message_iter_recurse"
+	{ 15857, 157, 0, 0 }, // "dbus_message_lock"
+	{ 15875, 158, 0, 0 }, // "dbus_message_marshal"
+	{ 15896, 159, 0, 0 }, // "dbus_message_new"
+	{ 15913, 160, 0, 0 }, // "dbus_message_new_error"
+	{ 15936, 161, 0, 0 }, // "dbus_message_new_error_printf"
+	{ 15966, 162, 0, 0 }, // "dbus_message_new_method_call"
+	{ 15995, 163, 0, 0 }, // "dbus_message_new_method_return"
+	{ 16026, 164, 0, 0 }, // "dbus_message_new_signal"
+	{ 16050, 163, 0, 0 }, // "dbus_message_ref"
+	{ 16067, 165, 0, 0 }, // "dbus_message_set_allow_interactive_authorization"
+	{ 16116, 165, 0, 0 }, // "dbus_message_set_auto_start"
+	{ 16144, 138, 0, 0 }, // "dbus_message_set_container_instance"
+	{ 16180, 166, 0, 0 }, // "dbus_message_set_data"
+	{ 16202, 138, 0, 0 }, // "dbus_message_set_destination"
+	{ 16231, 138, 0, 0 }, // "dbus_message_set_error_name"
+	{ 16259, 138, 0, 0 }, // "dbus_message_set_interface"
+	{ 16286, 138, 0, 0 }, // "dbus_message_set_member"
+	{ 16310, 165, 0, 0 }, // "dbus_message_set_no_reply"
+	{ 16336, 138, 0, 0 }, // "dbus_message_set_path"
+	{ 16358, 167, 0, 0 }, // "dbus_message_set_reply_serial"
+	{ 16388, 138, 0, 0 }, // "dbus_message_set_sender"
+	{ 16412, 165, 0, 0 }, // "dbus_message_set_serial"
+	{ 16436, 168, 0, 0 }, // "dbus_message_type_from_string"
+	{ 16466, 169, 0, 0 }, // "dbus_message_type_to_string"
+	{ 16494, 157, 0, 0 }, // "dbus_message_unref"
+	{ 16513, 170, 0, 0 }, // "dbus_move_error"
+	{ 16529, 171, 0, 0 }, // "dbus_parse_address"
+	{ 16548, 42, 0, 0 }, // "dbus_pending_call_allocate_data_slot"
+	{ 16585, 173, 0, 0 }, // "dbus_pending_call_block"
+	{ 16609, 173, 0, 0 }, // "dbus_pending_call_cancel"
+	{ 16634, 49, 0, 0 }, // "dbus_pending_call_free_data_slot"
+	{ 16667, 174, 0, 0 }, // "dbus_pending_call_get_completed"
+	{ 16699, 175, 0, 0 }, // "dbus_pending_call_get_data"
+	{ 16726, 176, 0, 0 }, // "dbus_pending_call_ref"
+	{ 16748, 177, 0, 0 }, // "dbus_pending_call_set_data"
+	{ 16775, 178, 0, 0 }, // "dbus_pending_call_set_notify"
+	{ 16804, 181, 0, 0 }, // "dbus_pending_call_steal_reply"
+	{ 16834, 173, 0, 0 }, // "dbus_pending_call_unref"
+	{ 16858, 182, 0, 0 }, // "dbus_realloc"
+	{ 16871, 42, 0, 0 }, // "dbus_server_allocate_data_slot"
+	{ 16902, 183, 0, 0 }, // "dbus_server_disconnect"
+	{ 16925, 49, 0, 0 }, // "dbus_server_free_data_slot"
+	{ 16952, 186, 0, 0 }, // "dbus_server_get_address"
+	{ 16976, 187, 0, 0 }, // "dbus_server_get_data"
+	{ 16997, 186, 0, 0 }, // "dbus_server_get_id"
+	{ 17016, 188, 0, 0 }, // "dbus_server_get_is_connected"
+	{ 17045, 189, 0, 0 }, // "dbus_server_listen"
+	{ 17064, 190, 0, 0 }, // "dbus_server_ref"
+	{ 17080, 191, 0, 0 }, // "dbus_server_set_auth_mechanisms"
+	{ 17112, 193, 0, 0 }, // "dbus_server_set_data"
+	{ 17133, 194, 0, 0 }, // "dbus_server_set_new_connection_function"
+	{ 17173, 197, 0, 0 }, // "dbus_server_set_timeout_functions"
+	{ 17207, 198, 0, 0 }, // "dbus_server_set_watch_functions"
+	{ 17239, 183, 0, 0 }, // "dbus_server_unref"
+	{ 17257, 199, 0, 0 }, // "dbus_set_error"
+	{ 17272, 200, 0, 0 }, // "dbus_set_error_const"
+	{ 17293, 201, 0, 0 }, // "dbus_set_error_from_message"
+	{ 17321, 202, 0, 0 }, // "dbus_setenv"
+	{ 17333, 203, 0, 0 }, // "dbus_shutdown"
+	{ 17347, 204, 0, 0 }, // "dbus_signature_iter_get_current_type"
+	{ 17384, 204, 0, 0 }, // "dbus_signature_iter_get_element_type"
+	{ 17421, 207, 0, 0 }, // "dbus_signature_iter_get_signature"
+	{ 17455, 208, 0, 0 }, // "dbus_signature_iter_init"
+	{ 17480, 210, 0, 0 }, // "dbus_signature_iter_next"
+	{ 17505, 211, 0, 0 }, // "dbus_signature_iter_recurse"
+	{ 17533, 212, 0, 0 }, // "dbus_signature_validate"
+	{ 17557, 212, 0, 0 }, // "dbus_signature_validate_single"
+	{ 17588, 213, 0, 0 }, // "dbus_threads_init"
+	{ 17606, 235, 0, 0 }, // "dbus_threads_init_default"
+	{ 17632, 236, 0, 0 }, // "dbus_timeout_get_data"
+	{ 17654, 237, 0, 0 }, // "dbus_timeout_get_enabled"
+	{ 17679, 238, 0, 0 }, // "dbus_timeout_get_interval"
+	{ 17705, 237, 0, 0 }, // "dbus_timeout_handle"
+	{ 17725, 239, 0, 0 }, // "dbus_timeout_set_data"
+	{ 17747, 240, 0, 0 }, // "dbus_try_get_local_machine_id"
+	{ 17777, 241, 0, 0 }, // "dbus_type_is_basic"
+	{ 17796, 241, 0, 0 }, // "dbus_type_is_container"
+	{ 17819, 241, 0, 0 }, // "dbus_type_is_fixed"
+	{ 17838, 241, 0, 0 }, // "dbus_type_is_valid"
+	{ 17857, 212, 0, 0 }, // "dbus_validate_bus_name"
+	{ 17880, 212, 0, 0 }, // "dbus_validate_error_name"
+	{ 17905, 212, 0, 0 }, // "dbus_validate_interface"
+	{ 17929, 212, 0, 0 }, // "dbus_validate_member"
+	{ 17950, 212, 0, 0 }, // "dbus_validate_path"
+	{ 17969, 212, 0, 0 }, // "dbus_validate_utf8"
+	{ 17988, 242, 0, 0 }, // "dbus_watch_get_data"
+	{ 18008, 243, 0, 0 }, // "dbus_watch_get_enabled"
+	{ 18031, 244, 0, 0 }, // "dbus_watch_get_fd"
+	{ 18049, 243, 0, 0 }, // "dbus_watch_get_flags"
+	{ 18070, 244, 0, 0 }, // "dbus_watch_get_socket"
+	{ 18092, 244, 0, 0 }, // "dbus_watch_get_unix_fd"
+	{ 18115, 245, 0, 0 }, // "dbus_watch_handle"
+	{ 18133, 246, 0, 0 }, // "dbus_watch_set_data"
 };
+
+static const char strtab[] =
+	"void (struct DBusAddressEntry **)\0"
+	"void\0"
+	"struct DBusAddressEntry **\0"
+	"struct DBusAddressEntry *\0"
+	"struct DBusAddressEntry\0"
+	"const char *(struct DBusAddressEntry *)\0"
+	"const char *\0"
+	"const char\0"
+	"const char *(struct DBusAddressEntry *, const char *)\0"
+	"char *(const char *)\0"
+	"char *\0"
+	"char\0"
+	"char *(const char *, struct DBusError *)\0"
+	"struct DBusError *\0"
+	"struct DBusError\0"
+	"unsigned int\0"
+	"void *\0"
+	"void (struct DBusConnection *, const char *, struct DBusError *)\0"
+	"struct DBusConnection *\0"
+	"struct DBusConnection\0"
+	"struct DBusConnection *(DBusBusType, struct DBusError *)\0"
+	"DBusBusType\0"
+	"char *(struct DBusConnection *, struct DBusError *)\0"
+	"const char *(struct DBusConnection *)\0"
+	"unsigned long (struct DBusConnection *, const char *, struct DBusError *)\0"
+	"unsigned long\0"
+	"unsigned int (struct DBusConnection *, const char *, struct DBusError *)\0"
+	"unsigned int (struct DBusConnection *, struct DBusError *)\0"
+	"int (struct DBusConnection *, const char *, struct DBusError *)\0"
+	"int\0"
+	"int (struct DBusConnection *, const char *, unsigned int, struct DBusError *)\0"
+	"unsigned int (struct DBusConnection *, const char *)\0"
+	"unsigned int (struct DBusConnection *, const char *, unsigned int, unsigned int *, struct DBusError *)\0"
+	"unsigned int *\0"
+	"unsigned int (struct DBusConnection *, DBusHandlerResult (*)(struct DBusConnection *, struct DBusMessage *, void *), void *, void (*)(void *))\0"
+	"DBusHandlerResult (*)(struct DBusConnection *, struct DBusMessage *, void *)\0"
+	"DBusHandlerResult (struct DBusConnection *, struct DBusMessage *, void *)\0"
+	"DBusHandlerResult\0"
+	"struct DBusMessage *\0"
+	"struct DBusMessage\0"
+	"void (*)(void *)\0"
+	"void (void *)\0"
+	"unsigned int (int *)\0"
+	"int *\0"
+	"struct DBusMessage *(struct DBusConnection *)\0"
+	"unsigned int (struct DBusConnection *, int)\0"
+	"void (struct DBusConnection *)\0"
+	"DBusDispatchStatus (struct DBusConnection *)\0"
+	"DBusDispatchStatus\0"
+	"void (int *)\0"
+	"void (struct DBusConnection *, struct DBusPreallocatedSend *)\0"
+	"struct DBusPreallocatedSend *\0"
+	"struct DBusPreallocatedSend\0"
+	"unsigned int (struct DBusConnection *, void **, int *)\0"
+	"void **\0"
+	"void *(struct DBusConnection *, int)\0"
+	"unsigned int (struct DBusConnection *)\0"
+	"long (struct DBusConnection *)\0"
+	"long\0"
+	"unsigned int (struct DBusConnection *, const char *, void **)\0"
+	"char *(struct DBusConnection *)\0"
+	"unsigned int (struct DBusConnection *, int *)\0"
+	"unsigned int (struct DBusConnection *, unsigned long *)\0"
+	"unsigned long *\0"
+	"unsigned int (struct DBusConnection *, char **)\0"
+	"char **\0"
+	"unsigned int (struct DBusConnection *, const char *, char ***)\0"
+	"char ***\0"
+	"struct DBusConnection *(const char *, struct DBusError *)\0"
+	"struct DBusPreallocatedSend *(struct DBusConnection *)\0"
+	"struct DBusConnection *(struct DBusConnection *)\0"
+	"unsigned int (struct DBusConnection *, const char *, const struct DBusObjectPathVTable *, void *)\0"
+	"const struct DBusObjectPathVTable *\0"
+	"const struct DBusObjectPathVTable\0"
+	"void (*)(struct DBusConnection *, void *)\0"
+	"void (struct DBusConnection *, void *)\0"
+	"void (struct DBusConnection *, DBusHandlerResult (*)(struct DBusConnection *, struct DBusMessage *, void *), void *)\0"
+	"void (struct DBusConnection *, struct DBusMessage *)\0"
+	"unsigned int (struct DBusConnection *, struct DBusMessage *, unsigned int *)\0"
+	"void (struct DBusConnection *, struct DBusPreallocatedSend *, struct DBusMessage *, unsigned int *)\0"
+	"unsigned int (struct DBusConnection *, struct DBusMessage *, struct DBusPendingCall **, int)\0"
+	"struct DBusPendingCall **\0"
+	"struct DBusPendingCall *\0"
+	"struct DBusPendingCall\0"
+	"struct DBusMessage *(struct DBusConnection *, struct DBusMessage *, int, struct DBusError *)\0"
+	"void (struct DBusConnection *, unsigned int)\0"
+	"void (unsigned int)\0"
+	"unsigned int (struct DBusConnection *, int, void *, void (*)(void *))\0"
+	"void (struct DBusConnection *, void (*)(struct DBusConnection *, DBusDispatchStatus, void *), void *, void (*)(void *))\0"
+	"void (*)(struct DBusConnection *, DBusDispatchStatus, void *)\0"
+	"void (struct DBusConnection *, DBusDispatchStatus, void *)\0"
+	"void (struct DBusConnection *, long)\0"
+	"unsigned int (struct DBusConnection *, unsigned int (*)(struct DBusTimeout *, void *), void (*)(struct DBusTimeout *, void *), void (*)(struct DBusTimeout *, void *), void *, void (*)(void *))\0"
+	"unsigned int (*)(struct DBusTimeout *, void *)\0"
+	"unsigned int (struct DBusTimeout *, void *)\0"
+	"struct DBusTimeout *\0"
+	"struct DBusTimeout\0"
+	"void (*)(struct DBusTimeout *, void *)\0"
+	"void (struct DBusTimeout *, void *)\0"
+	"void (struct DBusConnection *, unsigned int (*)(struct DBusConnection *, unsigned long, void *), void *, void (*)(void *))\0"
+	"unsigned int (*)(struct DBusConnection *, unsigned long, void *)\0"
+	"unsigned int (struct DBusConnection *, unsigned long, void *)\0"
+	"void (struct DBusConnection *, void (*)(void *), void *, void (*)(void *))\0"
+	"unsigned int (struct DBusConnection *, unsigned int (*)(struct DBusWatch *, void *), void (*)(struct DBusWatch *, void *), void (*)(struct DBusWatch *, void *), void *, void (*)(void *))\0"
+	"unsigned int (*)(struct DBusWatch *, void *)\0"
+	"unsigned int (struct DBusWatch *, void *)\0"
+	"struct DBusWatch *\0"
+	"struct DBusWatch\0"
+	"void (*)(struct DBusWatch *, void *)\0"
+	"void (struct DBusWatch *, void *)\0"
+	"void (struct DBusConnection *, unsigned int (*)(struct DBusConnection *, const char *, void *), void *, void (*)(void *))\0"
+	"unsigned int (*)(struct DBusConnection *, const char *, void *)\0"
+	"unsigned int (struct DBusConnection *, const char *, void *)\0"
+	"unsigned int (struct DBusConnection *, const char *, const struct DBusObjectPathVTable *, void *, struct DBusError *)\0"
+	"void (struct DBusError *)\0"
+	"unsigned int (const struct DBusError *, const char *)\0"
+	"const struct DBusError *\0"
+	"unsigned int (const struct DBusError *)\0"
+	"void (char **)\0"
+	"char *(void)\0"
+	"void (int *, int *, int *)\0"
+	"void *(unsigned long)\0"
+	"unsigned int (struct DBusMessage *, int, ...)\0"
+	"unsigned int (struct DBusMessage *, int, struct __va_list_tag *)\0"
+	"struct __va_list_tag *\0"
+	"struct __va_list_tag\0"
+	"unsigned int (struct DBusMessage *)\0"
+	"struct DBusMessage *(const struct DBusMessage *)\0"
+	"const struct DBusMessage *\0"
+	"struct DBusMessage *(const char *, int, struct DBusError *)\0"
+	"int (const char *, int)\0"
+	"unsigned int (struct DBusMessage *, struct DBusError *, int, ...)\0"
+	"unsigned int (struct DBusMessage *, struct DBusError *, int, struct __va_list_tag *)\0"
+	"const char *(struct DBusMessage *)\0"
+	"void *(struct DBusMessage *, int)\0"
+	"unsigned int (struct DBusMessage *, char ***)\0"
+	"int (struct DBusMessage *)\0"
+	"unsigned int (struct DBusMessage *, const char *)\0"
+	"unsigned int (struct DBusMessage *, const char *, const char *)\0"
+	"void (struct DBusMessageIter *, struct DBusMessageIter *)\0"
+	"struct DBusMessageIter *\0"
+	"struct DBusMessageIter\0"
+	"unsigned int (struct DBusMessageIter *, int, const void *)\0"
+	"const void *\0"
+	"const void\0"
+	"unsigned int (struct DBusMessageIter *, int, const void *, int)\0"
+	"unsigned int (struct DBusMessageIter *, struct DBusMessageIter *)\0"
+	"int (struct DBusMessageIter *)\0"
+	"void (struct DBusMessageIter *, void *)\0"
+	"void (struct DBusMessageIter *, void *, int *)\0"
+	"char *(struct DBusMessageIter *)\0"
+	"unsigned int (struct DBusMessageIter *)\0"
+	"unsigned int (struct DBusMessage *, struct DBusMessageIter *)\0"
+	"void (struct DBusMessage *, struct DBusMessageIter *)\0"
+	"void (struct DBusMessageIter *)\0"
+	"unsigned int (struct DBusMessageIter *, int, const char *, struct DBusMessageIter *)\0"
+	"void (struct DBusMessage *)\0"
+	"unsigned int (struct DBusMessage *, char **, int *)\0"
+	"struct DBusMessage *(int)\0"
+	"struct DBusMessage *(struct DBusMessage *, const char *, const char *)\0"
+	"struct DBusMessage *(struct DBusMessage *, const char *, const char *, ...)\0"
+	"struct DBusMessage *(const char *, const char *, const char *, const char *)\0"
+	"struct DBusMessage *(struct DBusMessage *)\0"
+	"struct DBusMessage *(const char *, const char *, const char *)\0"
+	"void (struct DBusMessage *, unsigned int)\0"
+	"unsigned int (struct DBusMessage *, int, void *, void (*)(void *))\0"
+	"unsigned int (struct DBusMessage *, unsigned int)\0"
+	"int (const char *)\0"
+	"const char *(int)\0"
+	"void (struct DBusError *, struct DBusError *)\0"
+	"unsigned int (const char *, struct DBusAddressEntry ***, int *, struct DBusError *)\0"
+	"struct DBusAddressEntry ***\0"
+	"void (struct DBusPendingCall *)\0"
+	"unsigned int (struct DBusPendingCall *)\0"
+	"void *(struct DBusPendingCall *, int)\0"
+	"struct DBusPendingCall *(struct DBusPendingCall *)\0"
+	"unsigned int (struct DBusPendingCall *, int, void *, void (*)(void *))\0"
+	"unsigned int (struct DBusPendingCall *, void (*)(struct DBusPendingCall *, void *), void *, void (*)(void *))\0"
+	"void (*)(struct DBusPendingCall *, void *)\0"
+	"void (struct DBusPendingCall *, void *)\0"
+	"struct DBusMessage *(struct DBusPendingCall *)\0"
+	"void *(void *, unsigned long)\0"
+	"void (struct DBusServer *)\0"
+	"struct DBusServer *\0"
+	"struct DBusServer\0"
+	"char *(struct DBusServer *)\0"
+	"void *(struct DBusServer *, int)\0"
+	"unsigned int (struct DBusServer *)\0"
+	"struct DBusServer *(const char *, struct DBusError *)\0"
+	"struct DBusServer *(struct DBusServer *)\0"
+	"unsigned int (struct DBusServer *, const char **)\0"
+	"const char **\0"
+	"unsigned int (struct DBusServer *, int, void *, void (*)(void *))\0"
+	"void (struct DBusServer *, void (*)(struct DBusServer *, struct DBusConnection *, void *), void *, void (*)(void *))\0"
+	"void (*)(struct DBusServer *, struct DBusConnection *, void *)\0"
+	"void (struct DBusServer *, struct DBusConnection *, void *)\0"
+	"unsigned int (struct DBusServer *, unsigned int (*)(struct DBusTimeout *, void *), void (*)(struct DBusTimeout *, void *), void (*)(struct DBusTimeout *, void *), void *, void (*)(void *))\0"
+	"unsigned int (struct DBusServer *, unsigned int (*)(struct DBusWatch *, void *), void (*)(struct DBusWatch *, void *), void (*)(struct DBusWatch *, void *), void *, void (*)(void *))\0"
+	"void (struct DBusError *, const char *, const char *, ...)\0"
+	"void (struct DBusError *, const char *, const char *)\0"
+	"unsigned int (struct DBusError *, struct DBusMessage *)\0"
+	"unsigned int (const char *, const char *)\0"
+	"void (void)\0"
+	"int (const DBusSignatureIter *)\0"
+	"const DBusSignatureIter *\0"
+	"const DBusSignatureIter\0"
+	"char *(const DBusSignatureIter *)\0"
+	"void (DBusSignatureIter *, const char *)\0"
+	"DBusSignatureIter *\0"
+	"unsigned int (DBusSignatureIter *)\0"
+	"void (const DBusSignatureIter *, DBusSignatureIter *)\0"
+	"unsigned int (const char *, struct DBusError *)\0"
+	"unsigned int (const DBusThreadFunctions *)\0"
+	"const DBusThreadFunctions *\0"
+	"const DBusThreadFunctions\0"
+	"struct DBusMutex *(*)(void)\0"
+	"struct DBusMutex *(void)\0"
+	"struct DBusMutex *\0"
+	"struct DBusMutex\0"
+	"void (*)(struct DBusMutex *)\0"
+	"void (struct DBusMutex *)\0"
+	"unsigned int (*)(struct DBusMutex *)\0"
+	"unsigned int (struct DBusMutex *)\0"
+	"struct DBusCondVar *(*)(void)\0"
+	"struct DBusCondVar *(void)\0"
+	"struct DBusCondVar *\0"
+	"struct DBusCondVar\0"
+	"void (*)(struct DBusCondVar *)\0"
+	"void (struct DBusCondVar *)\0"
+	"void (*)(struct DBusCondVar *, struct DBusMutex *)\0"
+	"void (struct DBusCondVar *, struct DBusMutex *)\0"
+	"unsigned int (*)(struct DBusCondVar *, struct DBusMutex *, int)\0"
+	"unsigned int (struct DBusCondVar *, struct DBusMutex *, int)\0"
+	"void (*)(void)\0"
+	"unsigned int (void)\0"
+	"void *(struct DBusTimeout *)\0"
+	"unsigned int (struct DBusTimeout *)\0"
+	"int (struct DBusTimeout *)\0"
+	"void (struct DBusTimeout *, void *, void (*)(void *))\0"
+	"char *(struct DBusError *)\0"
+	"unsigned int (int)\0"
+	"void *(struct DBusWatch *)\0"
+	"unsigned int (struct DBusWatch *)\0"
+	"int (struct DBusWatch *)\0"
+	"unsigned int (struct DBusWatch *, unsigned int)\0"
+	"void (struct DBusWatch *, void *, void (*)(void *))\0"
+	"name\0"
+	"message\0"
+	"dummy1\0"
+	"dummy2\0"
+	"dummy3\0"
+	"dummy4\0"
+	"dummy5\0"
+	"padding1\0"
+	"unregister_function\0"
+	"message_function\0"
+	"dbus_internal_pad1\0"
+	"dbus_internal_pad2\0"
+	"dbus_internal_pad3\0"
+	"dbus_internal_pad4\0"
+	"dummy6\0"
+	"dummy7\0"
+	"dummy8\0"
+	"dummy9\0"
+	"dummy10\0"
+	"dummy11\0"
+	"pad1\0"
+	"pad2\0"
+	"pad3\0"
+	"dummy12\0"
+	"dummy17\0"
+	"mask\0"
+	"mutex_new\0"
+	"mutex_free\0"
+	"mutex_lock\0"
+	"mutex_unlock\0"
+	"condvar_new\0"
+	"condvar_free\0"
+	"condvar_wait\0"
+	"condvar_wait_timeout\0"
+	"condvar_wake_one\0"
+	"condvar_wake_all\0"
+	"recursive_mutex_new\0"
+	"recursive_mutex_free\0"
+	"recursive_mutex_lock\0"
+	"recursive_mutex_unlock\0"
+	"padding2\0"
+	"padding3\0"
+	"padding4\0"
+	"dbus_address_entries_free\0"
+	"dbus_address_entry_get_method\0"
+	"dbus_address_entry_get_value\0"
+	"dbus_address_escape_value\0"
+	"dbus_address_unescape_value\0"
+	"dbus_bus_add_match\0"
+	"dbus_bus_get\0"
+	"dbus_bus_get_id\0"
+	"dbus_bus_get_private\0"
+	"dbus_bus_get_unique_name\0"
+	"dbus_bus_get_unix_user\0"
+	"dbus_bus_name_has_owner\0"
+	"dbus_bus_register\0"
+	"dbus_bus_release_name\0"
+	"dbus_bus_remove_match\0"
+	"dbus_bus_request_name\0"
+	"dbus_bus_set_unique_name\0"
+	"dbus_bus_start_service_by_name\0"
+	"dbus_connection_add_filter\0"
+	"dbus_connection_allocate_data_slot\0"
+	"dbus_connection_borrow_message\0"
+	"dbus_connection_can_send_type\0"
+	"dbus_connection_close\0"
+	"dbus_connection_dispatch\0"
+	"dbus_connection_flush\0"
+	"dbus_connection_free_data_slot\0"
+	"dbus_connection_free_preallocated_send\0"
+	"dbus_connection_get_adt_audit_session_data\0"
+	"dbus_connection_get_data\0"
+	"dbus_connection_get_dispatch_status\0"
+	"dbus_connection_get_is_anonymous\0"
+	"dbus_connection_get_is_authenticated\0"
+	"dbus_connection_get_is_connected\0"
+	"dbus_connection_get_max_message_size\0"
+	"dbus_connection_get_max_message_unix_fds\0"
+	"dbus_connection_get_max_received_size\0"
+	"dbus_connection_get_max_received_unix_fds\0"
+	"dbus_connection_get_object_path_data\0"
+	"dbus_connection_get_outgoing_size\0"
+	"dbus_connection_get_outgoing_unix_fds\0"
+	"dbus_connection_get_server_id\0"
+	"dbus_connection_get_socket\0"
+	"dbus_connection_get_unix_fd\0"
+	"dbus_connection_get_unix_process_id\0"
+	"dbus_connection_get_unix_user\0"
+	"dbus_connection_get_windows_user\0"
+	"dbus_connection_has_messages_to_send\0"
+	"dbus_connection_list_registered\0"
+	"dbus_connection_open\0"
+	"dbus_connection_open_private\0"
+	"dbus_connection_pop_message\0"
+	"dbus_connection_preallocate_send\0"
+	"dbus_connection_read_write\0"
+	"dbus_connection_read_write_dispatch\0"
+	"dbus_connection_ref\0"
+	"dbus_connection_register_fallback\0"
+	"dbus_connection_register_object_path\0"
+	"dbus_connection_remove_filter\0"
+	"dbus_connection_return_message\0"
+	"dbus_connection_send\0"
+	"dbus_connection_send_preallocated\0"
+	"dbus_connection_send_with_reply\0"
+	"dbus_connection_send_with_reply_and_block\0"
+	"dbus_connection_set_allow_anonymous\0"
+	"dbus_connection_set_builtin_filters_enabled\0"
+	"dbus_connection_set_change_sigpipe\0"
+	"dbus_connection_set_data\0"
+	"dbus_connection_set_dispatch_status_function\0"
+	"dbus_connection_set_exit_on_disconnect\0"
+	"dbus_connection_set_max_message_size\0"
+	"dbus_connection_set_max_message_unix_fds\0"
+	"dbus_connection_set_max_received_size\0"
+	"dbus_connection_set_max_received_unix_fds\0"
+	"dbus_connection_set_route_peer_messages\0"
+	"dbus_connection_set_timeout_functions\0"
+	"dbus_connection_set_unix_user_function\0"
+	"dbus_connection_set_wakeup_main_function\0"
+	"dbus_connection_set_watch_functions\0"
+	"dbus_connection_set_windows_user_function\0"
+	"dbus_connection_steal_borrowed_message\0"
+	"dbus_connection_try_register_fallback\0"
+	"dbus_connection_try_register_object_path\0"
+	"dbus_connection_unref\0"
+	"dbus_connection_unregister_object_path\0"
+	"dbus_error_free\0"
+	"dbus_error_has_name\0"
+	"dbus_error_init\0"
+	"dbus_error_is_set\0"
+	"dbus_free\0"
+	"dbus_free_string_array\0"
+	"dbus_get_local_machine_id\0"
+	"dbus_get_version\0"
+	"dbus_malloc\0"
+	"dbus_malloc0\0"
+	"dbus_message_allocate_data_slot\0"
+	"dbus_message_append_args\0"
+	"dbus_message_append_args_valist\0"
+	"dbus_message_contains_unix_fds\0"
+	"dbus_message_copy\0"
+	"dbus_message_demarshal\0"
+	"dbus_message_demarshal_bytes_needed\0"
+	"dbus_message_free_data_slot\0"
+	"dbus_message_get_allow_interactive_authorization\0"
+	"dbus_message_get_args\0"
+	"dbus_message_get_args_valist\0"
+	"dbus_message_get_auto_start\0"
+	"dbus_message_get_container_instance\0"
+	"dbus_message_get_data\0"
+	"dbus_message_get_destination\0"
+	"dbus_message_get_error_name\0"
+	"dbus_message_get_interface\0"
+	"dbus_message_get_member\0"
+	"dbus_message_get_no_reply\0"
+	"dbus_message_get_path\0"
+	"dbus_message_get_path_decomposed\0"
+	"dbus_message_get_reply_serial\0"
+	"dbus_message_get_sender\0"
+	"dbus_message_get_serial\0"
+	"dbus_message_get_signature\0"
+	"dbus_message_get_type\0"
+	"dbus_message_has_destination\0"
+	"dbus_message_has_interface\0"
+	"dbus_message_has_member\0"
+	"dbus_message_has_path\0"
+	"dbus_message_has_sender\0"
+	"dbus_message_has_signature\0"
+	"dbus_message_is_error\0"
+	"dbus_message_is_method_call\0"
+	"dbus_message_is_signal\0"
+	"dbus_message_iter_abandon_container\0"
+	"dbus_message_iter_abandon_container_if_open\0"
+	"dbus_message_iter_append_basic\0"
+	"dbus_message_iter_append_fixed_array\0"
+	"dbus_message_iter_close_container\0"
+	"dbus_message_iter_get_arg_type\0"
+	"dbus_message_iter_get_array_len\0"
+	"dbus_message_iter_get_basic\0"
+	"dbus_message_iter_get_element_count\0"
+	"dbus_message_iter_get_element_type\0"
+	"dbus_message_iter_get_fixed_array\0"
+	"dbus_message_iter_get_signature\0"
+	"dbus_message_iter_has_next\0"
+	"dbus_message_iter_init\0"
+	"dbus_message_iter_init_append\0"
+	"dbus_message_iter_init_closed\0"
+	"dbus_message_iter_next\0"
+	"dbus_message_iter_open_container\0"
+	"dbus_message_iter_recurse\0"
+	"dbus_message_lock\0"
+	"dbus_message_marshal\0"
+	"dbus_message_new\0"
+	"dbus_message_new_error\0"
+	"dbus_message_new_error_printf\0"
+	"dbus_message_new_method_call\0"
+	"dbus_message_new_method_return\0"
+	"dbus_message_new_signal\0"
+	"dbus_message_ref\0"
+	"dbus_message_set_allow_interactive_authorization\0"
+	"dbus_message_set_auto_start\0"
+	"dbus_message_set_container_instance\0"
+	"dbus_message_set_data\0"
+	"dbus_message_set_destination\0"
+	"dbus_message_set_error_name\0"
+	"dbus_message_set_interface\0"
+	"dbus_message_set_member\0"
+	"dbus_message_set_no_reply\0"
+	"dbus_message_set_path\0"
+	"dbus_message_set_reply_serial\0"
+	"dbus_message_set_sender\0"
+	"dbus_message_set_serial\0"
+	"dbus_message_type_from_string\0"
+	"dbus_message_type_to_string\0"
+	"dbus_message_unref\0"
+	"dbus_move_error\0"
+	"dbus_parse_address\0"
+	"dbus_pending_call_allocate_data_slot\0"
+	"dbus_pending_call_block\0"
+	"dbus_pending_call_cancel\0"
+	"dbus_pending_call_free_data_slot\0"
+	"dbus_pending_call_get_completed\0"
+	"dbus_pending_call_get_data\0"
+	"dbus_pending_call_ref\0"
+	"dbus_pending_call_set_data\0"
+	"dbus_pending_call_set_notify\0"
+	"dbus_pending_call_steal_reply\0"
+	"dbus_pending_call_unref\0"
+	"dbus_realloc\0"
+	"dbus_server_allocate_data_slot\0"
+	"dbus_server_disconnect\0"
+	"dbus_server_free_data_slot\0"
+	"dbus_server_get_address\0"
+	"dbus_server_get_data\0"
+	"dbus_server_get_id\0"
+	"dbus_server_get_is_connected\0"
+	"dbus_server_listen\0"
+	"dbus_server_ref\0"
+	"dbus_server_set_auth_mechanisms\0"
+	"dbus_server_set_data\0"
+	"dbus_server_set_new_connection_function\0"
+	"dbus_server_set_timeout_functions\0"
+	"dbus_server_set_watch_functions\0"
+	"dbus_server_unref\0"
+	"dbus_set_error\0"
+	"dbus_set_error_const\0"
+	"dbus_set_error_from_message\0"
+	"dbus_setenv\0"
+	"dbus_shutdown\0"
+	"dbus_signature_iter_get_current_type\0"
+	"dbus_signature_iter_get_element_type\0"
+	"dbus_signature_iter_get_signature\0"
+	"dbus_signature_iter_init\0"
+	"dbus_signature_iter_next\0"
+	"dbus_signature_iter_recurse\0"
+	"dbus_signature_validate\0"
+	"dbus_signature_validate_single\0"
+	"dbus_threads_init\0"
+	"dbus_threads_init_default\0"
+	"dbus_timeout_get_data\0"
+	"dbus_timeout_get_enabled\0"
+	"dbus_timeout_get_interval\0"
+	"dbus_timeout_handle\0"
+	"dbus_timeout_set_data\0"
+	"dbus_try_get_local_machine_id\0"
+	"dbus_type_is_basic\0"
+	"dbus_type_is_container\0"
+	"dbus_type_is_fixed\0"
+	"dbus_type_is_valid\0"
+	"dbus_validate_bus_name\0"
+	"dbus_validate_error_name\0"
+	"dbus_validate_interface\0"
+	"dbus_validate_member\0"
+	"dbus_validate_path\0"
+	"dbus_validate_utf8\0"
+	"dbus_watch_get_data\0"
+	"dbus_watch_get_enabled\0"
+	"dbus_watch_get_fd\0"
+	"dbus_watch_get_flags\0"
+	"dbus_watch_get_socket\0"
+	"dbus_watch_get_unix_fd\0"
+	"dbus_watch_handle\0"
+	"dbus_watch_set_data\0";
 
 const struct emu_hl_library emu_hl_lib_dbus = {
 	"dbus", "libdbus-1.so.3",
@@ -592,4 +1124,5 @@ const struct emu_hl_library emu_hl_lib_dbus = {
 	fields, params, anns,
 	funcs, sizeof(funcs) / sizeof(funcs[0]),
 	named, 0,
+	strtab,
 };

@@ -11,6 +11,7 @@
 // made by hand, for the i386 and the ppc32 layouts.
 
 #include <errno.h>
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -40,39 +41,76 @@ uint32_t emu_invoke_guest_callback32(uint32_t guest_fn, const uint32_t* args, si
 
 enum { T_VOID, T_INT, T_CHAR, T_PCHAR, T_T, T_PT, T_S, T_PS, T_CB, T_COUNT };
 
+// The names of the table's rows, one array each: a member's offset is the name's offset in strtab
+static const struct names {
+	char t_void[sizeof("void")];
+	char t_int[sizeof("int")];
+	char t_char[sizeof("char")];
+	char t_pchar[sizeof("char *")];
+	char t_t[sizeof("struct T")];
+	char t_pt[sizeof("struct T *")];
+	char t_s[sizeof("struct S")];
+	char t_ps[sizeof("struct S *")];
+	char t_cb[sizeof("cb_s")];
+	char f_a[sizeof("a")];
+	char f_b[sizeof("b")];
+	char f_p[sizeof("p")];
+	char f_s[sizeof("s")];
+	char f_n[sizeof("n")];
+} g_names = {
+	.t_void = "void",
+	.t_int = "int",
+	.t_char = "char",
+	.t_pchar = "char *",
+	.t_t = "struct T",
+	.t_pt = "struct T *",
+	.t_s = "struct S",
+	.t_ps = "struct S *",
+	.t_cb = "cb_s",
+	.f_a = "a",
+	.f_b = "b",
+	.f_p = "p",
+	.f_s = "s",
+	.f_n = "n",
+};
+#define NAME(member) offsetof(struct names, member)
+
 #define SZ(i386, host, ppc) { i386, host, ppc }
 // not flagged as the same bytes for a ppc guest: its integers are big-endian
-#define INT_TYPE { .kind = EMU_HL_SINT, .flags = EMU_HL_F_SAME, .size = SZ(4, 4, 4), .align = SZ(4, 4, 4), .name = "int" }
+#define INT_TYPE { .kind = EMU_HL_SINT, .flags = EMU_HL_F_SAME, .size = SZ(4, 4, 4), .align = SZ(4, 4, 4), \
+	.name_off = NAME(t_int) }
 
 static const struct emu_hl_type g_types[T_COUNT] = {
-	[T_VOID] = { .kind = EMU_HL_VOID, .name = "void" },
+	[T_VOID] = { .kind = EMU_HL_VOID, .name_off = NAME(t_void) },
 	[T_INT] = INT_TYPE,
 	[T_CHAR] = { .kind = EMU_HL_SINT, .flags = EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32 | EMU_HL_F_CHAR, .size = SZ(1, 1, 1),
-		.align = SZ(1, 1, 1), .name = "char" },
-	[T_PCHAR] = { .kind = EMU_HL_POINTER, .ref = T_CHAR, .size = SZ(4, 8, 4), .align = SZ(4, 8, 4), .name = "char *" },
+		.align = SZ(1, 1, 1), .name_off = NAME(t_char) },
+	[T_PCHAR] = { .kind = EMU_HL_POINTER, .ref = T_CHAR, .size = SZ(4, 8, 4), .align = SZ(4, 8, 4),
+		.name_off = NAME(t_pchar) },
 	// struct T { int a, b; }: converted field by field
-	[T_T] = { .kind = EMU_HL_STRUCT, .first = 0, .count = 2, .size = SZ(8, 8, 8), .align = SZ(4, 4, 4), .name = "struct T" },
-	[T_PT] = { .kind = EMU_HL_POINTER, .ref = T_T, .size = SZ(4, 8, 4), .align = SZ(4, 8, 4), .name = "struct T *" },
+	[T_T] = { .kind = EMU_HL_STRUCT, .first = 0, .count = 2, .size = SZ(8, 8, 8), .align = SZ(4, 4, 4),
+		.name_off = NAME(t_t) },
+	[T_PT] = { .kind = EMU_HL_POINTER, .ref = T_T, .size = SZ(4, 8, 4), .align = SZ(4, 8, 4), .name_off = NAME(t_pt) },
 	// struct S { struct T *p; char *s; int n; }
 	[T_S] = { .kind = EMU_HL_STRUCT, .first = 2, .count = 3, .size = SZ(12, 24, 12), .align = SZ(4, 8, 4),
-		.name = "struct S" },
-	[T_PS] = { .kind = EMU_HL_POINTER, .ref = T_S, .size = SZ(4, 8, 4), .align = SZ(4, 8, 4), .name = "struct S *" },
-	[T_CB] = { .kind = EMU_HL_FUNCTION, .ref = T_INT, .first = 0, .count = 1, .name = "cb_s" },
+		.name_off = NAME(t_s) },
+	[T_PS] = { .kind = EMU_HL_POINTER, .ref = T_S, .size = SZ(4, 8, 4), .align = SZ(4, 8, 4), .name_off = NAME(t_ps) },
+	[T_CB] = { .kind = EMU_HL_FUNCTION, .ref = T_INT, .first = 0, .count = 1, .name_off = NAME(t_cb) },
 };
 
 static const struct emu_hl_field g_fields[] = {
-	{ .type = T_INT, .offset_bits = SZ(0, 0, 0), .name = "a" },
-	{ .type = T_INT, .offset_bits = SZ(32, 32, 32), .name = "b" },
-	{ .type = T_PT, .offset_bits = SZ(0, 0, 0), .name = "p" },
-	{ .type = T_PCHAR, .offset_bits = SZ(32, 64, 32), .name = "s" },
-	{ .type = T_INT, .offset_bits = SZ(64, 128, 64), .name = "n" },
+	{ .type = T_INT, .offset_bits = SZ(0, 0, 0), .name_off = NAME(f_a) },
+	{ .type = T_INT, .offset_bits = SZ(32, 32, 32), .name_off = NAME(f_b) },
+	{ .type = T_PT, .offset_bits = SZ(0, 0, 0), .name_off = NAME(f_p) },
+	{ .type = T_PCHAR, .offset_bits = SZ(32, 64, 32), .name_off = NAME(f_s) },
+	{ .type = T_INT, .offset_bits = SZ(64, 128, 64), .name_off = NAME(f_n) },
 };
 
 static const uint16_t g_params[] = { T_PS };
 
 static const struct emu_hl_library g_lib = {
 	.name = "indeterminate_test", .soname = "libtest.so", .types = g_types, .ntypes = T_COUNT, .fields = g_fields,
-	.params = g_params,
+	.params = g_params, .strtab = (const char*)&g_names,
 };
 
 enum { FN_S = 0x1000 };

@@ -4,506 +4,506 @@
 #include "../../emu_hostlib.h"
 
 static const struct emu_hl_type types[] = {
-	/* 0 */ { EMU_HL_FUNCTION, 0, 1, 44, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct jpeg_decompress_struct *, unsigned int *, unsigned int *)" },
-	/* 1 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "void" },
-	/* 2 */ { EMU_HL_POINTER, 0, 3, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jpeg_decompress_struct *" },
-	/* 3 */ { EMU_HL_STRUCT, 0, 0, 79, 93, { 484, 656, 484 }, { 4, 8, 4 }, "struct jpeg_decompress_struct" },
-	/* 4 */ { EMU_HL_POINTER, 0, 5, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jpeg_error_mgr *" },
-	/* 5 */ { EMU_HL_STRUCT, 0, 0, 26, 14, { 132, 168, 132 }, { 4, 8, 4 }, "struct jpeg_error_mgr" },
-	/* 6 */ { EMU_HL_POINTER, 0, 7, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct jpeg_common_struct *)" },
-	/* 7 */ { EMU_HL_FUNCTION, 0, 1, 35, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct jpeg_common_struct *)" },
-	/* 8 */ { EMU_HL_POINTER, 0, 9, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jpeg_common_struct *" },
-	/* 9 */ { EMU_HL_STRUCT, 0, 0, 18, 6, { 24, 40, 24 }, { 4, 8, 4 }, "struct jpeg_common_struct" },
-	/* 10 */ { EMU_HL_POINTER, 0, 11, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jpeg_memory_mgr *" },
-	/* 11 */ { EMU_HL_STRUCT, 0, 0, 0, 13, { 52, 104, 52 }, { 4, 8, 4 }, "struct jpeg_memory_mgr" },
-	/* 12 */ { EMU_HL_POINTER, 0, 13, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void *(*)(struct jpeg_common_struct *, int, unsigned long)" },
-	/* 13 */ { EMU_HL_FUNCTION, 0, 14, 0, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void *(struct jpeg_common_struct *, int, unsigned long)" },
-	/* 14 */ { EMU_HL_POINTER, 0, 1, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void *" },
-	/* 15 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "int" },
-	/* 16 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned long" },
-	/* 17 */ { EMU_HL_POINTER, 0, 18, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned char **(*)(struct jpeg_common_struct *, int, unsigned int, unsigned int)" },
-	/* 18 */ { EMU_HL_FUNCTION, 0, 19, 3, 4, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned char **(struct jpeg_common_struct *, int, unsigned int, unsigned int)" },
-	/* 19 */ { EMU_HL_POINTER, 0, 20, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned char **" },
-	/* 20 */ { EMU_HL_POINTER, 0, 21, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned char *" },
-	/* 21 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "unsigned char" },
-	/* 22 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "unsigned int" },
-	/* 23 */ { EMU_HL_POINTER, 0, 24, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "short (**(*)(struct jpeg_common_struct *, int, unsigned int, unsigned int))[64]" },
-	/* 24 */ { EMU_HL_FUNCTION, 0, 25, 7, 4, { 0, 0, 0 }, { 0, 0, 0 }, "short (**(struct jpeg_common_struct *, int, unsigned int, unsigned int))[64]" },
-	/* 25 */ { EMU_HL_POINTER, 0, 26, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "short (**)[64]" },
-	/* 26 */ { EMU_HL_POINTER, 0, 27, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "short (*)[64]" },
-	/* 27 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 28, 0, 64, { 128, 128, 128 }, { 2, 2, 2 }, "short[64]" },
-	/* 28 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, "short" },
-	/* 29 */ { EMU_HL_POINTER, 0, 30, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jvirt_sarray_control *(*)(struct jpeg_common_struct *, int, int, unsigned int, unsigned int, unsigned int)" },
-	/* 30 */ { EMU_HL_FUNCTION, 0, 31, 11, 6, { 0, 0, 0 }, { 0, 0, 0 }, "struct jvirt_sarray_control *(struct jpeg_common_struct *, int, int, unsigned int, unsigned int, unsigned int)" },
-	/* 31 */ { EMU_HL_POINTER, 0, 32, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jvirt_sarray_control *" },
-	/* 32 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct jvirt_sarray_control" },
-	/* 33 */ { EMU_HL_POINTER, 0, 34, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jvirt_barray_control *(*)(struct jpeg_common_struct *, int, int, unsigned int, unsigned int, unsigned int)" },
-	/* 34 */ { EMU_HL_FUNCTION, 0, 35, 17, 6, { 0, 0, 0 }, { 0, 0, 0 }, "struct jvirt_barray_control *(struct jpeg_common_struct *, int, int, unsigned int, unsigned int, unsigned int)" },
-	/* 35 */ { EMU_HL_POINTER, 0, 36, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jvirt_barray_control *" },
-	/* 36 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct jvirt_barray_control" },
-	/* 37 */ { EMU_HL_POINTER, 0, 38, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned char **(*)(struct jpeg_common_struct *, struct jvirt_sarray_control *, unsigned int, unsigned int, int)" },
-	/* 38 */ { EMU_HL_FUNCTION, 0, 19, 23, 5, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned char **(struct jpeg_common_struct *, struct jvirt_sarray_control *, unsigned int, unsigned int, int)" },
-	/* 39 */ { EMU_HL_POINTER, 0, 40, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "short (**(*)(struct jpeg_common_struct *, struct jvirt_barray_control *, unsigned int, unsigned int, int))[64]" },
-	/* 40 */ { EMU_HL_FUNCTION, 0, 25, 28, 5, { 0, 0, 0 }, { 0, 0, 0 }, "short (**(struct jpeg_common_struct *, struct jvirt_barray_control *, unsigned int, unsigned int, int))[64]" },
-	/* 41 */ { EMU_HL_POINTER, 0, 42, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct jpeg_common_struct *, int)" },
-	/* 42 */ { EMU_HL_FUNCTION, 0, 1, 33, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct jpeg_common_struct *, int)" },
-	/* 43 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "long" },
-	/* 44 */ { EMU_HL_POINTER, 0, 45, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jpeg_progress_mgr *" },
-	/* 45 */ { EMU_HL_STRUCT, 0, 0, 13, 5, { 20, 32, 20 }, { 4, 8, 4 }, "struct jpeg_progress_mgr" },
-	/* 46 */ { EMU_HL_POINTER, 0, 47, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct jpeg_common_struct *, char *)" },
-	/* 47 */ { EMU_HL_FUNCTION, 0, 1, 36, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct jpeg_common_struct *, char *)" },
-	/* 48 */ { EMU_HL_POINTER, 0, 49, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "char *" },
-	/* 49 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "char" },
-	/* 50 */ { EMU_HL_UNION, EMU_HL_F_SAME, 0, 24, 2, { 80, 80, 80 }, { 4, 4, 4 }, "union jpeg_error_mgr::(unnamed at /usr/include/jpeglib.h:801:3)" },
-	/* 51 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 15, 0, 8, { 32, 32, 32 }, { 4, 4, 4 }, "int[8]" },
-	/* 52 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 49, 0, 80, { 80, 80, 80 }, { 1, 1, 1 }, "char[80]" },
-	/* 53 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 54, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const char *const *" },
-	/* 54 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 55, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const char *const" },
-	/* 55 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "const char" },
-	/* 56 */ { EMU_HL_POINTER, 0, 57, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jpeg_source_mgr *" },
-	/* 57 */ { EMU_HL_STRUCT, 0, 0, 40, 7, { 28, 56, 28 }, { 4, 8, 4 }, "struct jpeg_source_mgr" },
-	/* 58 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 59, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const unsigned char *" },
-	/* 59 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "const unsigned char" },
-	/* 60 */ { EMU_HL_POINTER, 0, 61, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct jpeg_decompress_struct *)" },
-	/* 61 */ { EMU_HL_FUNCTION, 0, 1, 38, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct jpeg_decompress_struct *)" },
-	/* 62 */ { EMU_HL_POINTER, 0, 63, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "int (*)(struct jpeg_decompress_struct *)" },
-	/* 63 */ { EMU_HL_FUNCTION, 0, 15, 39, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct jpeg_decompress_struct *)" },
-	/* 64 */ { EMU_HL_POINTER, 0, 65, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct jpeg_decompress_struct *, long)" },
-	/* 65 */ { EMU_HL_FUNCTION, 0, 1, 40, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct jpeg_decompress_struct *, long)" },
-	/* 66 */ { EMU_HL_POINTER, 0, 67, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "int (*)(struct jpeg_decompress_struct *, int)" },
-	/* 67 */ { EMU_HL_FUNCTION, 0, 15, 42, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct jpeg_decompress_struct *, int)" },
-	/* 68 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "J_COLOR_SPACE" },
-	/* 69 */ { EMU_HL_FLOAT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, "double" },
-	/* 70 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "J_DCT_METHOD" },
-	/* 71 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "J_DITHER_MODE" },
-	/* 72 */ { EMU_HL_POINTER, 0, 73, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "int (*)[64]" },
-	/* 73 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 15, 0, 64, { 256, 256, 256 }, { 4, 4, 4 }, "int[64]" },
-	/* 74 */ { EMU_HL_ARRAY, 0, 75, 0, 4, { 16, 32, 16 }, { 4, 8, 4 }, "JQUANT_TBL *[4]" },
-	/* 75 */ { EMU_HL_POINTER, 0, 76, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "JQUANT_TBL *" },
-	/* 76 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 47, 2, { 132, 132, 132 }, { 4, 4, 4 }, "JQUANT_TBL" },
-	/* 77 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 78, 0, 64, { 128, 128, 128 }, { 2, 2, 2 }, "unsigned short[64]" },
-	/* 78 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, "unsigned short" },
-	/* 79 */ { EMU_HL_ARRAY, 0, 80, 0, 4, { 16, 32, 16 }, { 4, 8, 4 }, "JHUFF_TBL *[4]" },
-	/* 80 */ { EMU_HL_POINTER, 0, 81, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "JHUFF_TBL *" },
-	/* 81 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 49, 3, { 280, 280, 280 }, { 4, 4, 4 }, "JHUFF_TBL" },
-	/* 82 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 21, 0, 17, { 17, 17, 17 }, { 1, 1, 1 }, "unsigned char[17]" },
-	/* 83 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 21, 0, 256, { 256, 256, 256 }, { 1, 1, 1 }, "unsigned char[256]" },
-	/* 84 */ { EMU_HL_POINTER, 0, 85, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "jpeg_component_info *" },
-	/* 85 */ { EMU_HL_STRUCT, 0, 0, 52, 22, { 88, 96, 88 }, { 4, 8, 4 }, "jpeg_component_info" },
-	/* 86 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 21, 0, 16, { 16, 16, 16 }, { 1, 1, 1 }, "unsigned char[16]" },
-	/* 87 */ { EMU_HL_POINTER, 0, 88, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jpeg_marker_struct *" },
-	/* 88 */ { EMU_HL_STRUCT, 0, 0, 74, 5, { 20, 32, 20 }, { 4, 8, 4 }, "struct jpeg_marker_struct" },
-	/* 89 */ { EMU_HL_ARRAY, 0, 84, 0, 4, { 16, 32, 16 }, { 4, 8, 4 }, "jpeg_component_info *[4]" },
-	/* 90 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 15, 0, 10, { 40, 40, 40 }, { 4, 4, 4 }, "int[10]" },
-	/* 91 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 92, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const int *" },
-	/* 92 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "const int" },
-	/* 93 */ { EMU_HL_POINTER, 0, 94, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jpeg_decomp_master *" },
-	/* 94 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct jpeg_decomp_master" },
-	/* 95 */ { EMU_HL_POINTER, 0, 96, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jpeg_d_main_controller *" },
-	/* 96 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct jpeg_d_main_controller" },
-	/* 97 */ { EMU_HL_POINTER, 0, 98, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jpeg_d_coef_controller *" },
-	/* 98 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct jpeg_d_coef_controller" },
-	/* 99 */ { EMU_HL_POINTER, 0, 100, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jpeg_d_post_controller *" },
-	/* 100 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct jpeg_d_post_controller" },
-	/* 101 */ { EMU_HL_POINTER, 0, 102, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jpeg_input_controller *" },
-	/* 102 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct jpeg_input_controller" },
-	/* 103 */ { EMU_HL_POINTER, 0, 104, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jpeg_marker_reader *" },
-	/* 104 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct jpeg_marker_reader" },
-	/* 105 */ { EMU_HL_POINTER, 0, 106, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jpeg_entropy_decoder *" },
-	/* 106 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct jpeg_entropy_decoder" },
-	/* 107 */ { EMU_HL_POINTER, 0, 108, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jpeg_inverse_dct *" },
-	/* 108 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct jpeg_inverse_dct" },
-	/* 109 */ { EMU_HL_POINTER, 0, 110, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jpeg_upsampler *" },
-	/* 110 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct jpeg_upsampler" },
-	/* 111 */ { EMU_HL_POINTER, 0, 112, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jpeg_color_deconverter *" },
-	/* 112 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct jpeg_color_deconverter" },
-	/* 113 */ { EMU_HL_POINTER, 0, 114, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jpeg_color_quantizer *" },
-	/* 114 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct jpeg_color_quantizer" },
-	/* 115 */ { EMU_HL_POINTER, 0, 22, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned int *" },
-	/* 116 */ { EMU_HL_FUNCTION, 0, 22, 47, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct jpeg_decompress_struct *, short ***, unsigned int)" },
-	/* 117 */ { EMU_HL_POINTER, 0, 118, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "short ***" },
-	/* 118 */ { EMU_HL_POINTER, 0, 119, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "short **" },
-	/* 119 */ { EMU_HL_POINTER, 0, 28, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "short *" },
-	/* 120 */ { EMU_HL_FUNCTION, 0, 22, 50, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct jpeg_decompress_struct *, short **, unsigned int)" },
-	/* 121 */ { EMU_HL_FUNCTION, 0, 22, 53, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct jpeg_decompress_struct *, unsigned int)" },
-	/* 122 */ { EMU_HL_FUNCTION, 0, 22, 57, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct jpeg_compress_struct *, short ***, unsigned int)" },
-	/* 123 */ { EMU_HL_POINTER, 0, 124, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jpeg_compress_struct *" },
-	/* 124 */ { EMU_HL_STRUCT, 0, 0, 183, 76, { 428, 584, 428 }, { 4, 8, 4 }, "struct jpeg_compress_struct" },
-	/* 125 */ { EMU_HL_POINTER, 0, 126, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jpeg_destination_mgr *" },
-	/* 126 */ { EMU_HL_STRUCT, 0, 0, 172, 5, { 20, 40, 20 }, { 4, 8, 4 }, "struct jpeg_destination_mgr" },
-	/* 127 */ { EMU_HL_POINTER, 0, 128, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct jpeg_compress_struct *)" },
-	/* 128 */ { EMU_HL_FUNCTION, 0, 1, 55, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct jpeg_compress_struct *)" },
-	/* 129 */ { EMU_HL_POINTER, 0, 130, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "int (*)(struct jpeg_compress_struct *)" },
-	/* 130 */ { EMU_HL_FUNCTION, 0, 15, 56, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct jpeg_compress_struct *)" },
-	/* 131 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 15, 0, 4, { 16, 16, 16 }, { 4, 4, 4 }, "int[4]" },
-	/* 132 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 133, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const jpeg_scan_info *" },
-	/* 133 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 177, 6, { 36, 36, 36 }, { 4, 4, 4 }, "const jpeg_scan_info" },
-	/* 134 */ { EMU_HL_POINTER, 0, 135, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jpeg_comp_master *" },
-	/* 135 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct jpeg_comp_master" },
-	/* 136 */ { EMU_HL_POINTER, 0, 137, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jpeg_c_main_controller *" },
-	/* 137 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct jpeg_c_main_controller" },
-	/* 138 */ { EMU_HL_POINTER, 0, 139, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jpeg_c_prep_controller *" },
-	/* 139 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct jpeg_c_prep_controller" },
-	/* 140 */ { EMU_HL_POINTER, 0, 141, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jpeg_c_coef_controller *" },
-	/* 141 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct jpeg_c_coef_controller" },
-	/* 142 */ { EMU_HL_POINTER, 0, 143, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jpeg_marker_writer *" },
-	/* 143 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct jpeg_marker_writer" },
-	/* 144 */ { EMU_HL_POINTER, 0, 145, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jpeg_color_converter *" },
-	/* 145 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct jpeg_color_converter" },
-	/* 146 */ { EMU_HL_POINTER, 0, 147, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jpeg_downsampler *" },
-	/* 147 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct jpeg_downsampler" },
-	/* 148 */ { EMU_HL_POINTER, 0, 149, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jpeg_forward_dct *" },
-	/* 149 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct jpeg_forward_dct" },
-	/* 150 */ { EMU_HL_POINTER, 0, 151, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jpeg_entropy_encoder *" },
-	/* 151 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct jpeg_entropy_encoder" },
-	/* 152 */ { EMU_HL_POINTER, 0, 133, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "jpeg_scan_info *" },
-	/* 153 */ { EMU_HL_FUNCTION, 0, 22, 60, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct jpeg_compress_struct *, short **, unsigned int)" },
-	/* 154 */ { EMU_HL_FUNCTION, 0, 22, 63, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct jpeg_decompress_struct *, unsigned short **, unsigned int)" },
-	/* 155 */ { EMU_HL_POINTER, 0, 156, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned short **" },
-	/* 156 */ { EMU_HL_POINTER, 0, 78, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned short *" },
-	/* 157 */ { EMU_HL_FUNCTION, 0, 22, 66, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct jpeg_compress_struct *, unsigned short **, unsigned int)" },
-	/* 158 */ { EMU_HL_FUNCTION, 0, 1, 69, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct jpeg_compress_struct *, int, unsigned long)" },
-	/* 159 */ { EMU_HL_FUNCTION, 0, 1, 72, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct jpeg_decompress_struct *, int, unsigned long)" },
-	/* 160 */ { EMU_HL_FUNCTION, 0, 1, 75, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct jpeg_compress_struct *, int, const unsigned int *, int, int)" },
-	/* 161 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 162, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const unsigned int *" },
-	/* 162 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "const unsigned int" },
-	/* 163 */ { EMU_HL_FUNCTION, 0, 80, 80, 1, { 0, 0, 0 }, { 0, 0, 0 }, "JHUFF_TBL *(struct jpeg_common_struct *)" },
-	/* 164 */ { EMU_HL_FUNCTION, 0, 75, 81, 1, { 0, 0, 0 }, { 0, 0, 0 }, "JQUANT_TBL *(struct jpeg_common_struct *)" },
-	/* 165 */ { EMU_HL_FUNCTION, 0, 1, 82, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct jpeg_decompress_struct *, struct jpeg_compress_struct *)" },
-	/* 166 */ { EMU_HL_FUNCTION, 0, 1, 84, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct jpeg_compress_struct *, int)" },
-	/* 167 */ { EMU_HL_FUNCTION, 0, 1, 86, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct jpeg_compress_struct *, int, int)" },
-	/* 168 */ { EMU_HL_FUNCTION, 0, 1, 89, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct jpeg_compress_struct *, unsigned char **, unsigned long *)" },
-	/* 169 */ { EMU_HL_POINTER, 0, 170, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned long *" },
-	/* 170 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned long" },
-	/* 171 */ { EMU_HL_FUNCTION, 0, 1, 92, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct jpeg_decompress_struct *, const unsigned char *, unsigned long)" },
-	/* 172 */ { EMU_HL_FUNCTION, 0, 15, 95, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (int)" },
-	/* 173 */ { EMU_HL_FUNCTION, 0, 174, 96, 1, { 0, 0, 0 }, { 0, 0, 0 }, "struct jvirt_barray_control **(struct jpeg_decompress_struct *)" },
-	/* 174 */ { EMU_HL_POINTER, 0, 35, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct jvirt_barray_control **" },
-	/* 175 */ { EMU_HL_FUNCTION, 0, 15, 97, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct jpeg_decompress_struct *, unsigned char **, unsigned int *)" },
-	/* 176 */ { EMU_HL_FUNCTION, 0, 22, 100, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct jpeg_decompress_struct *, unsigned char ***, unsigned int)" },
-	/* 177 */ { EMU_HL_POINTER, 0, 19, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned char ***" },
-	/* 178 */ { EMU_HL_FUNCTION, 0, 22, 103, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct jpeg_decompress_struct *, unsigned char **, unsigned int)" },
-	/* 179 */ { EMU_HL_FUNCTION, 0, 1, 106, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct jpeg_decompress_struct *, int, unsigned int)" },
-	/* 180 */ { EMU_HL_FUNCTION, 0, 1, 109, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct jpeg_compress_struct *, J_COLOR_SPACE)" },
-	/* 181 */ { EMU_HL_FUNCTION, 0, 1, 111, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct jpeg_decompress_struct *, int, int (*)(struct jpeg_decompress_struct *))" },
-	/* 182 */ { EMU_HL_FUNCTION, 0, 4, 114, 1, { 0, 0, 0 }, { 0, 0, 0 }, "struct jpeg_error_mgr *(struct jpeg_error_mgr *)" },
-	/* 183 */ { EMU_HL_FUNCTION, 0, 1, 115, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct jpeg_compress_struct *, struct _IO_FILE *)" },
-	/* 184 */ { EMU_HL_POINTER, 0, 185, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _IO_FILE *" },
-	/* 185 */ { EMU_HL_STRUCT, EMU_HL_F_BITFIELDS, 0, 259, 32, { 148, 216, 128 }, { 4, 8, 4 }, "struct _IO_FILE" },
-	/* 186 */ { EMU_HL_POINTER, 0, 187, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _IO_marker *" },
-	/* 187 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct _IO_marker" },
-	/* 188 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 49, 0, 1, { 1, 1, 1 }, { 1, 1, 1 }, "char[1]" },
-	/* 189 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "signed char" },
-	/* 190 */ { EMU_HL_SINT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, "long" },
-	/* 191 */ { EMU_HL_POINTER, 0, 192, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _IO_codecvt *" },
-	/* 192 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct _IO_codecvt" },
-	/* 193 */ { EMU_HL_POINTER, 0, 194, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _IO_wide_data *" },
-	/* 194 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct _IO_wide_data" },
-	/* 195 */ { EMU_HL_POINTER, 0, 184, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _IO_FILE **" },
-	/* 196 */ { EMU_HL_SINT, 0, 0, 0, 0, { 8, 4, 8 }, { 4, 4, 8 }, "int" },
-	/* 197 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned long" },
-	/* 198 */ { EMU_HL_ARRAY, EMU_HL_F_SAME_PPC32, 49, 0, 8, { 28, 8, 8 }, { 1, 1, 1 }, "char[8]" },
-	/* 199 */ { EMU_HL_FUNCTION, 0, 1, 117, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct jpeg_decompress_struct *, struct _IO_FILE *)" },
-	/* 200 */ { EMU_HL_FUNCTION, 0, 1, 119, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct jpeg_compress_struct *, struct jvirt_barray_control **)" },
-	/* 201 */ { EMU_HL_FUNCTION, 0, 1, 121, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct jpeg_compress_struct *, const unsigned char *, unsigned int)" },
-	/* 202 */ { EMU_HL_FUNCTION, 0, 1, 124, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct jpeg_compress_struct *, int, unsigned int)" },
-	/* 203 */ { EMU_HL_FUNCTION, 0, 1, 127, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct jpeg_compress_struct *, int, const unsigned char *, unsigned int)" },
-	/* 204 */ { EMU_HL_FUNCTION, 0, 22, 131, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct jpeg_compress_struct *, unsigned char ***, unsigned int)" },
-	/* 205 */ { EMU_HL_FUNCTION, 0, 22, 134, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct jpeg_compress_struct *, unsigned char **, unsigned int)" },
+	/* 0 */ { EMU_HL_FUNCTION, 0, 1, 44, 3, { 0, 0, 0 }, { 0, 0, 0 }, 0 }, // "void (struct jpeg_decompress_struct *, unsigned int *, unsigned int *)"
+	/* 1 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 71 }, // "void"
+	/* 2 */ { EMU_HL_POINTER, 0, 3, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 76 }, // "struct jpeg_decompress_struct *"
+	/* 3 */ { EMU_HL_STRUCT, 0, 0, 79, 93, { 484, 656, 484 }, { 4, 8, 4 }, 108 }, // "struct jpeg_decompress_struct"
+	/* 4 */ { EMU_HL_POINTER, 0, 5, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 138 }, // "struct jpeg_error_mgr *"
+	/* 5 */ { EMU_HL_STRUCT, 0, 0, 26, 14, { 132, 168, 132 }, { 4, 8, 4 }, 162 }, // "struct jpeg_error_mgr"
+	/* 6 */ { EMU_HL_POINTER, 0, 7, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 184 }, // "void (*)(struct jpeg_common_struct *)"
+	/* 7 */ { EMU_HL_FUNCTION, 0, 1, 35, 1, { 0, 0, 0 }, { 0, 0, 0 }, 222 }, // "void (struct jpeg_common_struct *)"
+	/* 8 */ { EMU_HL_POINTER, 0, 9, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 257 }, // "struct jpeg_common_struct *"
+	/* 9 */ { EMU_HL_STRUCT, 0, 0, 18, 6, { 24, 40, 24 }, { 4, 8, 4 }, 285 }, // "struct jpeg_common_struct"
+	/* 10 */ { EMU_HL_POINTER, 0, 11, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 311 }, // "struct jpeg_memory_mgr *"
+	/* 11 */ { EMU_HL_STRUCT, 0, 0, 0, 13, { 52, 104, 52 }, { 4, 8, 4 }, 336 }, // "struct jpeg_memory_mgr"
+	/* 12 */ { EMU_HL_POINTER, 0, 13, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 359 }, // "void *(*)(struct jpeg_common_struct *, int, unsigned long)"
+	/* 13 */ { EMU_HL_FUNCTION, 0, 14, 0, 3, { 0, 0, 0 }, { 0, 0, 0 }, 418 }, // "void *(struct jpeg_common_struct *, int, unsigned long)"
+	/* 14 */ { EMU_HL_POINTER, 0, 1, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 474 }, // "void *"
+	/* 15 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 481 }, // "int"
+	/* 16 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 485 }, // "unsigned long"
+	/* 17 */ { EMU_HL_POINTER, 0, 18, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 499 }, // "unsigned char **(*)(struct jpeg_common_struct *, int, unsigned int, unsigned int)"
+	/* 18 */ { EMU_HL_FUNCTION, 0, 19, 3, 4, { 0, 0, 0 }, { 0, 0, 0 }, 581 }, // "unsigned char **(struct jpeg_common_struct *, int, unsigned int, unsigned int)"
+	/* 19 */ { EMU_HL_POINTER, 0, 20, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 660 }, // "unsigned char **"
+	/* 20 */ { EMU_HL_POINTER, 0, 21, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 677 }, // "unsigned char *"
+	/* 21 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 693 }, // "unsigned char"
+	/* 22 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 707 }, // "unsigned int"
+	/* 23 */ { EMU_HL_POINTER, 0, 24, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 720 }, // "short (**(*)(struct jpeg_common_struct *, int, unsigned int, unsigned int))[64]"
+	/* 24 */ { EMU_HL_FUNCTION, 0, 25, 7, 4, { 0, 0, 0 }, { 0, 0, 0 }, 800 }, // "short (**(struct jpeg_common_struct *, int, unsigned int, unsigned int))[64]"
+	/* 25 */ { EMU_HL_POINTER, 0, 26, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 877 }, // "short (**)[64]"
+	/* 26 */ { EMU_HL_POINTER, 0, 27, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 892 }, // "short (*)[64]"
+	/* 27 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 28, 0, 64, { 128, 128, 128 }, { 2, 2, 2 }, 906 }, // "short[64]"
+	/* 28 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, 916 }, // "short"
+	/* 29 */ { EMU_HL_POINTER, 0, 30, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 922 }, // "struct jvirt_sarray_control *(*)(struct jpeg_common_struct *, int, int, unsigned int, unsigned int, unsigned int)"
+	/* 30 */ { EMU_HL_FUNCTION, 0, 31, 11, 6, { 0, 0, 0 }, { 0, 0, 0 }, 1036 }, // "struct jvirt_sarray_control *(struct jpeg_common_struct *, int, int, unsigned int, unsigned int, unsigned int)"
+	/* 31 */ { EMU_HL_POINTER, 0, 32, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1147 }, // "struct jvirt_sarray_control *"
+	/* 32 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1177 }, // "struct jvirt_sarray_control"
+	/* 33 */ { EMU_HL_POINTER, 0, 34, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1205 }, // "struct jvirt_barray_control *(*)(struct jpeg_common_struct *, int, int, unsigned int, unsigned int, unsigned int)"
+	/* 34 */ { EMU_HL_FUNCTION, 0, 35, 17, 6, { 0, 0, 0 }, { 0, 0, 0 }, 1319 }, // "struct jvirt_barray_control *(struct jpeg_common_struct *, int, int, unsigned int, unsigned int, unsigned int)"
+	/* 35 */ { EMU_HL_POINTER, 0, 36, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1430 }, // "struct jvirt_barray_control *"
+	/* 36 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1460 }, // "struct jvirt_barray_control"
+	/* 37 */ { EMU_HL_POINTER, 0, 38, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1488 }, // "unsigned char **(*)(struct jpeg_common_struct *, struct jvirt_sarray_control *, unsigned int, unsigned int, int)"
+	/* 38 */ { EMU_HL_FUNCTION, 0, 19, 23, 5, { 0, 0, 0 }, { 0, 0, 0 }, 1601 }, // "unsigned char **(struct jpeg_common_struct *, struct jvirt_sarray_control *, unsigned int, unsigned int, int)"
+	/* 39 */ { EMU_HL_POINTER, 0, 40, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1711 }, // "short (**(*)(struct jpeg_common_struct *, struct jvirt_barray_control *, unsigned int, unsigned int, int))[64]"
+	/* 40 */ { EMU_HL_FUNCTION, 0, 25, 28, 5, { 0, 0, 0 }, { 0, 0, 0 }, 1822 }, // "short (**(struct jpeg_common_struct *, struct jvirt_barray_control *, unsigned int, unsigned int, int))[64]"
+	/* 41 */ { EMU_HL_POINTER, 0, 42, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1930 }, // "void (*)(struct jpeg_common_struct *, int)"
+	/* 42 */ { EMU_HL_FUNCTION, 0, 1, 33, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1973 }, // "void (struct jpeg_common_struct *, int)"
+	/* 43 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2013 }, // "long"
+	/* 44 */ { EMU_HL_POINTER, 0, 45, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2018 }, // "struct jpeg_progress_mgr *"
+	/* 45 */ { EMU_HL_STRUCT, 0, 0, 13, 5, { 20, 32, 20 }, { 4, 8, 4 }, 2045 }, // "struct jpeg_progress_mgr"
+	/* 46 */ { EMU_HL_POINTER, 0, 47, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2070 }, // "void (*)(struct jpeg_common_struct *, char *)"
+	/* 47 */ { EMU_HL_FUNCTION, 0, 1, 36, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2116 }, // "void (struct jpeg_common_struct *, char *)"
+	/* 48 */ { EMU_HL_POINTER, 0, 49, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2159 }, // "char *"
+	/* 49 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 2166 }, // "char"
+	/* 50 */ { EMU_HL_UNION, EMU_HL_F_SAME, 0, 24, 2, { 80, 80, 80 }, { 4, 4, 4 }, 2171 }, // "union jpeg_error_mgr::(unnamed at /usr/include/jpeglib.h:801:3)"
+	/* 51 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 15, 0, 8, { 32, 32, 32 }, { 4, 4, 4 }, 2235 }, // "int[8]"
+	/* 52 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 49, 0, 80, { 80, 80, 80 }, { 1, 1, 1 }, 2242 }, // "char[80]"
+	/* 53 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 54, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2251 }, // "const char *const *"
+	/* 54 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 55, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2271 }, // "const char *const"
+	/* 55 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 2289 }, // "const char"
+	/* 56 */ { EMU_HL_POINTER, 0, 57, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2300 }, // "struct jpeg_source_mgr *"
+	/* 57 */ { EMU_HL_STRUCT, 0, 0, 40, 7, { 28, 56, 28 }, { 4, 8, 4 }, 2325 }, // "struct jpeg_source_mgr"
+	/* 58 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 59, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2348 }, // "const unsigned char *"
+	/* 59 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 2370 }, // "const unsigned char"
+	/* 60 */ { EMU_HL_POINTER, 0, 61, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2390 }, // "void (*)(struct jpeg_decompress_struct *)"
+	/* 61 */ { EMU_HL_FUNCTION, 0, 1, 38, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2432 }, // "void (struct jpeg_decompress_struct *)"
+	/* 62 */ { EMU_HL_POINTER, 0, 63, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2471 }, // "int (*)(struct jpeg_decompress_struct *)"
+	/* 63 */ { EMU_HL_FUNCTION, 0, 15, 39, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2512 }, // "int (struct jpeg_decompress_struct *)"
+	/* 64 */ { EMU_HL_POINTER, 0, 65, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2550 }, // "void (*)(struct jpeg_decompress_struct *, long)"
+	/* 65 */ { EMU_HL_FUNCTION, 0, 1, 40, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2598 }, // "void (struct jpeg_decompress_struct *, long)"
+	/* 66 */ { EMU_HL_POINTER, 0, 67, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2643 }, // "int (*)(struct jpeg_decompress_struct *, int)"
+	/* 67 */ { EMU_HL_FUNCTION, 0, 15, 42, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2689 }, // "int (struct jpeg_decompress_struct *, int)"
+	/* 68 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 2732 }, // "J_COLOR_SPACE"
+	/* 69 */ { EMU_HL_FLOAT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, 2746 }, // "double"
+	/* 70 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 2753 }, // "J_DCT_METHOD"
+	/* 71 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 2766 }, // "J_DITHER_MODE"
+	/* 72 */ { EMU_HL_POINTER, 0, 73, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2780 }, // "int (*)[64]"
+	/* 73 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 15, 0, 64, { 256, 256, 256 }, { 4, 4, 4 }, 2792 }, // "int[64]"
+	/* 74 */ { EMU_HL_ARRAY, 0, 75, 0, 4, { 16, 32, 16 }, { 4, 8, 4 }, 2800 }, // "JQUANT_TBL *[4]"
+	/* 75 */ { EMU_HL_POINTER, 0, 76, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2816 }, // "JQUANT_TBL *"
+	/* 76 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 47, 2, { 132, 132, 132 }, { 4, 4, 4 }, 2829 }, // "JQUANT_TBL"
+	/* 77 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 78, 0, 64, { 128, 128, 128 }, { 2, 2, 2 }, 2840 }, // "unsigned short[64]"
+	/* 78 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, 2859 }, // "unsigned short"
+	/* 79 */ { EMU_HL_ARRAY, 0, 80, 0, 4, { 16, 32, 16 }, { 4, 8, 4 }, 2874 }, // "JHUFF_TBL *[4]"
+	/* 80 */ { EMU_HL_POINTER, 0, 81, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2889 }, // "JHUFF_TBL *"
+	/* 81 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 49, 3, { 280, 280, 280 }, { 4, 4, 4 }, 2901 }, // "JHUFF_TBL"
+	/* 82 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 21, 0, 17, { 17, 17, 17 }, { 1, 1, 1 }, 2911 }, // "unsigned char[17]"
+	/* 83 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 21, 0, 256, { 256, 256, 256 }, { 1, 1, 1 }, 2929 }, // "unsigned char[256]"
+	/* 84 */ { EMU_HL_POINTER, 0, 85, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2948 }, // "jpeg_component_info *"
+	/* 85 */ { EMU_HL_STRUCT, 0, 0, 52, 22, { 88, 96, 88 }, { 4, 8, 4 }, 2970 }, // "jpeg_component_info"
+	/* 86 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 21, 0, 16, { 16, 16, 16 }, { 1, 1, 1 }, 2990 }, // "unsigned char[16]"
+	/* 87 */ { EMU_HL_POINTER, 0, 88, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3008 }, // "struct jpeg_marker_struct *"
+	/* 88 */ { EMU_HL_STRUCT, 0, 0, 74, 5, { 20, 32, 20 }, { 4, 8, 4 }, 3036 }, // "struct jpeg_marker_struct"
+	/* 89 */ { EMU_HL_ARRAY, 0, 84, 0, 4, { 16, 32, 16 }, { 4, 8, 4 }, 3062 }, // "jpeg_component_info *[4]"
+	/* 90 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 15, 0, 10, { 40, 40, 40 }, { 4, 4, 4 }, 3087 }, // "int[10]"
+	/* 91 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 92, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3095 }, // "const int *"
+	/* 92 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 3107 }, // "const int"
+	/* 93 */ { EMU_HL_POINTER, 0, 94, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3117 }, // "struct jpeg_decomp_master *"
+	/* 94 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 3145 }, // "struct jpeg_decomp_master"
+	/* 95 */ { EMU_HL_POINTER, 0, 96, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3171 }, // "struct jpeg_d_main_controller *"
+	/* 96 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 3203 }, // "struct jpeg_d_main_controller"
+	/* 97 */ { EMU_HL_POINTER, 0, 98, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3233 }, // "struct jpeg_d_coef_controller *"
+	/* 98 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 3265 }, // "struct jpeg_d_coef_controller"
+	/* 99 */ { EMU_HL_POINTER, 0, 100, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3295 }, // "struct jpeg_d_post_controller *"
+	/* 100 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 3327 }, // "struct jpeg_d_post_controller"
+	/* 101 */ { EMU_HL_POINTER, 0, 102, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3357 }, // "struct jpeg_input_controller *"
+	/* 102 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 3388 }, // "struct jpeg_input_controller"
+	/* 103 */ { EMU_HL_POINTER, 0, 104, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3417 }, // "struct jpeg_marker_reader *"
+	/* 104 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 3445 }, // "struct jpeg_marker_reader"
+	/* 105 */ { EMU_HL_POINTER, 0, 106, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3471 }, // "struct jpeg_entropy_decoder *"
+	/* 106 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 3501 }, // "struct jpeg_entropy_decoder"
+	/* 107 */ { EMU_HL_POINTER, 0, 108, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3529 }, // "struct jpeg_inverse_dct *"
+	/* 108 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 3555 }, // "struct jpeg_inverse_dct"
+	/* 109 */ { EMU_HL_POINTER, 0, 110, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3579 }, // "struct jpeg_upsampler *"
+	/* 110 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 3603 }, // "struct jpeg_upsampler"
+	/* 111 */ { EMU_HL_POINTER, 0, 112, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3625 }, // "struct jpeg_color_deconverter *"
+	/* 112 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 3657 }, // "struct jpeg_color_deconverter"
+	/* 113 */ { EMU_HL_POINTER, 0, 114, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3687 }, // "struct jpeg_color_quantizer *"
+	/* 114 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 3717 }, // "struct jpeg_color_quantizer"
+	/* 115 */ { EMU_HL_POINTER, 0, 22, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3745 }, // "unsigned int *"
+	/* 116 */ { EMU_HL_FUNCTION, 0, 22, 47, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3760 }, // "unsigned int (struct jpeg_decompress_struct *, short ***, unsigned int)"
+	/* 117 */ { EMU_HL_POINTER, 0, 118, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3832 }, // "short ***"
+	/* 118 */ { EMU_HL_POINTER, 0, 119, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3842 }, // "short **"
+	/* 119 */ { EMU_HL_POINTER, 0, 28, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3851 }, // "short *"
+	/* 120 */ { EMU_HL_FUNCTION, 0, 22, 50, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3859 }, // "unsigned int (struct jpeg_decompress_struct *, short **, unsigned int)"
+	/* 121 */ { EMU_HL_FUNCTION, 0, 22, 53, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3930 }, // "unsigned int (struct jpeg_decompress_struct *, unsigned int)"
+	/* 122 */ { EMU_HL_FUNCTION, 0, 22, 57, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3991 }, // "unsigned int (struct jpeg_compress_struct *, short ***, unsigned int)"
+	/* 123 */ { EMU_HL_POINTER, 0, 124, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4061 }, // "struct jpeg_compress_struct *"
+	/* 124 */ { EMU_HL_STRUCT, 0, 0, 183, 76, { 428, 584, 428 }, { 4, 8, 4 }, 4091 }, // "struct jpeg_compress_struct"
+	/* 125 */ { EMU_HL_POINTER, 0, 126, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4119 }, // "struct jpeg_destination_mgr *"
+	/* 126 */ { EMU_HL_STRUCT, 0, 0, 172, 5, { 20, 40, 20 }, { 4, 8, 4 }, 4149 }, // "struct jpeg_destination_mgr"
+	/* 127 */ { EMU_HL_POINTER, 0, 128, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4177 }, // "void (*)(struct jpeg_compress_struct *)"
+	/* 128 */ { EMU_HL_FUNCTION, 0, 1, 55, 1, { 0, 0, 0 }, { 0, 0, 0 }, 4217 }, // "void (struct jpeg_compress_struct *)"
+	/* 129 */ { EMU_HL_POINTER, 0, 130, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4254 }, // "int (*)(struct jpeg_compress_struct *)"
+	/* 130 */ { EMU_HL_FUNCTION, 0, 15, 56, 1, { 0, 0, 0 }, { 0, 0, 0 }, 4293 }, // "int (struct jpeg_compress_struct *)"
+	/* 131 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 15, 0, 4, { 16, 16, 16 }, { 4, 4, 4 }, 4329 }, // "int[4]"
+	/* 132 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 133, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4336 }, // "const jpeg_scan_info *"
+	/* 133 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 177, 6, { 36, 36, 36 }, { 4, 4, 4 }, 4359 }, // "const jpeg_scan_info"
+	/* 134 */ { EMU_HL_POINTER, 0, 135, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4380 }, // "struct jpeg_comp_master *"
+	/* 135 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 4406 }, // "struct jpeg_comp_master"
+	/* 136 */ { EMU_HL_POINTER, 0, 137, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4430 }, // "struct jpeg_c_main_controller *"
+	/* 137 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 4462 }, // "struct jpeg_c_main_controller"
+	/* 138 */ { EMU_HL_POINTER, 0, 139, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4492 }, // "struct jpeg_c_prep_controller *"
+	/* 139 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 4524 }, // "struct jpeg_c_prep_controller"
+	/* 140 */ { EMU_HL_POINTER, 0, 141, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4554 }, // "struct jpeg_c_coef_controller *"
+	/* 141 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 4586 }, // "struct jpeg_c_coef_controller"
+	/* 142 */ { EMU_HL_POINTER, 0, 143, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4616 }, // "struct jpeg_marker_writer *"
+	/* 143 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 4644 }, // "struct jpeg_marker_writer"
+	/* 144 */ { EMU_HL_POINTER, 0, 145, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4670 }, // "struct jpeg_color_converter *"
+	/* 145 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 4700 }, // "struct jpeg_color_converter"
+	/* 146 */ { EMU_HL_POINTER, 0, 147, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4728 }, // "struct jpeg_downsampler *"
+	/* 147 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 4754 }, // "struct jpeg_downsampler"
+	/* 148 */ { EMU_HL_POINTER, 0, 149, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4778 }, // "struct jpeg_forward_dct *"
+	/* 149 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 4804 }, // "struct jpeg_forward_dct"
+	/* 150 */ { EMU_HL_POINTER, 0, 151, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4828 }, // "struct jpeg_entropy_encoder *"
+	/* 151 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 4858 }, // "struct jpeg_entropy_encoder"
+	/* 152 */ { EMU_HL_POINTER, 0, 133, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4886 }, // "jpeg_scan_info *"
+	/* 153 */ { EMU_HL_FUNCTION, 0, 22, 60, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4903 }, // "unsigned int (struct jpeg_compress_struct *, short **, unsigned int)"
+	/* 154 */ { EMU_HL_FUNCTION, 0, 22, 63, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4972 }, // "unsigned int (struct jpeg_decompress_struct *, unsigned short **, unsigned int)"
+	/* 155 */ { EMU_HL_POINTER, 0, 156, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5052 }, // "unsigned short **"
+	/* 156 */ { EMU_HL_POINTER, 0, 78, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5070 }, // "unsigned short *"
+	/* 157 */ { EMU_HL_FUNCTION, 0, 22, 66, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5087 }, // "unsigned int (struct jpeg_compress_struct *, unsigned short **, unsigned int)"
+	/* 158 */ { EMU_HL_FUNCTION, 0, 1, 69, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5165 }, // "void (struct jpeg_compress_struct *, int, unsigned long)"
+	/* 159 */ { EMU_HL_FUNCTION, 0, 1, 72, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5222 }, // "void (struct jpeg_decompress_struct *, int, unsigned long)"
+	/* 160 */ { EMU_HL_FUNCTION, 0, 1, 75, 5, { 0, 0, 0 }, { 0, 0, 0 }, 5281 }, // "void (struct jpeg_compress_struct *, int, const unsigned int *, int, int)"
+	/* 161 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 162, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5355 }, // "const unsigned int *"
+	/* 162 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 5376 }, // "const unsigned int"
+	/* 163 */ { EMU_HL_FUNCTION, 0, 80, 80, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5395 }, // "JHUFF_TBL *(struct jpeg_common_struct *)"
+	/* 164 */ { EMU_HL_FUNCTION, 0, 75, 81, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5436 }, // "JQUANT_TBL *(struct jpeg_common_struct *)"
+	/* 165 */ { EMU_HL_FUNCTION, 0, 1, 82, 2, { 0, 0, 0 }, { 0, 0, 0 }, 5478 }, // "void (struct jpeg_decompress_struct *, struct jpeg_compress_struct *)"
+	/* 166 */ { EMU_HL_FUNCTION, 0, 1, 84, 2, { 0, 0, 0 }, { 0, 0, 0 }, 5548 }, // "void (struct jpeg_compress_struct *, int)"
+	/* 167 */ { EMU_HL_FUNCTION, 0, 1, 86, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5590 }, // "void (struct jpeg_compress_struct *, int, int)"
+	/* 168 */ { EMU_HL_FUNCTION, 0, 1, 89, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5637 }, // "void (struct jpeg_compress_struct *, unsigned char **, unsigned long *)"
+	/* 169 */ { EMU_HL_POINTER, 0, 170, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5709 }, // "unsigned long *"
+	/* 170 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 485 }, // "unsigned long"
+	/* 171 */ { EMU_HL_FUNCTION, 0, 1, 92, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5725 }, // "void (struct jpeg_decompress_struct *, const unsigned char *, unsigned long)"
+	/* 172 */ { EMU_HL_FUNCTION, 0, 15, 95, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5802 }, // "int (int)"
+	/* 173 */ { EMU_HL_FUNCTION, 0, 174, 96, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5812 }, // "struct jvirt_barray_control **(struct jpeg_decompress_struct *)"
+	/* 174 */ { EMU_HL_POINTER, 0, 35, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5876 }, // "struct jvirt_barray_control **"
+	/* 175 */ { EMU_HL_FUNCTION, 0, 15, 97, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5907 }, // "int (struct jpeg_decompress_struct *, unsigned char **, unsigned int *)"
+	/* 176 */ { EMU_HL_FUNCTION, 0, 22, 100, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5979 }, // "unsigned int (struct jpeg_decompress_struct *, unsigned char ***, unsigned int)"
+	/* 177 */ { EMU_HL_POINTER, 0, 19, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6059 }, // "unsigned char ***"
+	/* 178 */ { EMU_HL_FUNCTION, 0, 22, 103, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6077 }, // "unsigned int (struct jpeg_decompress_struct *, unsigned char **, unsigned int)"
+	/* 179 */ { EMU_HL_FUNCTION, 0, 1, 106, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6156 }, // "void (struct jpeg_decompress_struct *, int, unsigned int)"
+	/* 180 */ { EMU_HL_FUNCTION, 0, 1, 109, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6214 }, // "void (struct jpeg_compress_struct *, J_COLOR_SPACE)"
+	/* 181 */ { EMU_HL_FUNCTION, 0, 1, 111, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6266 }, // "void (struct jpeg_decompress_struct *, int, int (*)(struct jpeg_decompress_struct *))"
+	/* 182 */ { EMU_HL_FUNCTION, 0, 4, 114, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6352 }, // "struct jpeg_error_mgr *(struct jpeg_error_mgr *)"
+	/* 183 */ { EMU_HL_FUNCTION, 0, 1, 115, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6401 }, // "void (struct jpeg_compress_struct *, struct _IO_FILE *)"
+	/* 184 */ { EMU_HL_POINTER, 0, 185, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6457 }, // "struct _IO_FILE *"
+	/* 185 */ { EMU_HL_STRUCT, EMU_HL_F_BITFIELDS, 0, 259, 32, { 148, 216, 128 }, { 4, 8, 4 }, 6475 }, // "struct _IO_FILE"
+	/* 186 */ { EMU_HL_POINTER, 0, 187, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6491 }, // "struct _IO_marker *"
+	/* 187 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 6511 }, // "struct _IO_marker"
+	/* 188 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 49, 0, 1, { 1, 1, 1 }, { 1, 1, 1 }, 6529 }, // "char[1]"
+	/* 189 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 6537 }, // "signed char"
+	/* 190 */ { EMU_HL_SINT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, 2013 }, // "long"
+	/* 191 */ { EMU_HL_POINTER, 0, 192, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6549 }, // "struct _IO_codecvt *"
+	/* 192 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 6570 }, // "struct _IO_codecvt"
+	/* 193 */ { EMU_HL_POINTER, 0, 194, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6589 }, // "struct _IO_wide_data *"
+	/* 194 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 6612 }, // "struct _IO_wide_data"
+	/* 195 */ { EMU_HL_POINTER, 0, 184, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6633 }, // "struct _IO_FILE **"
+	/* 196 */ { EMU_HL_SINT, 0, 0, 0, 0, { 8, 4, 8 }, { 4, 4, 8 }, 481 }, // "int"
+	/* 197 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 485 }, // "unsigned long"
+	/* 198 */ { EMU_HL_ARRAY, EMU_HL_F_SAME_PPC32, 49, 0, 8, { 28, 8, 8 }, { 1, 1, 1 }, 6652 }, // "char[8]"
+	/* 199 */ { EMU_HL_FUNCTION, 0, 1, 117, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6660 }, // "void (struct jpeg_decompress_struct *, struct _IO_FILE *)"
+	/* 200 */ { EMU_HL_FUNCTION, 0, 1, 119, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6718 }, // "void (struct jpeg_compress_struct *, struct jvirt_barray_control **)"
+	/* 201 */ { EMU_HL_FUNCTION, 0, 1, 121, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6787 }, // "void (struct jpeg_compress_struct *, const unsigned char *, unsigned int)"
+	/* 202 */ { EMU_HL_FUNCTION, 0, 1, 124, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6861 }, // "void (struct jpeg_compress_struct *, int, unsigned int)"
+	/* 203 */ { EMU_HL_FUNCTION, 0, 1, 127, 4, { 0, 0, 0 }, { 0, 0, 0 }, 6917 }, // "void (struct jpeg_compress_struct *, int, const unsigned char *, unsigned int)"
+	/* 204 */ { EMU_HL_FUNCTION, 0, 22, 131, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6996 }, // "unsigned int (struct jpeg_compress_struct *, unsigned char ***, unsigned int)"
+	/* 205 */ { EMU_HL_FUNCTION, 0, 22, 134, 3, { 0, 0, 0 }, { 0, 0, 0 }, 7074 }, // "unsigned int (struct jpeg_compress_struct *, unsigned char **, unsigned int)"
 };
 
 static const struct emu_hl_field fields[] = {
-	{ 12, 0, 0, 0, { 0, 0, 0 }, "alloc_small" },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, "alloc_large" },
-	{ 17, 0, 0, 0, { 64, 128, 64 }, "alloc_sarray" },
-	{ 23, 0, 0, 0, { 96, 192, 96 }, "alloc_barray" },
-	{ 29, 0, 0, 0, { 128, 256, 128 }, "request_virt_sarray" },
-	{ 33, 0, 0, 0, { 160, 320, 160 }, "request_virt_barray" },
-	{ 6, 0, 0, 0, { 192, 384, 192 }, "realize_virt_arrays" },
-	{ 37, 0, 0, 0, { 224, 448, 224 }, "access_virt_sarray" },
-	{ 39, 0, 0, 0, { 256, 512, 256 }, "access_virt_barray" },
-	{ 41, 0, 0, 0, { 288, 576, 288 }, "free_pool" },
-	{ 6, 0, 0, 0, { 320, 640, 320 }, "self_destruct" },
-	{ 43, 0, 0, 0, { 352, 704, 352 }, "max_memory_to_use" },
-	{ 43, 0, 0, 0, { 384, 768, 384 }, "max_alloc_chunk" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "progress_monitor" },
-	{ 43, 0, 0, 0, { 32, 64, 32 }, "pass_counter" },
-	{ 43, 0, 0, 0, { 64, 128, 64 }, "pass_limit" },
-	{ 15, 0, 0, 0, { 96, 192, 96 }, "completed_passes" },
-	{ 15, 0, 0, 0, { 128, 224, 128 }, "total_passes" },
-	{ 4, 0, 0, 0, { 0, 0, 0 }, "err" },
-	{ 10, 0, 0, 0, { 32, 64, 32 }, "mem" },
-	{ 44, 0, 0, 0, { 64, 128, 64 }, "progress" },
-	{ 14, 0, 0, 0, { 96, 192, 96 }, "client_data" },
-	{ 15, 0, 0, 0, { 128, 256, 128 }, "is_decompressor" },
-	{ 15, 0, 0, 0, { 160, 288, 160 }, "global_state" },
-	{ 51, 0, 0, 0, { 0, 0, 0 }, "i" },
-	{ 52, 0, 0, 0, { 0, 0, 0 }, "s" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "error_exit" },
-	{ 41, 0, 0, 0, { 32, 64, 32 }, "emit_message" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "output_message" },
-	{ 46, 0, 0, 0, { 96, 192, 96 }, "format_message" },
-	{ 6, 0, 0, 0, { 128, 256, 128 }, "reset_error_mgr" },
-	{ 15, 0, 0, 0, { 160, 320, 160 }, "msg_code" },
-	{ 50, 0, 0, 0, { 192, 352, 192 }, "msg_parm" },
-	{ 15, 0, 0, 0, { 832, 992, 832 }, "trace_level" },
-	{ 43, 0, 0, 0, { 864, 1024, 864 }, "num_warnings" },
-	{ 53, 0, 0, 0, { 896, 1088, 896 }, "jpeg_message_table" },
-	{ 15, 0, 0, 0, { 928, 1152, 928 }, "last_jpeg_message" },
-	{ 53, 0, 0, 0, { 960, 1216, 960 }, "addon_message_table" },
-	{ 15, 0, 0, 0, { 992, 1280, 992 }, "first_addon_message" },
-	{ 15, 0, 0, 0, { 1024, 1312, 1024 }, "last_addon_message" },
-	{ 58, 0, 0, 0, { 0, 0, 0 }, "next_input_byte" },
-	{ 16, 0, 0, 0, { 32, 64, 32 }, "bytes_in_buffer" },
-	{ 60, 0, 0, 0, { 64, 128, 64 }, "init_source" },
-	{ 62, 0, 0, 0, { 96, 192, 96 }, "fill_input_buffer" },
-	{ 64, 0, 0, 0, { 128, 256, 128 }, "skip_input_data" },
-	{ 66, 0, 0, 0, { 160, 320, 160 }, "resync_to_restart" },
-	{ 60, 0, 0, 0, { 192, 384, 192 }, "term_source" },
-	{ 77, 0, 0, 0, { 0, 0, 0 }, "quantval" },
-	{ 15, 0, 0, 0, { 1024, 1024, 1024 }, "sent_table" },
-	{ 82, 0, 0, 0, { 0, 0, 0 }, "bits" },
-	{ 83, 0, 0, 0, { 136, 136, 136 }, "huffval" },
-	{ 15, 0, 0, 0, { 2208, 2208, 2208 }, "sent_table" },
-	{ 15, 0, 0, 0, { 0, 0, 0 }, "component_id" },
-	{ 15, 0, 0, 0, { 32, 32, 32 }, "component_index" },
-	{ 15, 0, 0, 0, { 64, 64, 64 }, "h_samp_factor" },
-	{ 15, 0, 0, 0, { 96, 96, 96 }, "v_samp_factor" },
-	{ 15, 0, 0, 0, { 128, 128, 128 }, "quant_tbl_no" },
-	{ 15, 0, 0, 0, { 160, 160, 160 }, "dc_tbl_no" },
-	{ 15, 0, 0, 0, { 192, 192, 192 }, "ac_tbl_no" },
-	{ 22, 0, 0, 0, { 224, 224, 224 }, "width_in_blocks" },
-	{ 22, 0, 0, 0, { 256, 256, 256 }, "height_in_blocks" },
-	{ 15, 0, 0, 0, { 288, 288, 288 }, "DCT_h_scaled_size" },
-	{ 15, 0, 0, 0, { 320, 320, 320 }, "DCT_v_scaled_size" },
-	{ 22, 0, 0, 0, { 352, 352, 352 }, "downsampled_width" },
-	{ 22, 0, 0, 0, { 384, 384, 384 }, "downsampled_height" },
-	{ 15, 0, 0, 0, { 416, 416, 416 }, "component_needed" },
-	{ 15, 0, 0, 0, { 448, 448, 448 }, "MCU_width" },
-	{ 15, 0, 0, 0, { 480, 480, 480 }, "MCU_height" },
-	{ 15, 0, 0, 0, { 512, 512, 512 }, "MCU_blocks" },
-	{ 15, 0, 0, 0, { 544, 544, 544 }, "MCU_sample_width" },
-	{ 15, 0, 0, 0, { 576, 576, 576 }, "last_col_width" },
-	{ 15, 0, 0, 0, { 608, 608, 608 }, "last_row_height" },
-	{ 75, 0, 0, 0, { 640, 640, 640 }, "quant_table" },
-	{ 14, 0, 0, 0, { 672, 704, 672 }, "dct_table" },
-	{ 87, 0, 0, 0, { 0, 0, 0 }, "next" },
-	{ 21, 0, 0, 0, { 32, 64, 32 }, "marker" },
-	{ 22, 0, 0, 0, { 64, 96, 64 }, "original_length" },
-	{ 22, 0, 0, 0, { 96, 128, 96 }, "data_length" },
-	{ 20, 0, 0, 0, { 128, 192, 128 }, "data" },
-	{ 4, 0, 0, 0, { 0, 0, 0 }, "err" },
-	{ 10, 0, 0, 0, { 32, 64, 32 }, "mem" },
-	{ 44, 0, 0, 0, { 64, 128, 64 }, "progress" },
-	{ 14, 0, 0, 0, { 96, 192, 96 }, "client_data" },
-	{ 15, 0, 0, 0, { 128, 256, 128 }, "is_decompressor" },
-	{ 15, 0, 0, 0, { 160, 288, 160 }, "global_state" },
-	{ 56, 0, 0, 0, { 192, 320, 192 }, "src" },
-	{ 22, 0, 0, 0, { 224, 384, 224 }, "image_width" },
-	{ 22, 0, 0, 0, { 256, 416, 256 }, "image_height" },
-	{ 15, 0, 0, 0, { 288, 448, 288 }, "num_components" },
-	{ 68, 0, 0, 0, { 320, 480, 320 }, "jpeg_color_space" },
-	{ 68, 0, 0, 0, { 352, 512, 352 }, "out_color_space" },
-	{ 22, 0, 0, 0, { 384, 544, 384 }, "scale_num" },
-	{ 22, 0, 0, 0, { 416, 576, 416 }, "scale_denom" },
-	{ 69, 0, 0, 0, { 448, 640, 448 }, "output_gamma" },
-	{ 15, 0, 0, 0, { 512, 704, 512 }, "buffered_image" },
-	{ 15, 0, 0, 0, { 544, 736, 544 }, "raw_data_out" },
-	{ 70, 0, 0, 0, { 576, 768, 576 }, "dct_method" },
-	{ 15, 0, 0, 0, { 608, 800, 608 }, "do_fancy_upsampling" },
-	{ 15, 0, 0, 0, { 640, 832, 640 }, "do_block_smoothing" },
-	{ 15, 0, 0, 0, { 672, 864, 672 }, "quantize_colors" },
-	{ 71, 0, 0, 0, { 704, 896, 704 }, "dither_mode" },
-	{ 15, 0, 0, 0, { 736, 928, 736 }, "two_pass_quantize" },
-	{ 15, 0, 0, 0, { 768, 960, 768 }, "desired_number_of_colors" },
-	{ 15, 0, 0, 0, { 800, 992, 800 }, "enable_1pass_quant" },
-	{ 15, 0, 0, 0, { 832, 1024, 832 }, "enable_external_quant" },
-	{ 15, 0, 0, 0, { 864, 1056, 864 }, "enable_2pass_quant" },
-	{ 22, 0, 0, 0, { 896, 1088, 896 }, "output_width" },
-	{ 22, 0, 0, 0, { 928, 1120, 928 }, "output_height" },
-	{ 15, 0, 0, 0, { 960, 1152, 960 }, "out_color_components" },
-	{ 15, 0, 0, 0, { 992, 1184, 992 }, "output_components" },
-	{ 15, 0, 0, 0, { 1024, 1216, 1024 }, "rec_outbuf_height" },
-	{ 15, 0, 0, 0, { 1056, 1248, 1056 }, "actual_number_of_colors" },
-	{ 19, 0, 0, 0, { 1088, 1280, 1088 }, "colormap" },
-	{ 22, 0, 0, 0, { 1120, 1344, 1120 }, "output_scanline" },
-	{ 15, 0, 0, 0, { 1152, 1376, 1152 }, "input_scan_number" },
-	{ 22, 0, 0, 0, { 1184, 1408, 1184 }, "input_iMCU_row" },
-	{ 15, 0, 0, 0, { 1216, 1440, 1216 }, "output_scan_number" },
-	{ 22, 0, 0, 0, { 1248, 1472, 1248 }, "output_iMCU_row" },
-	{ 72, 0, 0, 0, { 1280, 1536, 1280 }, "coef_bits" },
-	{ 74, 0, 0, 0, { 1312, 1600, 1312 }, "quant_tbl_ptrs" },
-	{ 79, 0, 0, 0, { 1440, 1856, 1440 }, "dc_huff_tbl_ptrs" },
-	{ 79, 0, 0, 0, { 1568, 2112, 1568 }, "ac_huff_tbl_ptrs" },
-	{ 15, 0, 0, 0, { 1696, 2368, 1696 }, "data_precision" },
-	{ 84, 0, EMU_HL_FA_COUNT_FIELD, 9, { 1728, 2432, 1728 }, "comp_info" },
-	{ 15, 0, 0, 0, { 1760, 2496, 1760 }, "is_baseline" },
-	{ 15, 0, 0, 0, { 1792, 2528, 1792 }, "progressive_mode" },
-	{ 15, 0, 0, 0, { 1824, 2560, 1824 }, "arith_code" },
-	{ 86, 0, 0, 0, { 1856, 2592, 1856 }, "arith_dc_L" },
-	{ 86, 0, 0, 0, { 1984, 2720, 1984 }, "arith_dc_U" },
-	{ 86, 0, 0, 0, { 2112, 2848, 2112 }, "arith_ac_K" },
-	{ 22, 0, 0, 0, { 2240, 2976, 2240 }, "restart_interval" },
-	{ 15, 0, 0, 0, { 2272, 3008, 2272 }, "saw_JFIF_marker" },
-	{ 21, 0, 0, 0, { 2304, 3040, 2304 }, "JFIF_major_version" },
-	{ 21, 0, 0, 0, { 2312, 3048, 2312 }, "JFIF_minor_version" },
-	{ 21, 0, 0, 0, { 2320, 3056, 2320 }, "density_unit" },
-	{ 78, 0, 0, 0, { 2336, 3072, 2336 }, "X_density" },
-	{ 78, 0, 0, 0, { 2352, 3088, 2352 }, "Y_density" },
-	{ 15, 0, 0, 0, { 2368, 3104, 2368 }, "saw_Adobe_marker" },
-	{ 21, 0, 0, 0, { 2400, 3136, 2400 }, "Adobe_transform" },
-	{ 15, 0, 0, 0, { 2432, 3168, 2432 }, "CCIR601_sampling" },
-	{ 87, 0, 0, 0, { 2464, 3200, 2464 }, "marker_list" },
-	{ 15, 0, 0, 0, { 2496, 3264, 2496 }, "max_h_samp_factor" },
-	{ 15, 0, 0, 0, { 2528, 3296, 2528 }, "max_v_samp_factor" },
-	{ 15, 0, 0, 0, { 2560, 3328, 2560 }, "min_DCT_h_scaled_size" },
-	{ 15, 0, 0, 0, { 2592, 3360, 2592 }, "min_DCT_v_scaled_size" },
-	{ 22, 0, 0, 0, { 2624, 3392, 2624 }, "total_iMCU_rows" },
-	{ 20, 0, 0, 0, { 2656, 3456, 2656 }, "sample_range_limit" },
-	{ 15, 0, 0, 0, { 2688, 3520, 2688 }, "comps_in_scan" },
-	{ 89, 0, EMU_HL_FA_COUNT_FIELD, 68, { 2720, 3584, 2720 }, "cur_comp_info" },
-	{ 22, 0, 0, 0, { 2848, 3840, 2848 }, "MCUs_per_row" },
-	{ 22, 0, 0, 0, { 2880, 3872, 2880 }, "MCU_rows_in_scan" },
-	{ 15, 0, 0, 0, { 2912, 3904, 2912 }, "blocks_in_MCU" },
-	{ 90, 0, 0, 0, { 2944, 3936, 2944 }, "MCU_membership" },
-	{ 15, 0, 0, 0, { 3264, 4256, 3264 }, "Ss" },
-	{ 15, 0, 0, 0, { 3296, 4288, 3296 }, "Se" },
-	{ 15, 0, 0, 0, { 3328, 4320, 3328 }, "Ah" },
-	{ 15, 0, 0, 0, { 3360, 4352, 3360 }, "Al" },
-	{ 15, 0, 0, 0, { 3392, 4384, 3392 }, "block_size" },
-	{ 91, 0, 0, 0, { 3424, 4416, 3424 }, "natural_order" },
-	{ 15, 0, 0, 0, { 3456, 4480, 3456 }, "lim_Se" },
-	{ 15, 0, 0, 0, { 3488, 4512, 3488 }, "unread_marker" },
-	{ 93, 0, 0, 0, { 3520, 4544, 3520 }, "master" },
-	{ 95, 0, 0, 0, { 3552, 4608, 3552 }, "main" },
-	{ 97, 0, 0, 0, { 3584, 4672, 3584 }, "coef" },
-	{ 99, 0, 0, 0, { 3616, 4736, 3616 }, "post" },
-	{ 101, 0, 0, 0, { 3648, 4800, 3648 }, "inputctl" },
-	{ 103, 0, 0, 0, { 3680, 4864, 3680 }, "marker" },
-	{ 105, 0, 0, 0, { 3712, 4928, 3712 }, "entropy" },
-	{ 107, 0, 0, 0, { 3744, 4992, 3744 }, "idct" },
-	{ 109, 0, 0, 0, { 3776, 5056, 3776 }, "upsample" },
-	{ 111, 0, 0, 0, { 3808, 5120, 3808 }, "cconvert" },
-	{ 113, 0, 0, 0, { 3840, 5184, 3840 }, "cquantize" },
-	{ 20, 0, 0, 0, { 0, 0, 0 }, "next_output_byte" },
-	{ 16, 0, 0, 0, { 32, 64, 32 }, "free_in_buffer" },
-	{ 127, 0, 0, 0, { 64, 128, 64 }, "init_destination" },
-	{ 129, 0, 0, 0, { 96, 192, 96 }, "empty_output_buffer" },
-	{ 127, 0, 0, 0, { 128, 256, 128 }, "term_destination" },
-	{ 15, 0, 0, 0, { 0, 0, 0 }, "comps_in_scan" },
-	{ 131, 0, 0, 0, { 32, 32, 32 }, "component_index" },
-	{ 15, 0, 0, 0, { 160, 160, 160 }, "Ss" },
-	{ 15, 0, 0, 0, { 192, 192, 192 }, "Se" },
-	{ 15, 0, 0, 0, { 224, 224, 224 }, "Ah" },
-	{ 15, 0, 0, 0, { 256, 256, 256 }, "Al" },
-	{ 4, 0, 0, 0, { 0, 0, 0 }, "err" },
-	{ 10, 0, 0, 0, { 32, 64, 32 }, "mem" },
-	{ 44, 0, 0, 0, { 64, 128, 64 }, "progress" },
-	{ 14, 0, 0, 0, { 96, 192, 96 }, "client_data" },
-	{ 15, 0, 0, 0, { 128, 256, 128 }, "is_decompressor" },
-	{ 15, 0, 0, 0, { 160, 288, 160 }, "global_state" },
-	{ 125, 0, 0, 0, { 192, 320, 192 }, "dest" },
-	{ 22, 0, 0, 0, { 224, 384, 224 }, "image_width" },
-	{ 22, 0, 0, 0, { 256, 416, 256 }, "image_height" },
-	{ 15, 0, 0, 0, { 288, 448, 288 }, "input_components" },
-	{ 68, 0, 0, 0, { 320, 480, 320 }, "in_color_space" },
-	{ 69, 0, 0, 0, { 352, 512, 352 }, "input_gamma" },
-	{ 22, 0, 0, 0, { 416, 576, 416 }, "scale_num" },
-	{ 22, 0, 0, 0, { 448, 608, 448 }, "scale_denom" },
-	{ 22, 0, 0, 0, { 480, 640, 480 }, "jpeg_width" },
-	{ 22, 0, 0, 0, { 512, 672, 512 }, "jpeg_height" },
-	{ 15, 0, 0, 0, { 544, 704, 544 }, "data_precision" },
-	{ 15, 0, 0, 0, { 576, 736, 576 }, "num_components" },
-	{ 68, 0, 0, 0, { 608, 768, 608 }, "jpeg_color_space" },
-	{ 84, 0, EMU_HL_FA_COUNT_FIELD, 17, { 640, 832, 640 }, "comp_info" },
-	{ 74, 0, 0, 0, { 672, 896, 672 }, "quant_tbl_ptrs" },
-	{ 131, 0, 0, 0, { 800, 1152, 800 }, "q_scale_factor" },
-	{ 79, 0, 0, 0, { 928, 1280, 928 }, "dc_huff_tbl_ptrs" },
-	{ 79, 0, 0, 0, { 1056, 1536, 1056 }, "ac_huff_tbl_ptrs" },
-	{ 86, 0, 0, 0, { 1184, 1792, 1184 }, "arith_dc_L" },
-	{ 86, 0, 0, 0, { 1312, 1920, 1312 }, "arith_dc_U" },
-	{ 86, 0, 0, 0, { 1440, 2048, 1440 }, "arith_ac_K" },
-	{ 15, 0, 0, 0, { 1568, 2176, 1568 }, "num_scans" },
-	{ 132, 0, 0, 0, { 1600, 2240, 1600 }, "scan_info" },
-	{ 15, 0, 0, 0, { 1632, 2304, 1632 }, "raw_data_in" },
-	{ 15, 0, 0, 0, { 1664, 2336, 1664 }, "arith_code" },
-	{ 15, 0, 0, 0, { 1696, 2368, 1696 }, "optimize_coding" },
-	{ 15, 0, 0, 0, { 1728, 2400, 1728 }, "CCIR601_sampling" },
-	{ 15, 0, 0, 0, { 1760, 2432, 1760 }, "do_fancy_downsampling" },
-	{ 15, 0, 0, 0, { 1792, 2464, 1792 }, "smoothing_factor" },
-	{ 70, 0, 0, 0, { 1824, 2496, 1824 }, "dct_method" },
-	{ 22, 0, 0, 0, { 1856, 2528, 1856 }, "restart_interval" },
-	{ 15, 0, 0, 0, { 1888, 2560, 1888 }, "restart_in_rows" },
-	{ 15, 0, 0, 0, { 1920, 2592, 1920 }, "write_JFIF_header" },
-	{ 21, 0, 0, 0, { 1952, 2624, 1952 }, "JFIF_major_version" },
-	{ 21, 0, 0, 0, { 1960, 2632, 1960 }, "JFIF_minor_version" },
-	{ 21, 0, 0, 0, { 1968, 2640, 1968 }, "density_unit" },
-	{ 78, 0, 0, 0, { 1984, 2656, 1984 }, "X_density" },
-	{ 78, 0, 0, 0, { 2000, 2672, 2000 }, "Y_density" },
-	{ 15, 0, 0, 0, { 2016, 2688, 2016 }, "write_Adobe_marker" },
-	{ 22, 0, 0, 0, { 2048, 2720, 2048 }, "next_scanline" },
-	{ 15, 0, 0, 0, { 2080, 2752, 2080 }, "progressive_mode" },
-	{ 15, 0, 0, 0, { 2112, 2784, 2112 }, "max_h_samp_factor" },
-	{ 15, 0, 0, 0, { 2144, 2816, 2144 }, "max_v_samp_factor" },
-	{ 15, 0, 0, 0, { 2176, 2848, 2176 }, "min_DCT_h_scaled_size" },
-	{ 15, 0, 0, 0, { 2208, 2880, 2208 }, "min_DCT_v_scaled_size" },
-	{ 22, 0, 0, 0, { 2240, 2912, 2240 }, "total_iMCU_rows" },
-	{ 15, 0, 0, 0, { 2272, 2944, 2272 }, "comps_in_scan" },
-	{ 89, 0, 0, 0, { 2304, 3008, 2304 }, "cur_comp_info" },
-	{ 22, 0, 0, 0, { 2432, 3264, 2432 }, "MCUs_per_row" },
-	{ 22, 0, 0, 0, { 2464, 3296, 2464 }, "MCU_rows_in_scan" },
-	{ 15, 0, 0, 0, { 2496, 3328, 2496 }, "blocks_in_MCU" },
-	{ 90, 0, 0, 0, { 2528, 3360, 2528 }, "MCU_membership" },
-	{ 15, 0, 0, 0, { 2848, 3680, 2848 }, "Ss" },
-	{ 15, 0, 0, 0, { 2880, 3712, 2880 }, "Se" },
-	{ 15, 0, 0, 0, { 2912, 3744, 2912 }, "Ah" },
-	{ 15, 0, 0, 0, { 2944, 3776, 2944 }, "Al" },
-	{ 15, 0, 0, 0, { 2976, 3808, 2976 }, "block_size" },
-	{ 91, 0, 0, 0, { 3008, 3840, 3008 }, "natural_order" },
-	{ 15, 0, 0, 0, { 3040, 3904, 3040 }, "lim_Se" },
-	{ 134, 0, 0, 0, { 3072, 3968, 3072 }, "master" },
-	{ 136, 0, 0, 0, { 3104, 4032, 3104 }, "main" },
-	{ 138, 0, 0, 0, { 3136, 4096, 3136 }, "prep" },
-	{ 140, 0, 0, 0, { 3168, 4160, 3168 }, "coef" },
-	{ 142, 0, 0, 0, { 3200, 4224, 3200 }, "marker" },
-	{ 144, 0, 0, 0, { 3232, 4288, 3232 }, "cconvert" },
-	{ 146, 0, 0, 0, { 3264, 4352, 3264 }, "downsample" },
-	{ 148, 0, 0, 0, { 3296, 4416, 3296 }, "fdct" },
-	{ 150, 0, 0, 0, { 3328, 4480, 3328 }, "entropy" },
-	{ 152, 0, 0, 0, { 3360, 4544, 3360 }, "script_space" },
-	{ 15, 0, 0, 0, { 3392, 4608, 3392 }, "script_space_size" },
-	{ 15, 0, 0, 0, { 0, 0, 0 }, "_flags" },
-	{ 48, 0, 0, 0, { 32, 64, 32 }, "_IO_read_ptr" },
-	{ 48, 0, 0, 0, { 64, 128, 64 }, "_IO_read_end" },
-	{ 48, 0, 0, 0, { 96, 192, 96 }, "_IO_read_base" },
-	{ 48, 0, 0, 0, { 128, 256, 128 }, "_IO_write_base" },
-	{ 48, 0, 0, 0, { 160, 320, 160 }, "_IO_write_ptr" },
-	{ 48, 0, 0, 0, { 192, 384, 192 }, "_IO_write_end" },
-	{ 48, 0, 0, 0, { 224, 448, 224 }, "_IO_buf_base" },
-	{ 48, 0, 0, 0, { 256, 512, 256 }, "_IO_buf_end" },
-	{ 48, 0, 0, 0, { 288, 576, 288 }, "_IO_save_base" },
-	{ 48, 0, 0, 0, { 320, 640, 320 }, "_IO_backup_base" },
-	{ 48, 0, 0, 0, { 352, 704, 352 }, "_IO_save_end" },
-	{ 186, 0, 0, 0, { 384, 768, 384 }, "_markers" },
-	{ 184, 0, 0, 0, { 416, 832, 416 }, "_chain" },
-	{ 15, 0, 0, 0, { 448, 896, 448 }, "_fileno" },
-	{ 15, 24, 0, 0, { 480, 928, 480 }, "_flags2" },
-	{ 188, 0, 0, 0, { 504, 952, 504 }, "_short_backupbuf" },
-	{ 43, 0, 0, 0, { 512, 960, 512 }, "_old_offset" },
-	{ 78, 0, 0, 0, { 544, 1024, 544 }, "_cur_column" },
-	{ 189, 0, 0, 0, { 560, 1040, 560 }, "_vtable_offset" },
-	{ 188, 0, 0, 0, { 568, 1048, 568 }, "_shortbuf" },
-	{ 14, 0, 0, 0, { 576, 1088, 576 }, "_lock" },
-	{ 190, 0, 0, 0, { 608, 1152, 608 }, "_offset" },
-	{ 191, 0, 0, 0, { 672, 1216, 672 }, "_codecvt" },
-	{ 193, 0, 0, 0, { 704, 1280, 704 }, "_wide_data" },
-	{ 184, 0, 0, 0, { 736, 1344, 736 }, "_freeres_list" },
-	{ 14, 0, 0, 0, { 768, 1408, 768 }, "_freeres_buf" },
-	{ 195, 0, 0, 0, { 800, 1472, 800 }, "_prevchain" },
-	{ 15, 0, 0, 0, { 832, 1536, 832 }, "_mode" },
-	{ 196, 0, 0, 0, { 864, 1568, 864 }, "_unused3" },
-	{ 197, 0, 0, 0, { 928, 1600, 928 }, "_total_written" },
-	{ 198, 0, 0, 0, { 960, 1664, 960 }, "_unused2" },
+	{ 12, 0, 0, 0, { 0, 0, 0 }, 7151 }, // "alloc_small"
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 7163 }, // "alloc_large"
+	{ 17, 0, 0, 0, { 64, 128, 64 }, 7175 }, // "alloc_sarray"
+	{ 23, 0, 0, 0, { 96, 192, 96 }, 7188 }, // "alloc_barray"
+	{ 29, 0, 0, 0, { 128, 256, 128 }, 7201 }, // "request_virt_sarray"
+	{ 33, 0, 0, 0, { 160, 320, 160 }, 7221 }, // "request_virt_barray"
+	{ 6, 0, 0, 0, { 192, 384, 192 }, 7241 }, // "realize_virt_arrays"
+	{ 37, 0, 0, 0, { 224, 448, 224 }, 7261 }, // "access_virt_sarray"
+	{ 39, 0, 0, 0, { 256, 512, 256 }, 7280 }, // "access_virt_barray"
+	{ 41, 0, 0, 0, { 288, 576, 288 }, 7299 }, // "free_pool"
+	{ 6, 0, 0, 0, { 320, 640, 320 }, 7309 }, // "self_destruct"
+	{ 43, 0, 0, 0, { 352, 704, 352 }, 7323 }, // "max_memory_to_use"
+	{ 43, 0, 0, 0, { 384, 768, 384 }, 7341 }, // "max_alloc_chunk"
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 7357 }, // "progress_monitor"
+	{ 43, 0, 0, 0, { 32, 64, 32 }, 7374 }, // "pass_counter"
+	{ 43, 0, 0, 0, { 64, 128, 64 }, 7387 }, // "pass_limit"
+	{ 15, 0, 0, 0, { 96, 192, 96 }, 7398 }, // "completed_passes"
+	{ 15, 0, 0, 0, { 128, 224, 128 }, 7415 }, // "total_passes"
+	{ 4, 0, 0, 0, { 0, 0, 0 }, 7428 }, // "err"
+	{ 10, 0, 0, 0, { 32, 64, 32 }, 7432 }, // "mem"
+	{ 44, 0, 0, 0, { 64, 128, 64 }, 7436 }, // "progress"
+	{ 14, 0, 0, 0, { 96, 192, 96 }, 7445 }, // "client_data"
+	{ 15, 0, 0, 0, { 128, 256, 128 }, 7457 }, // "is_decompressor"
+	{ 15, 0, 0, 0, { 160, 288, 160 }, 7473 }, // "global_state"
+	{ 51, 0, 0, 0, { 0, 0, 0 }, 7486 }, // "i"
+	{ 52, 0, 0, 0, { 0, 0, 0 }, 7488 }, // "s"
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 7490 }, // "error_exit"
+	{ 41, 0, 0, 0, { 32, 64, 32 }, 7501 }, // "emit_message"
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 7514 }, // "output_message"
+	{ 46, 0, 0, 0, { 96, 192, 96 }, 7529 }, // "format_message"
+	{ 6, 0, 0, 0, { 128, 256, 128 }, 7544 }, // "reset_error_mgr"
+	{ 15, 0, 0, 0, { 160, 320, 160 }, 7560 }, // "msg_code"
+	{ 50, 0, 0, 0, { 192, 352, 192 }, 7569 }, // "msg_parm"
+	{ 15, 0, 0, 0, { 832, 992, 832 }, 7578 }, // "trace_level"
+	{ 43, 0, 0, 0, { 864, 1024, 864 }, 7590 }, // "num_warnings"
+	{ 53, 0, 0, 0, { 896, 1088, 896 }, 7603 }, // "jpeg_message_table"
+	{ 15, 0, 0, 0, { 928, 1152, 928 }, 7622 }, // "last_jpeg_message"
+	{ 53, 0, 0, 0, { 960, 1216, 960 }, 7640 }, // "addon_message_table"
+	{ 15, 0, 0, 0, { 992, 1280, 992 }, 7660 }, // "first_addon_message"
+	{ 15, 0, 0, 0, { 1024, 1312, 1024 }, 7680 }, // "last_addon_message"
+	{ 58, 0, 0, 0, { 0, 0, 0 }, 7699 }, // "next_input_byte"
+	{ 16, 0, 0, 0, { 32, 64, 32 }, 7715 }, // "bytes_in_buffer"
+	{ 60, 0, 0, 0, { 64, 128, 64 }, 7731 }, // "init_source"
+	{ 62, 0, 0, 0, { 96, 192, 96 }, 7743 }, // "fill_input_buffer"
+	{ 64, 0, 0, 0, { 128, 256, 128 }, 7761 }, // "skip_input_data"
+	{ 66, 0, 0, 0, { 160, 320, 160 }, 7777 }, // "resync_to_restart"
+	{ 60, 0, 0, 0, { 192, 384, 192 }, 7795 }, // "term_source"
+	{ 77, 0, 0, 0, { 0, 0, 0 }, 7807 }, // "quantval"
+	{ 15, 0, 0, 0, { 1024, 1024, 1024 }, 7816 }, // "sent_table"
+	{ 82, 0, 0, 0, { 0, 0, 0 }, 7827 }, // "bits"
+	{ 83, 0, 0, 0, { 136, 136, 136 }, 7832 }, // "huffval"
+	{ 15, 0, 0, 0, { 2208, 2208, 2208 }, 7816 }, // "sent_table"
+	{ 15, 0, 0, 0, { 0, 0, 0 }, 7840 }, // "component_id"
+	{ 15, 0, 0, 0, { 32, 32, 32 }, 7853 }, // "component_index"
+	{ 15, 0, 0, 0, { 64, 64, 64 }, 7869 }, // "h_samp_factor"
+	{ 15, 0, 0, 0, { 96, 96, 96 }, 7883 }, // "v_samp_factor"
+	{ 15, 0, 0, 0, { 128, 128, 128 }, 7897 }, // "quant_tbl_no"
+	{ 15, 0, 0, 0, { 160, 160, 160 }, 7910 }, // "dc_tbl_no"
+	{ 15, 0, 0, 0, { 192, 192, 192 }, 7920 }, // "ac_tbl_no"
+	{ 22, 0, 0, 0, { 224, 224, 224 }, 7930 }, // "width_in_blocks"
+	{ 22, 0, 0, 0, { 256, 256, 256 }, 7946 }, // "height_in_blocks"
+	{ 15, 0, 0, 0, { 288, 288, 288 }, 7963 }, // "DCT_h_scaled_size"
+	{ 15, 0, 0, 0, { 320, 320, 320 }, 7981 }, // "DCT_v_scaled_size"
+	{ 22, 0, 0, 0, { 352, 352, 352 }, 7999 }, // "downsampled_width"
+	{ 22, 0, 0, 0, { 384, 384, 384 }, 8017 }, // "downsampled_height"
+	{ 15, 0, 0, 0, { 416, 416, 416 }, 8036 }, // "component_needed"
+	{ 15, 0, 0, 0, { 448, 448, 448 }, 8053 }, // "MCU_width"
+	{ 15, 0, 0, 0, { 480, 480, 480 }, 8063 }, // "MCU_height"
+	{ 15, 0, 0, 0, { 512, 512, 512 }, 8074 }, // "MCU_blocks"
+	{ 15, 0, 0, 0, { 544, 544, 544 }, 8085 }, // "MCU_sample_width"
+	{ 15, 0, 0, 0, { 576, 576, 576 }, 8102 }, // "last_col_width"
+	{ 15, 0, 0, 0, { 608, 608, 608 }, 8117 }, // "last_row_height"
+	{ 75, 0, 0, 0, { 640, 640, 640 }, 8133 }, // "quant_table"
+	{ 14, 0, 0, 0, { 672, 704, 672 }, 8145 }, // "dct_table"
+	{ 87, 0, 0, 0, { 0, 0, 0 }, 8155 }, // "next"
+	{ 21, 0, 0, 0, { 32, 64, 32 }, 8160 }, // "marker"
+	{ 22, 0, 0, 0, { 64, 96, 64 }, 8167 }, // "original_length"
+	{ 22, 0, 0, 0, { 96, 128, 96 }, 8183 }, // "data_length"
+	{ 20, 0, 0, 0, { 128, 192, 128 }, 8195 }, // "data"
+	{ 4, 0, 0, 0, { 0, 0, 0 }, 7428 }, // "err"
+	{ 10, 0, 0, 0, { 32, 64, 32 }, 7432 }, // "mem"
+	{ 44, 0, 0, 0, { 64, 128, 64 }, 7436 }, // "progress"
+	{ 14, 0, 0, 0, { 96, 192, 96 }, 7445 }, // "client_data"
+	{ 15, 0, 0, 0, { 128, 256, 128 }, 7457 }, // "is_decompressor"
+	{ 15, 0, 0, 0, { 160, 288, 160 }, 7473 }, // "global_state"
+	{ 56, 0, 0, 0, { 192, 320, 192 }, 8200 }, // "src"
+	{ 22, 0, 0, 0, { 224, 384, 224 }, 8204 }, // "image_width"
+	{ 22, 0, 0, 0, { 256, 416, 256 }, 8216 }, // "image_height"
+	{ 15, 0, 0, 0, { 288, 448, 288 }, 8229 }, // "num_components"
+	{ 68, 0, 0, 0, { 320, 480, 320 }, 8244 }, // "jpeg_color_space"
+	{ 68, 0, 0, 0, { 352, 512, 352 }, 8261 }, // "out_color_space"
+	{ 22, 0, 0, 0, { 384, 544, 384 }, 8277 }, // "scale_num"
+	{ 22, 0, 0, 0, { 416, 576, 416 }, 8287 }, // "scale_denom"
+	{ 69, 0, 0, 0, { 448, 640, 448 }, 8299 }, // "output_gamma"
+	{ 15, 0, 0, 0, { 512, 704, 512 }, 8312 }, // "buffered_image"
+	{ 15, 0, 0, 0, { 544, 736, 544 }, 8327 }, // "raw_data_out"
+	{ 70, 0, 0, 0, { 576, 768, 576 }, 8340 }, // "dct_method"
+	{ 15, 0, 0, 0, { 608, 800, 608 }, 8351 }, // "do_fancy_upsampling"
+	{ 15, 0, 0, 0, { 640, 832, 640 }, 8371 }, // "do_block_smoothing"
+	{ 15, 0, 0, 0, { 672, 864, 672 }, 8390 }, // "quantize_colors"
+	{ 71, 0, 0, 0, { 704, 896, 704 }, 8406 }, // "dither_mode"
+	{ 15, 0, 0, 0, { 736, 928, 736 }, 8418 }, // "two_pass_quantize"
+	{ 15, 0, 0, 0, { 768, 960, 768 }, 8436 }, // "desired_number_of_colors"
+	{ 15, 0, 0, 0, { 800, 992, 800 }, 8461 }, // "enable_1pass_quant"
+	{ 15, 0, 0, 0, { 832, 1024, 832 }, 8480 }, // "enable_external_quant"
+	{ 15, 0, 0, 0, { 864, 1056, 864 }, 8502 }, // "enable_2pass_quant"
+	{ 22, 0, 0, 0, { 896, 1088, 896 }, 8521 }, // "output_width"
+	{ 22, 0, 0, 0, { 928, 1120, 928 }, 8534 }, // "output_height"
+	{ 15, 0, 0, 0, { 960, 1152, 960 }, 8548 }, // "out_color_components"
+	{ 15, 0, 0, 0, { 992, 1184, 992 }, 8569 }, // "output_components"
+	{ 15, 0, 0, 0, { 1024, 1216, 1024 }, 8587 }, // "rec_outbuf_height"
+	{ 15, 0, 0, 0, { 1056, 1248, 1056 }, 8605 }, // "actual_number_of_colors"
+	{ 19, 0, 0, 0, { 1088, 1280, 1088 }, 8629 }, // "colormap"
+	{ 22, 0, 0, 0, { 1120, 1344, 1120 }, 8638 }, // "output_scanline"
+	{ 15, 0, 0, 0, { 1152, 1376, 1152 }, 8654 }, // "input_scan_number"
+	{ 22, 0, 0, 0, { 1184, 1408, 1184 }, 8672 }, // "input_iMCU_row"
+	{ 15, 0, 0, 0, { 1216, 1440, 1216 }, 8687 }, // "output_scan_number"
+	{ 22, 0, 0, 0, { 1248, 1472, 1248 }, 8706 }, // "output_iMCU_row"
+	{ 72, 0, 0, 0, { 1280, 1536, 1280 }, 8722 }, // "coef_bits"
+	{ 74, 0, 0, 0, { 1312, 1600, 1312 }, 8732 }, // "quant_tbl_ptrs"
+	{ 79, 0, 0, 0, { 1440, 1856, 1440 }, 8747 }, // "dc_huff_tbl_ptrs"
+	{ 79, 0, 0, 0, { 1568, 2112, 1568 }, 8764 }, // "ac_huff_tbl_ptrs"
+	{ 15, 0, 0, 0, { 1696, 2368, 1696 }, 8781 }, // "data_precision"
+	{ 84, 0, EMU_HL_FA_COUNT_FIELD, 9, { 1728, 2432, 1728 }, 8796 }, // "comp_info"
+	{ 15, 0, 0, 0, { 1760, 2496, 1760 }, 8806 }, // "is_baseline"
+	{ 15, 0, 0, 0, { 1792, 2528, 1792 }, 8818 }, // "progressive_mode"
+	{ 15, 0, 0, 0, { 1824, 2560, 1824 }, 8835 }, // "arith_code"
+	{ 86, 0, 0, 0, { 1856, 2592, 1856 }, 8846 }, // "arith_dc_L"
+	{ 86, 0, 0, 0, { 1984, 2720, 1984 }, 8857 }, // "arith_dc_U"
+	{ 86, 0, 0, 0, { 2112, 2848, 2112 }, 8868 }, // "arith_ac_K"
+	{ 22, 0, 0, 0, { 2240, 2976, 2240 }, 8879 }, // "restart_interval"
+	{ 15, 0, 0, 0, { 2272, 3008, 2272 }, 8896 }, // "saw_JFIF_marker"
+	{ 21, 0, 0, 0, { 2304, 3040, 2304 }, 8912 }, // "JFIF_major_version"
+	{ 21, 0, 0, 0, { 2312, 3048, 2312 }, 8931 }, // "JFIF_minor_version"
+	{ 21, 0, 0, 0, { 2320, 3056, 2320 }, 8950 }, // "density_unit"
+	{ 78, 0, 0, 0, { 2336, 3072, 2336 }, 8963 }, // "X_density"
+	{ 78, 0, 0, 0, { 2352, 3088, 2352 }, 8973 }, // "Y_density"
+	{ 15, 0, 0, 0, { 2368, 3104, 2368 }, 8983 }, // "saw_Adobe_marker"
+	{ 21, 0, 0, 0, { 2400, 3136, 2400 }, 9000 }, // "Adobe_transform"
+	{ 15, 0, 0, 0, { 2432, 3168, 2432 }, 9016 }, // "CCIR601_sampling"
+	{ 87, 0, 0, 0, { 2464, 3200, 2464 }, 9033 }, // "marker_list"
+	{ 15, 0, 0, 0, { 2496, 3264, 2496 }, 9045 }, // "max_h_samp_factor"
+	{ 15, 0, 0, 0, { 2528, 3296, 2528 }, 9063 }, // "max_v_samp_factor"
+	{ 15, 0, 0, 0, { 2560, 3328, 2560 }, 9081 }, // "min_DCT_h_scaled_size"
+	{ 15, 0, 0, 0, { 2592, 3360, 2592 }, 9103 }, // "min_DCT_v_scaled_size"
+	{ 22, 0, 0, 0, { 2624, 3392, 2624 }, 9125 }, // "total_iMCU_rows"
+	{ 20, 0, 0, 0, { 2656, 3456, 2656 }, 9141 }, // "sample_range_limit"
+	{ 15, 0, 0, 0, { 2688, 3520, 2688 }, 9160 }, // "comps_in_scan"
+	{ 89, 0, EMU_HL_FA_COUNT_FIELD, 68, { 2720, 3584, 2720 }, 9174 }, // "cur_comp_info"
+	{ 22, 0, 0, 0, { 2848, 3840, 2848 }, 9188 }, // "MCUs_per_row"
+	{ 22, 0, 0, 0, { 2880, 3872, 2880 }, 9201 }, // "MCU_rows_in_scan"
+	{ 15, 0, 0, 0, { 2912, 3904, 2912 }, 9218 }, // "blocks_in_MCU"
+	{ 90, 0, 0, 0, { 2944, 3936, 2944 }, 9232 }, // "MCU_membership"
+	{ 15, 0, 0, 0, { 3264, 4256, 3264 }, 9247 }, // "Ss"
+	{ 15, 0, 0, 0, { 3296, 4288, 3296 }, 9250 }, // "Se"
+	{ 15, 0, 0, 0, { 3328, 4320, 3328 }, 9253 }, // "Ah"
+	{ 15, 0, 0, 0, { 3360, 4352, 3360 }, 9256 }, // "Al"
+	{ 15, 0, 0, 0, { 3392, 4384, 3392 }, 9259 }, // "block_size"
+	{ 91, 0, 0, 0, { 3424, 4416, 3424 }, 9270 }, // "natural_order"
+	{ 15, 0, 0, 0, { 3456, 4480, 3456 }, 9284 }, // "lim_Se"
+	{ 15, 0, 0, 0, { 3488, 4512, 3488 }, 9291 }, // "unread_marker"
+	{ 93, 0, 0, 0, { 3520, 4544, 3520 }, 9305 }, // "master"
+	{ 95, 0, 0, 0, { 3552, 4608, 3552 }, 9312 }, // "main"
+	{ 97, 0, 0, 0, { 3584, 4672, 3584 }, 9317 }, // "coef"
+	{ 99, 0, 0, 0, { 3616, 4736, 3616 }, 9322 }, // "post"
+	{ 101, 0, 0, 0, { 3648, 4800, 3648 }, 9327 }, // "inputctl"
+	{ 103, 0, 0, 0, { 3680, 4864, 3680 }, 8160 }, // "marker"
+	{ 105, 0, 0, 0, { 3712, 4928, 3712 }, 9336 }, // "entropy"
+	{ 107, 0, 0, 0, { 3744, 4992, 3744 }, 9344 }, // "idct"
+	{ 109, 0, 0, 0, { 3776, 5056, 3776 }, 9349 }, // "upsample"
+	{ 111, 0, 0, 0, { 3808, 5120, 3808 }, 9358 }, // "cconvert"
+	{ 113, 0, 0, 0, { 3840, 5184, 3840 }, 9367 }, // "cquantize"
+	{ 20, 0, 0, 0, { 0, 0, 0 }, 9377 }, // "next_output_byte"
+	{ 16, 0, 0, 0, { 32, 64, 32 }, 9394 }, // "free_in_buffer"
+	{ 127, 0, 0, 0, { 64, 128, 64 }, 9409 }, // "init_destination"
+	{ 129, 0, 0, 0, { 96, 192, 96 }, 9426 }, // "empty_output_buffer"
+	{ 127, 0, 0, 0, { 128, 256, 128 }, 9446 }, // "term_destination"
+	{ 15, 0, 0, 0, { 0, 0, 0 }, 9160 }, // "comps_in_scan"
+	{ 131, 0, 0, 0, { 32, 32, 32 }, 7853 }, // "component_index"
+	{ 15, 0, 0, 0, { 160, 160, 160 }, 9247 }, // "Ss"
+	{ 15, 0, 0, 0, { 192, 192, 192 }, 9250 }, // "Se"
+	{ 15, 0, 0, 0, { 224, 224, 224 }, 9253 }, // "Ah"
+	{ 15, 0, 0, 0, { 256, 256, 256 }, 9256 }, // "Al"
+	{ 4, 0, 0, 0, { 0, 0, 0 }, 7428 }, // "err"
+	{ 10, 0, 0, 0, { 32, 64, 32 }, 7432 }, // "mem"
+	{ 44, 0, 0, 0, { 64, 128, 64 }, 7436 }, // "progress"
+	{ 14, 0, 0, 0, { 96, 192, 96 }, 7445 }, // "client_data"
+	{ 15, 0, 0, 0, { 128, 256, 128 }, 7457 }, // "is_decompressor"
+	{ 15, 0, 0, 0, { 160, 288, 160 }, 7473 }, // "global_state"
+	{ 125, 0, 0, 0, { 192, 320, 192 }, 9463 }, // "dest"
+	{ 22, 0, 0, 0, { 224, 384, 224 }, 8204 }, // "image_width"
+	{ 22, 0, 0, 0, { 256, 416, 256 }, 8216 }, // "image_height"
+	{ 15, 0, 0, 0, { 288, 448, 288 }, 9468 }, // "input_components"
+	{ 68, 0, 0, 0, { 320, 480, 320 }, 9485 }, // "in_color_space"
+	{ 69, 0, 0, 0, { 352, 512, 352 }, 9500 }, // "input_gamma"
+	{ 22, 0, 0, 0, { 416, 576, 416 }, 8277 }, // "scale_num"
+	{ 22, 0, 0, 0, { 448, 608, 448 }, 8287 }, // "scale_denom"
+	{ 22, 0, 0, 0, { 480, 640, 480 }, 9512 }, // "jpeg_width"
+	{ 22, 0, 0, 0, { 512, 672, 512 }, 9523 }, // "jpeg_height"
+	{ 15, 0, 0, 0, { 544, 704, 544 }, 8781 }, // "data_precision"
+	{ 15, 0, 0, 0, { 576, 736, 576 }, 8229 }, // "num_components"
+	{ 68, 0, 0, 0, { 608, 768, 608 }, 8244 }, // "jpeg_color_space"
+	{ 84, 0, EMU_HL_FA_COUNT_FIELD, 17, { 640, 832, 640 }, 8796 }, // "comp_info"
+	{ 74, 0, 0, 0, { 672, 896, 672 }, 8732 }, // "quant_tbl_ptrs"
+	{ 131, 0, 0, 0, { 800, 1152, 800 }, 9535 }, // "q_scale_factor"
+	{ 79, 0, 0, 0, { 928, 1280, 928 }, 8747 }, // "dc_huff_tbl_ptrs"
+	{ 79, 0, 0, 0, { 1056, 1536, 1056 }, 8764 }, // "ac_huff_tbl_ptrs"
+	{ 86, 0, 0, 0, { 1184, 1792, 1184 }, 8846 }, // "arith_dc_L"
+	{ 86, 0, 0, 0, { 1312, 1920, 1312 }, 8857 }, // "arith_dc_U"
+	{ 86, 0, 0, 0, { 1440, 2048, 1440 }, 8868 }, // "arith_ac_K"
+	{ 15, 0, 0, 0, { 1568, 2176, 1568 }, 9550 }, // "num_scans"
+	{ 132, 0, 0, 0, { 1600, 2240, 1600 }, 9560 }, // "scan_info"
+	{ 15, 0, 0, 0, { 1632, 2304, 1632 }, 9570 }, // "raw_data_in"
+	{ 15, 0, 0, 0, { 1664, 2336, 1664 }, 8835 }, // "arith_code"
+	{ 15, 0, 0, 0, { 1696, 2368, 1696 }, 9582 }, // "optimize_coding"
+	{ 15, 0, 0, 0, { 1728, 2400, 1728 }, 9016 }, // "CCIR601_sampling"
+	{ 15, 0, 0, 0, { 1760, 2432, 1760 }, 9598 }, // "do_fancy_downsampling"
+	{ 15, 0, 0, 0, { 1792, 2464, 1792 }, 9620 }, // "smoothing_factor"
+	{ 70, 0, 0, 0, { 1824, 2496, 1824 }, 8340 }, // "dct_method"
+	{ 22, 0, 0, 0, { 1856, 2528, 1856 }, 8879 }, // "restart_interval"
+	{ 15, 0, 0, 0, { 1888, 2560, 1888 }, 9637 }, // "restart_in_rows"
+	{ 15, 0, 0, 0, { 1920, 2592, 1920 }, 9653 }, // "write_JFIF_header"
+	{ 21, 0, 0, 0, { 1952, 2624, 1952 }, 8912 }, // "JFIF_major_version"
+	{ 21, 0, 0, 0, { 1960, 2632, 1960 }, 8931 }, // "JFIF_minor_version"
+	{ 21, 0, 0, 0, { 1968, 2640, 1968 }, 8950 }, // "density_unit"
+	{ 78, 0, 0, 0, { 1984, 2656, 1984 }, 8963 }, // "X_density"
+	{ 78, 0, 0, 0, { 2000, 2672, 2000 }, 8973 }, // "Y_density"
+	{ 15, 0, 0, 0, { 2016, 2688, 2016 }, 9671 }, // "write_Adobe_marker"
+	{ 22, 0, 0, 0, { 2048, 2720, 2048 }, 9690 }, // "next_scanline"
+	{ 15, 0, 0, 0, { 2080, 2752, 2080 }, 8818 }, // "progressive_mode"
+	{ 15, 0, 0, 0, { 2112, 2784, 2112 }, 9045 }, // "max_h_samp_factor"
+	{ 15, 0, 0, 0, { 2144, 2816, 2144 }, 9063 }, // "max_v_samp_factor"
+	{ 15, 0, 0, 0, { 2176, 2848, 2176 }, 9081 }, // "min_DCT_h_scaled_size"
+	{ 15, 0, 0, 0, { 2208, 2880, 2208 }, 9103 }, // "min_DCT_v_scaled_size"
+	{ 22, 0, 0, 0, { 2240, 2912, 2240 }, 9125 }, // "total_iMCU_rows"
+	{ 15, 0, 0, 0, { 2272, 2944, 2272 }, 9160 }, // "comps_in_scan"
+	{ 89, 0, 0, 0, { 2304, 3008, 2304 }, 9174 }, // "cur_comp_info"
+	{ 22, 0, 0, 0, { 2432, 3264, 2432 }, 9188 }, // "MCUs_per_row"
+	{ 22, 0, 0, 0, { 2464, 3296, 2464 }, 9201 }, // "MCU_rows_in_scan"
+	{ 15, 0, 0, 0, { 2496, 3328, 2496 }, 9218 }, // "blocks_in_MCU"
+	{ 90, 0, 0, 0, { 2528, 3360, 2528 }, 9232 }, // "MCU_membership"
+	{ 15, 0, 0, 0, { 2848, 3680, 2848 }, 9247 }, // "Ss"
+	{ 15, 0, 0, 0, { 2880, 3712, 2880 }, 9250 }, // "Se"
+	{ 15, 0, 0, 0, { 2912, 3744, 2912 }, 9253 }, // "Ah"
+	{ 15, 0, 0, 0, { 2944, 3776, 2944 }, 9256 }, // "Al"
+	{ 15, 0, 0, 0, { 2976, 3808, 2976 }, 9259 }, // "block_size"
+	{ 91, 0, 0, 0, { 3008, 3840, 3008 }, 9270 }, // "natural_order"
+	{ 15, 0, 0, 0, { 3040, 3904, 3040 }, 9284 }, // "lim_Se"
+	{ 134, 0, 0, 0, { 3072, 3968, 3072 }, 9305 }, // "master"
+	{ 136, 0, 0, 0, { 3104, 4032, 3104 }, 9312 }, // "main"
+	{ 138, 0, 0, 0, { 3136, 4096, 3136 }, 9704 }, // "prep"
+	{ 140, 0, 0, 0, { 3168, 4160, 3168 }, 9317 }, // "coef"
+	{ 142, 0, 0, 0, { 3200, 4224, 3200 }, 8160 }, // "marker"
+	{ 144, 0, 0, 0, { 3232, 4288, 3232 }, 9358 }, // "cconvert"
+	{ 146, 0, 0, 0, { 3264, 4352, 3264 }, 9709 }, // "downsample"
+	{ 148, 0, 0, 0, { 3296, 4416, 3296 }, 9720 }, // "fdct"
+	{ 150, 0, 0, 0, { 3328, 4480, 3328 }, 9336 }, // "entropy"
+	{ 152, 0, 0, 0, { 3360, 4544, 3360 }, 9725 }, // "script_space"
+	{ 15, 0, 0, 0, { 3392, 4608, 3392 }, 9738 }, // "script_space_size"
+	{ 15, 0, 0, 0, { 0, 0, 0 }, 9756 }, // "_flags"
+	{ 48, 0, 0, 0, { 32, 64, 32 }, 9763 }, // "_IO_read_ptr"
+	{ 48, 0, 0, 0, { 64, 128, 64 }, 9776 }, // "_IO_read_end"
+	{ 48, 0, 0, 0, { 96, 192, 96 }, 9789 }, // "_IO_read_base"
+	{ 48, 0, 0, 0, { 128, 256, 128 }, 9803 }, // "_IO_write_base"
+	{ 48, 0, 0, 0, { 160, 320, 160 }, 9818 }, // "_IO_write_ptr"
+	{ 48, 0, 0, 0, { 192, 384, 192 }, 9832 }, // "_IO_write_end"
+	{ 48, 0, 0, 0, { 224, 448, 224 }, 9846 }, // "_IO_buf_base"
+	{ 48, 0, 0, 0, { 256, 512, 256 }, 9859 }, // "_IO_buf_end"
+	{ 48, 0, 0, 0, { 288, 576, 288 }, 9871 }, // "_IO_save_base"
+	{ 48, 0, 0, 0, { 320, 640, 320 }, 9885 }, // "_IO_backup_base"
+	{ 48, 0, 0, 0, { 352, 704, 352 }, 9901 }, // "_IO_save_end"
+	{ 186, 0, 0, 0, { 384, 768, 384 }, 9914 }, // "_markers"
+	{ 184, 0, 0, 0, { 416, 832, 416 }, 9923 }, // "_chain"
+	{ 15, 0, 0, 0, { 448, 896, 448 }, 9930 }, // "_fileno"
+	{ 15, 24, 0, 0, { 480, 928, 480 }, 9938 }, // "_flags2"
+	{ 188, 0, 0, 0, { 504, 952, 504 }, 9946 }, // "_short_backupbuf"
+	{ 43, 0, 0, 0, { 512, 960, 512 }, 9963 }, // "_old_offset"
+	{ 78, 0, 0, 0, { 544, 1024, 544 }, 9975 }, // "_cur_column"
+	{ 189, 0, 0, 0, { 560, 1040, 560 }, 9987 }, // "_vtable_offset"
+	{ 188, 0, 0, 0, { 568, 1048, 568 }, 10002 }, // "_shortbuf"
+	{ 14, 0, 0, 0, { 576, 1088, 576 }, 10012 }, // "_lock"
+	{ 190, 0, 0, 0, { 608, 1152, 608 }, 10018 }, // "_offset"
+	{ 191, 0, 0, 0, { 672, 1216, 672 }, 10026 }, // "_codecvt"
+	{ 193, 0, 0, 0, { 704, 1280, 704 }, 10035 }, // "_wide_data"
+	{ 184, 0, 0, 0, { 736, 1344, 736 }, 10046 }, // "_freeres_list"
+	{ 14, 0, 0, 0, { 768, 1408, 768 }, 10060 }, // "_freeres_buf"
+	{ 195, 0, 0, 0, { 800, 1472, 800 }, 10073 }, // "_prevchain"
+	{ 15, 0, 0, 0, { 832, 1536, 832 }, 10084 }, // "_mode"
+	{ 196, 0, 0, 0, { 864, 1568, 864 }, 10090 }, // "_unused3"
+	{ 197, 0, 0, 0, { 928, 1600, 928 }, 10099 }, // "_total_written"
+	{ 198, 0, 0, 0, { 960, 1664, 960 }, 10114 }, // "_unused2"
 };
 
 static const uint16_t params[] = {
@@ -538,73 +538,566 @@ static const struct emu_hl_named named[] = {
 };
 
 static const struct emu_hl_func funcs[] = {
-	{ "jpeg12_crop_scanline", 0, 0, 0 },
-	{ "jpeg12_read_raw_data", 116, 0, 0 },
-	{ "jpeg12_read_scanlines", 120, 0, 0 },
-	{ "jpeg12_skip_scanlines", 121, 0, 0 },
-	{ "jpeg12_write_raw_data", 122, 0, 0 },
-	{ "jpeg12_write_scanlines", 153, 0, 0 },
-	{ "jpeg16_read_scanlines", 154, 0, 0 },
-	{ "jpeg16_write_scanlines", 157, 0, 0 },
-	{ "jpeg_CreateCompress", 158, 0, 2 },
-	{ "jpeg_CreateDecompress", 159, 2, 2 },
-	{ "jpeg_abort", 7, 4, 0 },
-	{ "jpeg_abort_compress", 128, 4, 0 },
-	{ "jpeg_abort_decompress", 61, 4, 0 },
-	{ "jpeg_add_quant_table", 160, 4, 0 },
-	{ "jpeg_alloc_huff_table", 163, 4, 0 },
-	{ "jpeg_alloc_quant_table", 164, 4, 0 },
-	{ "jpeg_calc_jpeg_dimensions", 128, 4, 0 },
-	{ "jpeg_calc_output_dimensions", 61, 4, 0 },
-	{ "jpeg_consume_input", 63, 4, 0 },
-	{ "jpeg_copy_critical_parameters", 165, 4, 0 },
-	{ "jpeg_core_output_dimensions", 61, 4, 0 },
-	{ "jpeg_crop_scanline", 0, 4, 0 },
-	{ "jpeg_default_colorspace", 128, 4, 0 },
-	{ "jpeg_default_qtables", 166, 4, 0 },
-	{ "jpeg_destroy", 7, 4, 1 },
-	{ "jpeg_destroy_compress", 128, 5, 1 },
-	{ "jpeg_destroy_decompress", 61, 6, 1 },
-	{ "jpeg_enable_lossless", 167, 7, 0 },
-	{ "jpeg_finish_compress", 128, 7, 0 },
-	{ "jpeg_finish_decompress", 63, 7, 0 },
-	{ "jpeg_finish_output", 63, 7, 0 },
-	{ "jpeg_has_multiple_scans", 63, 7, 0 },
-	{ "jpeg_input_complete", 63, 7, 0 },
-	{ "jpeg_mem_dest", 168, 7, 2 },
-	{ "jpeg_mem_src", 171, 9, 0 },
-	{ "jpeg_new_colormap", 61, 9, 0 },
-	{ "jpeg_quality_scaling", 172, 9, 0 },
-	{ "jpeg_read_coefficients", 173, 9, 0 },
-	{ "jpeg_read_header", 67, 9, 0 },
-	{ "jpeg_read_icc_profile", 175, 9, 0 },
-	{ "jpeg_read_raw_data", 176, 9, 0 },
-	{ "jpeg_read_scanlines", 178, 9, 1 },
-	{ "jpeg_resync_to_restart", 67, 10, 0 },
-	{ "jpeg_save_markers", 179, 10, 0 },
-	{ "jpeg_set_colorspace", 180, 10, 0 },
-	{ "jpeg_set_defaults", 128, 10, 0 },
-	{ "jpeg_set_linear_quality", 167, 10, 0 },
-	{ "jpeg_set_marker_processor", 181, 10, 0 },
-	{ "jpeg_set_quality", 167, 10, 0 },
-	{ "jpeg_simple_progression", 128, 10, 0 },
-	{ "jpeg_skip_scanlines", 121, 10, 0 },
-	{ "jpeg_start_compress", 166, 10, 0 },
-	{ "jpeg_start_decompress", 63, 10, 0 },
-	{ "jpeg_start_output", 67, 10, 0 },
-	{ "jpeg_std_error", 182, 10, 1 },
-	{ "jpeg_stdio_dest", 183, 11, 0 },
-	{ "jpeg_stdio_src", 199, 11, 0 },
-	{ "jpeg_suppress_tables", 166, 11, 0 },
-	{ "jpeg_write_coefficients", 200, 11, 0 },
-	{ "jpeg_write_icc_profile", 201, 11, 0 },
-	{ "jpeg_write_m_byte", 166, 11, 0 },
-	{ "jpeg_write_m_header", 202, 11, 0 },
-	{ "jpeg_write_marker", 203, 11, 0 },
-	{ "jpeg_write_raw_data", 204, 11, 0 },
-	{ "jpeg_write_scanlines", 205, 11, 1 },
-	{ "jpeg_write_tables", 128, 12, 0 },
+	{ 10123, 0, 0, 0 }, // "jpeg12_crop_scanline"
+	{ 10144, 116, 0, 0 }, // "jpeg12_read_raw_data"
+	{ 10165, 120, 0, 0 }, // "jpeg12_read_scanlines"
+	{ 10187, 121, 0, 0 }, // "jpeg12_skip_scanlines"
+	{ 10209, 122, 0, 0 }, // "jpeg12_write_raw_data"
+	{ 10231, 153, 0, 0 }, // "jpeg12_write_scanlines"
+	{ 10254, 154, 0, 0 }, // "jpeg16_read_scanlines"
+	{ 10276, 157, 0, 0 }, // "jpeg16_write_scanlines"
+	{ 10299, 158, 0, 2 }, // "jpeg_CreateCompress"
+	{ 10319, 159, 2, 2 }, // "jpeg_CreateDecompress"
+	{ 10341, 7, 4, 0 }, // "jpeg_abort"
+	{ 10352, 128, 4, 0 }, // "jpeg_abort_compress"
+	{ 10372, 61, 4, 0 }, // "jpeg_abort_decompress"
+	{ 10394, 160, 4, 0 }, // "jpeg_add_quant_table"
+	{ 10415, 163, 4, 0 }, // "jpeg_alloc_huff_table"
+	{ 10437, 164, 4, 0 }, // "jpeg_alloc_quant_table"
+	{ 10460, 128, 4, 0 }, // "jpeg_calc_jpeg_dimensions"
+	{ 10486, 61, 4, 0 }, // "jpeg_calc_output_dimensions"
+	{ 10514, 63, 4, 0 }, // "jpeg_consume_input"
+	{ 10533, 165, 4, 0 }, // "jpeg_copy_critical_parameters"
+	{ 10563, 61, 4, 0 }, // "jpeg_core_output_dimensions"
+	{ 10591, 0, 4, 0 }, // "jpeg_crop_scanline"
+	{ 10610, 128, 4, 0 }, // "jpeg_default_colorspace"
+	{ 10634, 166, 4, 0 }, // "jpeg_default_qtables"
+	{ 10655, 7, 4, 1 }, // "jpeg_destroy"
+	{ 10668, 128, 5, 1 }, // "jpeg_destroy_compress"
+	{ 10690, 61, 6, 1 }, // "jpeg_destroy_decompress"
+	{ 10714, 167, 7, 0 }, // "jpeg_enable_lossless"
+	{ 10735, 128, 7, 0 }, // "jpeg_finish_compress"
+	{ 10756, 63, 7, 0 }, // "jpeg_finish_decompress"
+	{ 10779, 63, 7, 0 }, // "jpeg_finish_output"
+	{ 10798, 63, 7, 0 }, // "jpeg_has_multiple_scans"
+	{ 10822, 63, 7, 0 }, // "jpeg_input_complete"
+	{ 10842, 168, 7, 2 }, // "jpeg_mem_dest"
+	{ 10856, 171, 9, 0 }, // "jpeg_mem_src"
+	{ 10869, 61, 9, 0 }, // "jpeg_new_colormap"
+	{ 10887, 172, 9, 0 }, // "jpeg_quality_scaling"
+	{ 10908, 173, 9, 0 }, // "jpeg_read_coefficients"
+	{ 10931, 67, 9, 0 }, // "jpeg_read_header"
+	{ 10948, 175, 9, 0 }, // "jpeg_read_icc_profile"
+	{ 10970, 176, 9, 0 }, // "jpeg_read_raw_data"
+	{ 10989, 178, 9, 1 }, // "jpeg_read_scanlines"
+	{ 11009, 67, 10, 0 }, // "jpeg_resync_to_restart"
+	{ 11032, 179, 10, 0 }, // "jpeg_save_markers"
+	{ 11050, 180, 10, 0 }, // "jpeg_set_colorspace"
+	{ 11070, 128, 10, 0 }, // "jpeg_set_defaults"
+	{ 11088, 167, 10, 0 }, // "jpeg_set_linear_quality"
+	{ 11112, 181, 10, 0 }, // "jpeg_set_marker_processor"
+	{ 11138, 167, 10, 0 }, // "jpeg_set_quality"
+	{ 11155, 128, 10, 0 }, // "jpeg_simple_progression"
+	{ 11179, 121, 10, 0 }, // "jpeg_skip_scanlines"
+	{ 11199, 166, 10, 0 }, // "jpeg_start_compress"
+	{ 11219, 63, 10, 0 }, // "jpeg_start_decompress"
+	{ 11241, 67, 10, 0 }, // "jpeg_start_output"
+	{ 11259, 182, 10, 1 }, // "jpeg_std_error"
+	{ 11274, 183, 11, 0 }, // "jpeg_stdio_dest"
+	{ 11290, 199, 11, 0 }, // "jpeg_stdio_src"
+	{ 11305, 166, 11, 0 }, // "jpeg_suppress_tables"
+	{ 11326, 200, 11, 0 }, // "jpeg_write_coefficients"
+	{ 11350, 201, 11, 0 }, // "jpeg_write_icc_profile"
+	{ 11373, 166, 11, 0 }, // "jpeg_write_m_byte"
+	{ 11391, 202, 11, 0 }, // "jpeg_write_m_header"
+	{ 11411, 203, 11, 0 }, // "jpeg_write_marker"
+	{ 11429, 204, 11, 0 }, // "jpeg_write_raw_data"
+	{ 11449, 205, 11, 1 }, // "jpeg_write_scanlines"
+	{ 11470, 128, 12, 0 }, // "jpeg_write_tables"
 };
+
+static const char strtab[] =
+	"void (struct jpeg_decompress_struct *, unsigned int *, unsigned int *)\0"
+	"void\0"
+	"struct jpeg_decompress_struct *\0"
+	"struct jpeg_decompress_struct\0"
+	"struct jpeg_error_mgr *\0"
+	"struct jpeg_error_mgr\0"
+	"void (*)(struct jpeg_common_struct *)\0"
+	"void (struct jpeg_common_struct *)\0"
+	"struct jpeg_common_struct *\0"
+	"struct jpeg_common_struct\0"
+	"struct jpeg_memory_mgr *\0"
+	"struct jpeg_memory_mgr\0"
+	"void *(*)(struct jpeg_common_struct *, int, unsigned long)\0"
+	"void *(struct jpeg_common_struct *, int, unsigned long)\0"
+	"void *\0"
+	"int\0"
+	"unsigned long\0"
+	"unsigned char **(*)(struct jpeg_common_struct *, int, unsigned int, unsigned int)\0"
+	"unsigned char **(struct jpeg_common_struct *, int, unsigned int, unsigned int)\0"
+	"unsigned char **\0"
+	"unsigned char *\0"
+	"unsigned char\0"
+	"unsigned int\0"
+	"short (**(*)(struct jpeg_common_struct *, int, unsigned int, unsigned int))[64]\0"
+	"short (**(struct jpeg_common_struct *, int, unsigned int, unsigned int))[64]\0"
+	"short (**)[64]\0"
+	"short (*)[64]\0"
+	"short[64]\0"
+	"short\0"
+	"struct jvirt_sarray_control *(*)(struct jpeg_common_struct *, int, int, unsigned int, unsigned int, unsigned int)\0"
+	"struct jvirt_sarray_control *(struct jpeg_common_struct *, int, int, unsigned int, unsigned int, unsigned int)\0"
+	"struct jvirt_sarray_control *\0"
+	"struct jvirt_sarray_control\0"
+	"struct jvirt_barray_control *(*)(struct jpeg_common_struct *, int, int, unsigned int, unsigned int, unsigned int)\0"
+	"struct jvirt_barray_control *(struct jpeg_common_struct *, int, int, unsigned int, unsigned int, unsigned int)\0"
+	"struct jvirt_barray_control *\0"
+	"struct jvirt_barray_control\0"
+	"unsigned char **(*)(struct jpeg_common_struct *, struct jvirt_sarray_control *, unsigned int, unsigned int, int)\0"
+	"unsigned char **(struct jpeg_common_struct *, struct jvirt_sarray_control *, unsigned int, unsigned int, int)\0"
+	"short (**(*)(struct jpeg_common_struct *, struct jvirt_barray_control *, unsigned int, unsigned int, int))[64]\0"
+	"short (**(struct jpeg_common_struct *, struct jvirt_barray_control *, unsigned int, unsigned int, int))[64]\0"
+	"void (*)(struct jpeg_common_struct *, int)\0"
+	"void (struct jpeg_common_struct *, int)\0"
+	"long\0"
+	"struct jpeg_progress_mgr *\0"
+	"struct jpeg_progress_mgr\0"
+	"void (*)(struct jpeg_common_struct *, char *)\0"
+	"void (struct jpeg_common_struct *, char *)\0"
+	"char *\0"
+	"char\0"
+	"union jpeg_error_mgr::(unnamed at /usr/include/jpeglib.h:801:3)\0"
+	"int[8]\0"
+	"char[80]\0"
+	"const char *const *\0"
+	"const char *const\0"
+	"const char\0"
+	"struct jpeg_source_mgr *\0"
+	"struct jpeg_source_mgr\0"
+	"const unsigned char *\0"
+	"const unsigned char\0"
+	"void (*)(struct jpeg_decompress_struct *)\0"
+	"void (struct jpeg_decompress_struct *)\0"
+	"int (*)(struct jpeg_decompress_struct *)\0"
+	"int (struct jpeg_decompress_struct *)\0"
+	"void (*)(struct jpeg_decompress_struct *, long)\0"
+	"void (struct jpeg_decompress_struct *, long)\0"
+	"int (*)(struct jpeg_decompress_struct *, int)\0"
+	"int (struct jpeg_decompress_struct *, int)\0"
+	"J_COLOR_SPACE\0"
+	"double\0"
+	"J_DCT_METHOD\0"
+	"J_DITHER_MODE\0"
+	"int (*)[64]\0"
+	"int[64]\0"
+	"JQUANT_TBL *[4]\0"
+	"JQUANT_TBL *\0"
+	"JQUANT_TBL\0"
+	"unsigned short[64]\0"
+	"unsigned short\0"
+	"JHUFF_TBL *[4]\0"
+	"JHUFF_TBL *\0"
+	"JHUFF_TBL\0"
+	"unsigned char[17]\0"
+	"unsigned char[256]\0"
+	"jpeg_component_info *\0"
+	"jpeg_component_info\0"
+	"unsigned char[16]\0"
+	"struct jpeg_marker_struct *\0"
+	"struct jpeg_marker_struct\0"
+	"jpeg_component_info *[4]\0"
+	"int[10]\0"
+	"const int *\0"
+	"const int\0"
+	"struct jpeg_decomp_master *\0"
+	"struct jpeg_decomp_master\0"
+	"struct jpeg_d_main_controller *\0"
+	"struct jpeg_d_main_controller\0"
+	"struct jpeg_d_coef_controller *\0"
+	"struct jpeg_d_coef_controller\0"
+	"struct jpeg_d_post_controller *\0"
+	"struct jpeg_d_post_controller\0"
+	"struct jpeg_input_controller *\0"
+	"struct jpeg_input_controller\0"
+	"struct jpeg_marker_reader *\0"
+	"struct jpeg_marker_reader\0"
+	"struct jpeg_entropy_decoder *\0"
+	"struct jpeg_entropy_decoder\0"
+	"struct jpeg_inverse_dct *\0"
+	"struct jpeg_inverse_dct\0"
+	"struct jpeg_upsampler *\0"
+	"struct jpeg_upsampler\0"
+	"struct jpeg_color_deconverter *\0"
+	"struct jpeg_color_deconverter\0"
+	"struct jpeg_color_quantizer *\0"
+	"struct jpeg_color_quantizer\0"
+	"unsigned int *\0"
+	"unsigned int (struct jpeg_decompress_struct *, short ***, unsigned int)\0"
+	"short ***\0"
+	"short **\0"
+	"short *\0"
+	"unsigned int (struct jpeg_decompress_struct *, short **, unsigned int)\0"
+	"unsigned int (struct jpeg_decompress_struct *, unsigned int)\0"
+	"unsigned int (struct jpeg_compress_struct *, short ***, unsigned int)\0"
+	"struct jpeg_compress_struct *\0"
+	"struct jpeg_compress_struct\0"
+	"struct jpeg_destination_mgr *\0"
+	"struct jpeg_destination_mgr\0"
+	"void (*)(struct jpeg_compress_struct *)\0"
+	"void (struct jpeg_compress_struct *)\0"
+	"int (*)(struct jpeg_compress_struct *)\0"
+	"int (struct jpeg_compress_struct *)\0"
+	"int[4]\0"
+	"const jpeg_scan_info *\0"
+	"const jpeg_scan_info\0"
+	"struct jpeg_comp_master *\0"
+	"struct jpeg_comp_master\0"
+	"struct jpeg_c_main_controller *\0"
+	"struct jpeg_c_main_controller\0"
+	"struct jpeg_c_prep_controller *\0"
+	"struct jpeg_c_prep_controller\0"
+	"struct jpeg_c_coef_controller *\0"
+	"struct jpeg_c_coef_controller\0"
+	"struct jpeg_marker_writer *\0"
+	"struct jpeg_marker_writer\0"
+	"struct jpeg_color_converter *\0"
+	"struct jpeg_color_converter\0"
+	"struct jpeg_downsampler *\0"
+	"struct jpeg_downsampler\0"
+	"struct jpeg_forward_dct *\0"
+	"struct jpeg_forward_dct\0"
+	"struct jpeg_entropy_encoder *\0"
+	"struct jpeg_entropy_encoder\0"
+	"jpeg_scan_info *\0"
+	"unsigned int (struct jpeg_compress_struct *, short **, unsigned int)\0"
+	"unsigned int (struct jpeg_decompress_struct *, unsigned short **, unsigned int)\0"
+	"unsigned short **\0"
+	"unsigned short *\0"
+	"unsigned int (struct jpeg_compress_struct *, unsigned short **, unsigned int)\0"
+	"void (struct jpeg_compress_struct *, int, unsigned long)\0"
+	"void (struct jpeg_decompress_struct *, int, unsigned long)\0"
+	"void (struct jpeg_compress_struct *, int, const unsigned int *, int, int)\0"
+	"const unsigned int *\0"
+	"const unsigned int\0"
+	"JHUFF_TBL *(struct jpeg_common_struct *)\0"
+	"JQUANT_TBL *(struct jpeg_common_struct *)\0"
+	"void (struct jpeg_decompress_struct *, struct jpeg_compress_struct *)\0"
+	"void (struct jpeg_compress_struct *, int)\0"
+	"void (struct jpeg_compress_struct *, int, int)\0"
+	"void (struct jpeg_compress_struct *, unsigned char **, unsigned long *)\0"
+	"unsigned long *\0"
+	"void (struct jpeg_decompress_struct *, const unsigned char *, unsigned long)\0"
+	"int (int)\0"
+	"struct jvirt_barray_control **(struct jpeg_decompress_struct *)\0"
+	"struct jvirt_barray_control **\0"
+	"int (struct jpeg_decompress_struct *, unsigned char **, unsigned int *)\0"
+	"unsigned int (struct jpeg_decompress_struct *, unsigned char ***, unsigned int)\0"
+	"unsigned char ***\0"
+	"unsigned int (struct jpeg_decompress_struct *, unsigned char **, unsigned int)\0"
+	"void (struct jpeg_decompress_struct *, int, unsigned int)\0"
+	"void (struct jpeg_compress_struct *, J_COLOR_SPACE)\0"
+	"void (struct jpeg_decompress_struct *, int, int (*)(struct jpeg_decompress_struct *))\0"
+	"struct jpeg_error_mgr *(struct jpeg_error_mgr *)\0"
+	"void (struct jpeg_compress_struct *, struct _IO_FILE *)\0"
+	"struct _IO_FILE *\0"
+	"struct _IO_FILE\0"
+	"struct _IO_marker *\0"
+	"struct _IO_marker\0"
+	"char[1]\0"
+	"signed char\0"
+	"struct _IO_codecvt *\0"
+	"struct _IO_codecvt\0"
+	"struct _IO_wide_data *\0"
+	"struct _IO_wide_data\0"
+	"struct _IO_FILE **\0"
+	"char[8]\0"
+	"void (struct jpeg_decompress_struct *, struct _IO_FILE *)\0"
+	"void (struct jpeg_compress_struct *, struct jvirt_barray_control **)\0"
+	"void (struct jpeg_compress_struct *, const unsigned char *, unsigned int)\0"
+	"void (struct jpeg_compress_struct *, int, unsigned int)\0"
+	"void (struct jpeg_compress_struct *, int, const unsigned char *, unsigned int)\0"
+	"unsigned int (struct jpeg_compress_struct *, unsigned char ***, unsigned int)\0"
+	"unsigned int (struct jpeg_compress_struct *, unsigned char **, unsigned int)\0"
+	"alloc_small\0"
+	"alloc_large\0"
+	"alloc_sarray\0"
+	"alloc_barray\0"
+	"request_virt_sarray\0"
+	"request_virt_barray\0"
+	"realize_virt_arrays\0"
+	"access_virt_sarray\0"
+	"access_virt_barray\0"
+	"free_pool\0"
+	"self_destruct\0"
+	"max_memory_to_use\0"
+	"max_alloc_chunk\0"
+	"progress_monitor\0"
+	"pass_counter\0"
+	"pass_limit\0"
+	"completed_passes\0"
+	"total_passes\0"
+	"err\0"
+	"mem\0"
+	"progress\0"
+	"client_data\0"
+	"is_decompressor\0"
+	"global_state\0"
+	"i\0"
+	"s\0"
+	"error_exit\0"
+	"emit_message\0"
+	"output_message\0"
+	"format_message\0"
+	"reset_error_mgr\0"
+	"msg_code\0"
+	"msg_parm\0"
+	"trace_level\0"
+	"num_warnings\0"
+	"jpeg_message_table\0"
+	"last_jpeg_message\0"
+	"addon_message_table\0"
+	"first_addon_message\0"
+	"last_addon_message\0"
+	"next_input_byte\0"
+	"bytes_in_buffer\0"
+	"init_source\0"
+	"fill_input_buffer\0"
+	"skip_input_data\0"
+	"resync_to_restart\0"
+	"term_source\0"
+	"quantval\0"
+	"sent_table\0"
+	"bits\0"
+	"huffval\0"
+	"component_id\0"
+	"component_index\0"
+	"h_samp_factor\0"
+	"v_samp_factor\0"
+	"quant_tbl_no\0"
+	"dc_tbl_no\0"
+	"ac_tbl_no\0"
+	"width_in_blocks\0"
+	"height_in_blocks\0"
+	"DCT_h_scaled_size\0"
+	"DCT_v_scaled_size\0"
+	"downsampled_width\0"
+	"downsampled_height\0"
+	"component_needed\0"
+	"MCU_width\0"
+	"MCU_height\0"
+	"MCU_blocks\0"
+	"MCU_sample_width\0"
+	"last_col_width\0"
+	"last_row_height\0"
+	"quant_table\0"
+	"dct_table\0"
+	"next\0"
+	"marker\0"
+	"original_length\0"
+	"data_length\0"
+	"data\0"
+	"src\0"
+	"image_width\0"
+	"image_height\0"
+	"num_components\0"
+	"jpeg_color_space\0"
+	"out_color_space\0"
+	"scale_num\0"
+	"scale_denom\0"
+	"output_gamma\0"
+	"buffered_image\0"
+	"raw_data_out\0"
+	"dct_method\0"
+	"do_fancy_upsampling\0"
+	"do_block_smoothing\0"
+	"quantize_colors\0"
+	"dither_mode\0"
+	"two_pass_quantize\0"
+	"desired_number_of_colors\0"
+	"enable_1pass_quant\0"
+	"enable_external_quant\0"
+	"enable_2pass_quant\0"
+	"output_width\0"
+	"output_height\0"
+	"out_color_components\0"
+	"output_components\0"
+	"rec_outbuf_height\0"
+	"actual_number_of_colors\0"
+	"colormap\0"
+	"output_scanline\0"
+	"input_scan_number\0"
+	"input_iMCU_row\0"
+	"output_scan_number\0"
+	"output_iMCU_row\0"
+	"coef_bits\0"
+	"quant_tbl_ptrs\0"
+	"dc_huff_tbl_ptrs\0"
+	"ac_huff_tbl_ptrs\0"
+	"data_precision\0"
+	"comp_info\0"
+	"is_baseline\0"
+	"progressive_mode\0"
+	"arith_code\0"
+	"arith_dc_L\0"
+	"arith_dc_U\0"
+	"arith_ac_K\0"
+	"restart_interval\0"
+	"saw_JFIF_marker\0"
+	"JFIF_major_version\0"
+	"JFIF_minor_version\0"
+	"density_unit\0"
+	"X_density\0"
+	"Y_density\0"
+	"saw_Adobe_marker\0"
+	"Adobe_transform\0"
+	"CCIR601_sampling\0"
+	"marker_list\0"
+	"max_h_samp_factor\0"
+	"max_v_samp_factor\0"
+	"min_DCT_h_scaled_size\0"
+	"min_DCT_v_scaled_size\0"
+	"total_iMCU_rows\0"
+	"sample_range_limit\0"
+	"comps_in_scan\0"
+	"cur_comp_info\0"
+	"MCUs_per_row\0"
+	"MCU_rows_in_scan\0"
+	"blocks_in_MCU\0"
+	"MCU_membership\0"
+	"Ss\0"
+	"Se\0"
+	"Ah\0"
+	"Al\0"
+	"block_size\0"
+	"natural_order\0"
+	"lim_Se\0"
+	"unread_marker\0"
+	"master\0"
+	"main\0"
+	"coef\0"
+	"post\0"
+	"inputctl\0"
+	"entropy\0"
+	"idct\0"
+	"upsample\0"
+	"cconvert\0"
+	"cquantize\0"
+	"next_output_byte\0"
+	"free_in_buffer\0"
+	"init_destination\0"
+	"empty_output_buffer\0"
+	"term_destination\0"
+	"dest\0"
+	"input_components\0"
+	"in_color_space\0"
+	"input_gamma\0"
+	"jpeg_width\0"
+	"jpeg_height\0"
+	"q_scale_factor\0"
+	"num_scans\0"
+	"scan_info\0"
+	"raw_data_in\0"
+	"optimize_coding\0"
+	"do_fancy_downsampling\0"
+	"smoothing_factor\0"
+	"restart_in_rows\0"
+	"write_JFIF_header\0"
+	"write_Adobe_marker\0"
+	"next_scanline\0"
+	"prep\0"
+	"downsample\0"
+	"fdct\0"
+	"script_space\0"
+	"script_space_size\0"
+	"_flags\0"
+	"_IO_read_ptr\0"
+	"_IO_read_end\0"
+	"_IO_read_base\0"
+	"_IO_write_base\0"
+	"_IO_write_ptr\0"
+	"_IO_write_end\0"
+	"_IO_buf_base\0"
+	"_IO_buf_end\0"
+	"_IO_save_base\0"
+	"_IO_backup_base\0"
+	"_IO_save_end\0"
+	"_markers\0"
+	"_chain\0"
+	"_fileno\0"
+	"_flags2\0"
+	"_short_backupbuf\0"
+	"_old_offset\0"
+	"_cur_column\0"
+	"_vtable_offset\0"
+	"_shortbuf\0"
+	"_lock\0"
+	"_offset\0"
+	"_codecvt\0"
+	"_wide_data\0"
+	"_freeres_list\0"
+	"_freeres_buf\0"
+	"_prevchain\0"
+	"_mode\0"
+	"_unused3\0"
+	"_total_written\0"
+	"_unused2\0"
+	"jpeg12_crop_scanline\0"
+	"jpeg12_read_raw_data\0"
+	"jpeg12_read_scanlines\0"
+	"jpeg12_skip_scanlines\0"
+	"jpeg12_write_raw_data\0"
+	"jpeg12_write_scanlines\0"
+	"jpeg16_read_scanlines\0"
+	"jpeg16_write_scanlines\0"
+	"jpeg_CreateCompress\0"
+	"jpeg_CreateDecompress\0"
+	"jpeg_abort\0"
+	"jpeg_abort_compress\0"
+	"jpeg_abort_decompress\0"
+	"jpeg_add_quant_table\0"
+	"jpeg_alloc_huff_table\0"
+	"jpeg_alloc_quant_table\0"
+	"jpeg_calc_jpeg_dimensions\0"
+	"jpeg_calc_output_dimensions\0"
+	"jpeg_consume_input\0"
+	"jpeg_copy_critical_parameters\0"
+	"jpeg_core_output_dimensions\0"
+	"jpeg_crop_scanline\0"
+	"jpeg_default_colorspace\0"
+	"jpeg_default_qtables\0"
+	"jpeg_destroy\0"
+	"jpeg_destroy_compress\0"
+	"jpeg_destroy_decompress\0"
+	"jpeg_enable_lossless\0"
+	"jpeg_finish_compress\0"
+	"jpeg_finish_decompress\0"
+	"jpeg_finish_output\0"
+	"jpeg_has_multiple_scans\0"
+	"jpeg_input_complete\0"
+	"jpeg_mem_dest\0"
+	"jpeg_mem_src\0"
+	"jpeg_new_colormap\0"
+	"jpeg_quality_scaling\0"
+	"jpeg_read_coefficients\0"
+	"jpeg_read_header\0"
+	"jpeg_read_icc_profile\0"
+	"jpeg_read_raw_data\0"
+	"jpeg_read_scanlines\0"
+	"jpeg_resync_to_restart\0"
+	"jpeg_save_markers\0"
+	"jpeg_set_colorspace\0"
+	"jpeg_set_defaults\0"
+	"jpeg_set_linear_quality\0"
+	"jpeg_set_marker_processor\0"
+	"jpeg_set_quality\0"
+	"jpeg_simple_progression\0"
+	"jpeg_skip_scanlines\0"
+	"jpeg_start_compress\0"
+	"jpeg_start_decompress\0"
+	"jpeg_start_output\0"
+	"jpeg_std_error\0"
+	"jpeg_stdio_dest\0"
+	"jpeg_stdio_src\0"
+	"jpeg_suppress_tables\0"
+	"jpeg_write_coefficients\0"
+	"jpeg_write_icc_profile\0"
+	"jpeg_write_m_byte\0"
+	"jpeg_write_m_header\0"
+	"jpeg_write_marker\0"
+	"jpeg_write_raw_data\0"
+	"jpeg_write_scanlines\0"
+	"jpeg_write_tables\0";
 
 const struct emu_hl_library emu_hl_lib_jpeg = {
 	"jpeg", "libjpeg.so.8",
@@ -612,4 +1105,5 @@ const struct emu_hl_library emu_hl_lib_jpeg = {
 	fields, params, anns,
 	funcs, sizeof(funcs) / sizeof(funcs[0]),
 	named, 0,
+	strtab,
 };

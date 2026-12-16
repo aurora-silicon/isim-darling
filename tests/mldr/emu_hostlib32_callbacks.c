@@ -8,6 +8,7 @@
 // the stack arguments and the result registers of the host's calling convention reach the guest and come back.
 
 #include <errno.h>
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -38,26 +39,59 @@ uint32_t emu_invoke_guest_callback32(uint32_t guest_fn, const uint32_t* args, si
 enum { T_VOID, T_INT, T_LL, T_DOUBLE, T_FLOAT, T_SHORT, T_INT_PTR, T_CB_MIXED, T_CB_MANY, T_CB_DOUBLE, T_CB_FLOAT,
 	T_CB_LL, T_CB_PTR, T_COUNT };
 
+// The names of the table's rows, one array each: a member's offset is the name's offset in strtab
+static const struct names {
+	char t_void[sizeof("void")];
+	char t_int[sizeof("int")];
+	char t_ll[sizeof("long long")];
+	char t_double[sizeof("double")];
+	char t_float[sizeof("float")];
+	char t_short[sizeof("short")];
+	char t_int_ptr[sizeof("int *")];
+	char cb_mixed[sizeof("cb_mixed")];
+	char cb_many[sizeof("cb_many")];
+	char cb_double[sizeof("cb_double")];
+	char cb_float[sizeof("cb_float")];
+	char cb_ll[sizeof("cb_ll")];
+	char cb_ptr[sizeof("cb_ptr")];
+} g_names = {
+	.t_void = "void",
+	.t_int = "int",
+	.t_ll = "long long",
+	.t_double = "double",
+	.t_float = "float",
+	.t_short = "short",
+	.t_int_ptr = "int *",
+	.cb_mixed = "cb_mixed",
+	.cb_many = "cb_many",
+	.cb_double = "cb_double",
+	.cb_float = "cb_float",
+	.cb_ll = "cb_ll",
+	.cb_ptr = "cb_ptr",
+};
+#define NAME(member) offsetof(struct names, member)
+
 #define SZ(i386, host, ppc) { i386, host, ppc }
 #define SCALAR(k, sz, nm) { .kind = (k), .flags = EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, .size = SZ(sz, sz, sz), \
-	.align = SZ(sz, sz, sz), .name = (nm) }
+	.align = SZ(sz, sz, sz), .name_off = NAME(nm) }
 #define FUNC(res, first_param, n, nm) { .kind = EMU_HL_FUNCTION, .ref = (res), .first = (first_param), .count = (n), \
-	.name = (nm) }
+	.name_off = NAME(nm) }
 
 static const struct emu_hl_type g_types[T_COUNT] = {
-	[T_VOID] = { .kind = EMU_HL_VOID, .name = "void" },
-	[T_INT] = SCALAR(EMU_HL_SINT, 4, "int"),
-	[T_LL] = SCALAR(EMU_HL_SINT, 8, "long long"),
-	[T_DOUBLE] = SCALAR(EMU_HL_FLOAT, 8, "double"),
-	[T_FLOAT] = SCALAR(EMU_HL_FLOAT, 4, "float"),
-	[T_SHORT] = SCALAR(EMU_HL_SINT, 2, "short"),
-	[T_INT_PTR] = { .kind = EMU_HL_POINTER, .ref = T_INT, .size = SZ(4, 8, 4), .align = SZ(4, 8, 4), .name = "int *" },
-	[T_CB_MIXED] = FUNC(T_INT, 0, 6, "cb_mixed"),
-	[T_CB_MANY] = FUNC(T_INT, 6, 20, "cb_many"),
-	[T_CB_DOUBLE] = FUNC(T_DOUBLE, 26, 2, "cb_double"),
-	[T_CB_FLOAT] = FUNC(T_FLOAT, 28, 1, "cb_float"),
-	[T_CB_LL] = FUNC(T_LL, 29, 1, "cb_ll"),
-	[T_CB_PTR] = FUNC(T_INT, 30, 1, "cb_ptr"),
+	[T_VOID] = { .kind = EMU_HL_VOID, .name_off = NAME(t_void) },
+	[T_INT] = SCALAR(EMU_HL_SINT, 4, t_int),
+	[T_LL] = SCALAR(EMU_HL_SINT, 8, t_ll),
+	[T_DOUBLE] = SCALAR(EMU_HL_FLOAT, 8, t_double),
+	[T_FLOAT] = SCALAR(EMU_HL_FLOAT, 4, t_float),
+	[T_SHORT] = SCALAR(EMU_HL_SINT, 2, t_short),
+	[T_INT_PTR] = { .kind = EMU_HL_POINTER, .ref = T_INT, .size = SZ(4, 8, 4), .align = SZ(4, 8, 4),
+		.name_off = NAME(t_int_ptr) },
+	[T_CB_MIXED] = FUNC(T_INT, 0, 6, cb_mixed),
+	[T_CB_MANY] = FUNC(T_INT, 6, 20, cb_many),
+	[T_CB_DOUBLE] = FUNC(T_DOUBLE, 26, 2, cb_double),
+	[T_CB_FLOAT] = FUNC(T_FLOAT, 28, 1, cb_float),
+	[T_CB_LL] = FUNC(T_LL, 29, 1, cb_ll),
+	[T_CB_PTR] = FUNC(T_INT, 30, 1, cb_ptr),
 };
 
 #define MIXED_PARAMS T_INT, T_INT_PTR, T_DOUBLE, T_LL, T_FLOAT, T_SHORT
@@ -73,6 +107,7 @@ static const uint16_t g_params[] = {
 
 static const struct emu_hl_library g_lib = {
 	.name = "callbacks_test", .soname = "libtest.so", .types = g_types, .ntypes = T_COUNT, .params = g_params,
+	.strtab = (const char*)&g_names,
 };
 
 enum { FN_MIXED = 0x1000, FN_MANY = 0x1010, FN_DOUBLE = 0x1020, FN_FLOAT = 0x1030, FN_LL = 0x1040, FN_PTR = 0x1050,

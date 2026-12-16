@@ -4,54 +4,54 @@
 #include "../../emu_hostlib.h"
 
 static const struct emu_hl_type types[] = {
-	/* 0 */ { EMU_HL_FUNCTION, 0, 1, 0, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (unsigned int)" },
-	/* 1 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "unsigned int" },
-	/* 2 */ { EMU_HL_FUNCTION, 0, 1, 1, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (void *, void *, int)" },
-	/* 3 */ { EMU_HL_POINTER, 0, 4, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void *" },
-	/* 4 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "void" },
-	/* 5 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "int" },
-	/* 6 */ { EMU_HL_FUNCTION, 0, 1, 4, 5, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (void *, const int *, void **, int, int *)" },
-	/* 7 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 8, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const int *" },
-	/* 8 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "const int" },
-	/* 9 */ { EMU_HL_POINTER, 0, 3, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void **" },
-	/* 10 */ { EMU_HL_POINTER, 0, 5, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "int *" },
-	/* 11 */ { EMU_HL_FUNCTION, 0, 5, 9, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (void *, void *, int, unsigned long)" },
-	/* 12 */ { EMU_HL_UINT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, "unsigned long" },
-	/* 13 */ { EMU_HL_FUNCTION, 0, 1, 13, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (void *, void *, unsigned long)" },
-	/* 14 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned long" },
-	/* 15 */ { EMU_HL_FUNCTION, 0, 3, 16, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void *(void *, void *, void *, const int *)" },
-	/* 16 */ { EMU_HL_FUNCTION, 0, 3, 20, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void *(void *, void *, unsigned int, void *, const long *)" },
-	/* 17 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 18, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const long *" },
-	/* 18 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const long" },
-	/* 19 */ { EMU_HL_FUNCTION, 0, 3, 25, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void *(void *, unsigned int, void *, void *, const int *)" },
-	/* 20 */ { EMU_HL_FUNCTION, 0, 3, 30, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void *(void *, void *, const int *)" },
-	/* 21 */ { EMU_HL_FUNCTION, 0, 3, 33, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void *(void *, void *, unsigned long, const int *)" },
-	/* 22 */ { EMU_HL_FUNCTION, 0, 3, 37, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void *(void *, void *, void *, const long *)" },
-	/* 23 */ { EMU_HL_FUNCTION, 0, 3, 41, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void *(void *, unsigned int, const long *)" },
-	/* 24 */ { EMU_HL_FUNCTION, 0, 1, 44, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (void *, void *)" },
-	/* 25 */ { EMU_HL_FUNCTION, 0, 1, 46, 4, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (void *, void *, int, int *)" },
-	/* 26 */ { EMU_HL_FUNCTION, 0, 1, 50, 4, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (void *, void **, int, int *)" },
-	/* 27 */ { EMU_HL_FUNCTION, 0, 3, 54, 0, { 0, 0, 0 }, { 0, 0, 0 }, "void *(void)" },
-	/* 28 */ { EMU_HL_FUNCTION, 0, 3, 54, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void *(int)" },
-	/* 29 */ { EMU_HL_FUNCTION, 0, 3, 55, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void *(void *)" },
-	/* 30 */ { EMU_HL_FUNCTION, 0, 5, 56, 0, { 0, 0, 0 }, { 0, 0, 0 }, "int (void)" },
-	/* 31 */ { EMU_HL_FUNCTION, 0, 3, 56, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void *(unsigned int, void *, const long *)" },
-	/* 32 */ { EMU_HL_FUNCTION, 0, 33, 59, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (*(const char *))(void)" },
-	/* 33 */ { EMU_HL_POINTER, 0, 34, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(void)" },
-	/* 34 */ { EMU_HL_FUNCTION, 0, 4, 59, 0, { 0, 0, 0 }, { 0, 0, 0 }, "void (void)" },
-	/* 35 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 36, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const char *" },
-	/* 36 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "const char" },
-	/* 37 */ { EMU_HL_FUNCTION, 0, 1, 60, 4, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (void *, void *, int, long *)" },
-	/* 38 */ { EMU_HL_POINTER, 0, 39, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "long *" },
-	/* 39 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "long" },
-	/* 40 */ { EMU_HL_FUNCTION, 0, 1, 64, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (void *, int *, int *)" },
-	/* 41 */ { EMU_HL_FUNCTION, 0, 1, 67, 4, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (void *, void *, void *, void *)" },
-	/* 42 */ { EMU_HL_FUNCTION, 0, 1, 71, 0, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (void)" },
-	/* 43 */ { EMU_HL_FUNCTION, 0, 35, 71, 2, { 0, 0, 0 }, { 0, 0, 0 }, "const char *(void *, int)" },
-	/* 44 */ { EMU_HL_FUNCTION, 0, 1, 73, 4, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (void *, void *, int, int)" },
-	/* 45 */ { EMU_HL_FUNCTION, 0, 1, 77, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (void *, int)" },
-	/* 46 */ { EMU_HL_FUNCTION, 0, 1, 79, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (void *)" },
-	/* 47 */ { EMU_HL_FUNCTION, 0, 1, 80, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (int)" },
+	/* 0 */ { EMU_HL_FUNCTION, 0, 1, 0, 1, { 0, 0, 0 }, { 0, 0, 0 }, 0 }, // "unsigned int (unsigned int)"
+	/* 1 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 28 }, // "unsigned int"
+	/* 2 */ { EMU_HL_FUNCTION, 0, 1, 1, 3, { 0, 0, 0 }, { 0, 0, 0 }, 41 }, // "unsigned int (void *, void *, int)"
+	/* 3 */ { EMU_HL_POINTER, 0, 4, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 76 }, // "void *"
+	/* 4 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 83 }, // "void"
+	/* 5 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 88 }, // "int"
+	/* 6 */ { EMU_HL_FUNCTION, 0, 1, 4, 5, { 0, 0, 0 }, { 0, 0, 0 }, 92 }, // "unsigned int (void *, const int *, void **, int, int *)"
+	/* 7 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 8, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 148 }, // "const int *"
+	/* 8 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 160 }, // "const int"
+	/* 9 */ { EMU_HL_POINTER, 0, 3, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 170 }, // "void **"
+	/* 10 */ { EMU_HL_POINTER, 0, 5, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 178 }, // "int *"
+	/* 11 */ { EMU_HL_FUNCTION, 0, 5, 9, 4, { 0, 0, 0 }, { 0, 0, 0 }, 184 }, // "int (void *, void *, int, unsigned long)"
+	/* 12 */ { EMU_HL_UINT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, 225 }, // "unsigned long"
+	/* 13 */ { EMU_HL_FUNCTION, 0, 1, 13, 3, { 0, 0, 0 }, { 0, 0, 0 }, 239 }, // "unsigned int (void *, void *, unsigned long)"
+	/* 14 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 225 }, // "unsigned long"
+	/* 15 */ { EMU_HL_FUNCTION, 0, 3, 16, 4, { 0, 0, 0 }, { 0, 0, 0 }, 284 }, // "void *(void *, void *, void *, const int *)"
+	/* 16 */ { EMU_HL_FUNCTION, 0, 3, 20, 5, { 0, 0, 0 }, { 0, 0, 0 }, 328 }, // "void *(void *, void *, unsigned int, void *, const long *)"
+	/* 17 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 18, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 387 }, // "const long *"
+	/* 18 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 400 }, // "const long"
+	/* 19 */ { EMU_HL_FUNCTION, 0, 3, 25, 5, { 0, 0, 0 }, { 0, 0, 0 }, 411 }, // "void *(void *, unsigned int, void *, void *, const int *)"
+	/* 20 */ { EMU_HL_FUNCTION, 0, 3, 30, 3, { 0, 0, 0 }, { 0, 0, 0 }, 469 }, // "void *(void *, void *, const int *)"
+	/* 21 */ { EMU_HL_FUNCTION, 0, 3, 33, 4, { 0, 0, 0 }, { 0, 0, 0 }, 505 }, // "void *(void *, void *, unsigned long, const int *)"
+	/* 22 */ { EMU_HL_FUNCTION, 0, 3, 37, 4, { 0, 0, 0 }, { 0, 0, 0 }, 556 }, // "void *(void *, void *, void *, const long *)"
+	/* 23 */ { EMU_HL_FUNCTION, 0, 3, 41, 3, { 0, 0, 0 }, { 0, 0, 0 }, 601 }, // "void *(void *, unsigned int, const long *)"
+	/* 24 */ { EMU_HL_FUNCTION, 0, 1, 44, 2, { 0, 0, 0 }, { 0, 0, 0 }, 644 }, // "unsigned int (void *, void *)"
+	/* 25 */ { EMU_HL_FUNCTION, 0, 1, 46, 4, { 0, 0, 0 }, { 0, 0, 0 }, 674 }, // "unsigned int (void *, void *, int, int *)"
+	/* 26 */ { EMU_HL_FUNCTION, 0, 1, 50, 4, { 0, 0, 0 }, { 0, 0, 0 }, 716 }, // "unsigned int (void *, void **, int, int *)"
+	/* 27 */ { EMU_HL_FUNCTION, 0, 3, 54, 0, { 0, 0, 0 }, { 0, 0, 0 }, 759 }, // "void *(void)"
+	/* 28 */ { EMU_HL_FUNCTION, 0, 3, 54, 1, { 0, 0, 0 }, { 0, 0, 0 }, 772 }, // "void *(int)"
+	/* 29 */ { EMU_HL_FUNCTION, 0, 3, 55, 1, { 0, 0, 0 }, { 0, 0, 0 }, 784 }, // "void *(void *)"
+	/* 30 */ { EMU_HL_FUNCTION, 0, 5, 56, 0, { 0, 0, 0 }, { 0, 0, 0 }, 799 }, // "int (void)"
+	/* 31 */ { EMU_HL_FUNCTION, 0, 3, 56, 3, { 0, 0, 0 }, { 0, 0, 0 }, 810 }, // "void *(unsigned int, void *, const long *)"
+	/* 32 */ { EMU_HL_FUNCTION, 0, 33, 59, 1, { 0, 0, 0 }, { 0, 0, 0 }, 853 }, // "void (*(const char *))(void)"
+	/* 33 */ { EMU_HL_POINTER, 0, 34, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 882 }, // "void (*)(void)"
+	/* 34 */ { EMU_HL_FUNCTION, 0, 4, 59, 0, { 0, 0, 0 }, { 0, 0, 0 }, 897 }, // "void (void)"
+	/* 35 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 36, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 909 }, // "const char *"
+	/* 36 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 922 }, // "const char"
+	/* 37 */ { EMU_HL_FUNCTION, 0, 1, 60, 4, { 0, 0, 0 }, { 0, 0, 0 }, 933 }, // "unsigned int (void *, void *, int, long *)"
+	/* 38 */ { EMU_HL_POINTER, 0, 39, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 976 }, // "long *"
+	/* 39 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 983 }, // "long"
+	/* 40 */ { EMU_HL_FUNCTION, 0, 1, 64, 3, { 0, 0, 0 }, { 0, 0, 0 }, 988 }, // "unsigned int (void *, int *, int *)"
+	/* 41 */ { EMU_HL_FUNCTION, 0, 1, 67, 4, { 0, 0, 0 }, { 0, 0, 0 }, 1024 }, // "unsigned int (void *, void *, void *, void *)"
+	/* 42 */ { EMU_HL_FUNCTION, 0, 1, 71, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1070 }, // "unsigned int (void)"
+	/* 43 */ { EMU_HL_FUNCTION, 0, 35, 71, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1090 }, // "const char *(void *, int)"
+	/* 44 */ { EMU_HL_FUNCTION, 0, 1, 73, 4, { 0, 0, 0 }, { 0, 0, 0 }, 1116 }, // "unsigned int (void *, void *, int, int)"
+	/* 45 */ { EMU_HL_FUNCTION, 0, 1, 77, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1156 }, // "unsigned int (void *, int)"
+	/* 46 */ { EMU_HL_FUNCTION, 0, 1, 79, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1183 }, // "unsigned int (void *)"
+	/* 47 */ { EMU_HL_FUNCTION, 0, 1, 80, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1205 }, // "unsigned int (int)"
 };
 
 static const struct emu_hl_field fields[] = {
@@ -92,51 +92,144 @@ static const struct emu_hl_named named[] = {
 };
 
 static const struct emu_hl_func funcs[] = {
-	{ "eglBindAPI", 0, 0, 0 },
-	{ "eglBindTexImage", 2, 0, 0 },
-	{ "eglChooseConfig", 6, 0, 4 },
-	{ "eglClientWaitSync", 11, 4, 0 },
-	{ "eglCopyBuffers", 13, 4, 0 },
-	{ "eglCreateContext", 15, 4, 1 },
-	{ "eglCreateImage", 16, 5, 1 },
-	{ "eglCreatePbufferFromClientBuffer", 19, 6, 1 },
-	{ "eglCreatePbufferSurface", 20, 7, 1 },
-	{ "eglCreatePixmapSurface", 21, 8, 1 },
-	{ "eglCreatePlatformPixmapSurface", 22, 9, 1 },
-	{ "eglCreatePlatformWindowSurface", 22, 10, 1 },
-	{ "eglCreateSync", 23, 11, 1 },
-	{ "eglCreateWindowSurface", 21, 12, 1 },
-	{ "eglDestroyContext", 24, 13, 0 },
-	{ "eglDestroyImage", 24, 13, 0 },
-	{ "eglDestroySurface", 24, 13, 0 },
-	{ "eglDestroySync", 24, 13, 0 },
-	{ "eglGetConfigAttrib", 25, 13, 0 },
-	{ "eglGetConfigs", 26, 13, 3 },
-	{ "eglGetCurrentContext", 27, 16, 0 },
-	{ "eglGetCurrentDisplay", 27, 16, 0 },
-	{ "eglGetCurrentSurface", 28, 16, 0 },
-	{ "eglGetDisplay", 29, 16, 0 },
-	{ "eglGetError", 30, 16, 0 },
-	{ "eglGetPlatformDisplay", 31, 16, 1 },
-	{ "eglGetProcAddress", 32, 17, 0 },
-	{ "eglGetSyncAttrib", 37, 17, 0 },
-	{ "eglInitialize", 40, 17, 0 },
-	{ "eglMakeCurrent", 41, 17, 0 },
-	{ "eglQueryAPI", 42, 17, 0 },
-	{ "eglQueryContext", 25, 17, 0 },
-	{ "eglQueryString", 43, 17, 0 },
-	{ "eglQuerySurface", 25, 17, 0 },
-	{ "eglReleaseTexImage", 2, 17, 0 },
-	{ "eglReleaseThread", 42, 17, 0 },
-	{ "eglSurfaceAttrib", 44, 17, 0 },
-	{ "eglSwapBuffers", 24, 17, 0 },
-	{ "eglSwapInterval", 45, 17, 0 },
-	{ "eglTerminate", 46, 17, 0 },
-	{ "eglWaitClient", 42, 17, 0 },
-	{ "eglWaitGL", 42, 17, 0 },
-	{ "eglWaitNative", 47, 17, 0 },
-	{ "eglWaitSync", 2, 17, 0 },
+	{ 1224, 0, 0, 0 }, // "eglBindAPI"
+	{ 1235, 2, 0, 0 }, // "eglBindTexImage"
+	{ 1251, 6, 0, 4 }, // "eglChooseConfig"
+	{ 1267, 11, 4, 0 }, // "eglClientWaitSync"
+	{ 1285, 13, 4, 0 }, // "eglCopyBuffers"
+	{ 1300, 15, 4, 1 }, // "eglCreateContext"
+	{ 1317, 16, 5, 1 }, // "eglCreateImage"
+	{ 1332, 19, 6, 1 }, // "eglCreatePbufferFromClientBuffer"
+	{ 1365, 20, 7, 1 }, // "eglCreatePbufferSurface"
+	{ 1389, 21, 8, 1 }, // "eglCreatePixmapSurface"
+	{ 1412, 22, 9, 1 }, // "eglCreatePlatformPixmapSurface"
+	{ 1443, 22, 10, 1 }, // "eglCreatePlatformWindowSurface"
+	{ 1474, 23, 11, 1 }, // "eglCreateSync"
+	{ 1488, 21, 12, 1 }, // "eglCreateWindowSurface"
+	{ 1511, 24, 13, 0 }, // "eglDestroyContext"
+	{ 1529, 24, 13, 0 }, // "eglDestroyImage"
+	{ 1545, 24, 13, 0 }, // "eglDestroySurface"
+	{ 1563, 24, 13, 0 }, // "eglDestroySync"
+	{ 1578, 25, 13, 0 }, // "eglGetConfigAttrib"
+	{ 1597, 26, 13, 3 }, // "eglGetConfigs"
+	{ 1611, 27, 16, 0 }, // "eglGetCurrentContext"
+	{ 1632, 27, 16, 0 }, // "eglGetCurrentDisplay"
+	{ 1653, 28, 16, 0 }, // "eglGetCurrentSurface"
+	{ 1674, 29, 16, 0 }, // "eglGetDisplay"
+	{ 1688, 30, 16, 0 }, // "eglGetError"
+	{ 1700, 31, 16, 1 }, // "eglGetPlatformDisplay"
+	{ 1722, 32, 17, 0 }, // "eglGetProcAddress"
+	{ 1740, 37, 17, 0 }, // "eglGetSyncAttrib"
+	{ 1757, 40, 17, 0 }, // "eglInitialize"
+	{ 1771, 41, 17, 0 }, // "eglMakeCurrent"
+	{ 1786, 42, 17, 0 }, // "eglQueryAPI"
+	{ 1798, 25, 17, 0 }, // "eglQueryContext"
+	{ 1814, 43, 17, 0 }, // "eglQueryString"
+	{ 1829, 25, 17, 0 }, // "eglQuerySurface"
+	{ 1845, 2, 17, 0 }, // "eglReleaseTexImage"
+	{ 1864, 42, 17, 0 }, // "eglReleaseThread"
+	{ 1881, 44, 17, 0 }, // "eglSurfaceAttrib"
+	{ 1898, 24, 17, 0 }, // "eglSwapBuffers"
+	{ 1913, 45, 17, 0 }, // "eglSwapInterval"
+	{ 1929, 46, 17, 0 }, // "eglTerminate"
+	{ 1942, 42, 17, 0 }, // "eglWaitClient"
+	{ 1956, 42, 17, 0 }, // "eglWaitGL"
+	{ 1966, 47, 17, 0 }, // "eglWaitNative"
+	{ 1980, 2, 17, 0 }, // "eglWaitSync"
 };
+
+static const char strtab[] =
+	"unsigned int (unsigned int)\0"
+	"unsigned int\0"
+	"unsigned int (void *, void *, int)\0"
+	"void *\0"
+	"void\0"
+	"int\0"
+	"unsigned int (void *, const int *, void **, int, int *)\0"
+	"const int *\0"
+	"const int\0"
+	"void **\0"
+	"int *\0"
+	"int (void *, void *, int, unsigned long)\0"
+	"unsigned long\0"
+	"unsigned int (void *, void *, unsigned long)\0"
+	"void *(void *, void *, void *, const int *)\0"
+	"void *(void *, void *, unsigned int, void *, const long *)\0"
+	"const long *\0"
+	"const long\0"
+	"void *(void *, unsigned int, void *, void *, const int *)\0"
+	"void *(void *, void *, const int *)\0"
+	"void *(void *, void *, unsigned long, const int *)\0"
+	"void *(void *, void *, void *, const long *)\0"
+	"void *(void *, unsigned int, const long *)\0"
+	"unsigned int (void *, void *)\0"
+	"unsigned int (void *, void *, int, int *)\0"
+	"unsigned int (void *, void **, int, int *)\0"
+	"void *(void)\0"
+	"void *(int)\0"
+	"void *(void *)\0"
+	"int (void)\0"
+	"void *(unsigned int, void *, const long *)\0"
+	"void (*(const char *))(void)\0"
+	"void (*)(void)\0"
+	"void (void)\0"
+	"const char *\0"
+	"const char\0"
+	"unsigned int (void *, void *, int, long *)\0"
+	"long *\0"
+	"long\0"
+	"unsigned int (void *, int *, int *)\0"
+	"unsigned int (void *, void *, void *, void *)\0"
+	"unsigned int (void)\0"
+	"const char *(void *, int)\0"
+	"unsigned int (void *, void *, int, int)\0"
+	"unsigned int (void *, int)\0"
+	"unsigned int (void *)\0"
+	"unsigned int (int)\0"
+	"eglBindAPI\0"
+	"eglBindTexImage\0"
+	"eglChooseConfig\0"
+	"eglClientWaitSync\0"
+	"eglCopyBuffers\0"
+	"eglCreateContext\0"
+	"eglCreateImage\0"
+	"eglCreatePbufferFromClientBuffer\0"
+	"eglCreatePbufferSurface\0"
+	"eglCreatePixmapSurface\0"
+	"eglCreatePlatformPixmapSurface\0"
+	"eglCreatePlatformWindowSurface\0"
+	"eglCreateSync\0"
+	"eglCreateWindowSurface\0"
+	"eglDestroyContext\0"
+	"eglDestroyImage\0"
+	"eglDestroySurface\0"
+	"eglDestroySync\0"
+	"eglGetConfigAttrib\0"
+	"eglGetConfigs\0"
+	"eglGetCurrentContext\0"
+	"eglGetCurrentDisplay\0"
+	"eglGetCurrentSurface\0"
+	"eglGetDisplay\0"
+	"eglGetError\0"
+	"eglGetPlatformDisplay\0"
+	"eglGetProcAddress\0"
+	"eglGetSyncAttrib\0"
+	"eglInitialize\0"
+	"eglMakeCurrent\0"
+	"eglQueryAPI\0"
+	"eglQueryContext\0"
+	"eglQueryString\0"
+	"eglQuerySurface\0"
+	"eglReleaseTexImage\0"
+	"eglReleaseThread\0"
+	"eglSurfaceAttrib\0"
+	"eglSwapBuffers\0"
+	"eglSwapInterval\0"
+	"eglTerminate\0"
+	"eglWaitClient\0"
+	"eglWaitGL\0"
+	"eglWaitNative\0"
+	"eglWaitSync\0";
 
 const struct emu_hl_library emu_hl_lib_EGL = {
 	"EGL", "libEGL.so.1",
@@ -144,4 +237,5 @@ const struct emu_hl_library emu_hl_lib_EGL = {
 	fields, params, anns,
 	funcs, sizeof(funcs) / sizeof(funcs[0]),
 	named, 0,
+	strtab,
 };
