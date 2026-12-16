@@ -13,6 +13,7 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <sys/wait.h>
+#include <time.h>
 #include <unistd.h>
 #include "launcher-server.h"
 
@@ -434,6 +435,139 @@ static void test_exited_server(void)
 	CHECK(!launcherStatHasExited(""));
 }
 
+// A process of a synthetic /proc: its directory and its stat. Its name, "x) S 77 (y", has parentheses
+// and spaces: read up to the first ')', every process would be a child of 77.
+static void makeStatFixture(const char* procRoot, int pid, int parent, unsigned long long start)
+{
+	char dir[256], stat[256];
+
+	snprintf(dir, sizeof(dir), "%s/%d", procRoot, pid);
+	CHECK(mkdir(dir, 0755) == 0);
+	snprintf(stat, sizeof(stat), "%d (x) S 77 (y) S %d %d %d 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 %llu 1000 100\n",
+		pid, parent, pid, pid, start);
+	makeFixtureFile(dir, "stat", stat);
+}
+
+static void removeStatFixture(const char* procRoot, int pid)
+{
+	char path[256];
+
+	snprintf(path, sizeof(path), "%s/%d/stat", procRoot, pid);
+	unlink(path);
+	snprintf(path, sizeof(path), "%s/%d", procRoot, pid);
+	rmdir(path);
+}
+
+// launchd is darlingserver's first child. Kernels without CONFIG_PROC_CHILDREN have no
+// /proc/PID/task/PID/children; the parents in the stat files must name the same child.
+static void test_first_child_synthetic(void)
+{
+	char procRoot[] = "/tmp/darling-proc-children-XXXXXX";
+	char path[512];
+	pid_t child = -1;
+
+	CHECK(mkdtemp(procRoot) != NULL);
+	makeStatFixture(procRoot, 100, 1, 10);   // the server
+	makeStatFixture(procRoot, 205, 100, 700);
+	makeStatFixture(procRoot, 210, 100, 500); // the oldest child, tied with 230 on the clock tick
+	makeStatFixture(procRoot, 230, 100, 500);
+	makeStatFixture(procRoot, 300, 210, 100); // older, but a grandchild
+	makeStatFixture(procRoot, 400, 1, 50);
+	makeStatFixture(procRoot, 77, 1, 40);
+
+	// no children file anywhere: the stat files decide
+	CHECK(launcherFirstChild(procRoot, 100, &child) == 1 && child == 210);
+	CHECK(launcherFirstChild(procRoot, 210, &child) == 1 && child == 300);
+	CHECK(launcherFirstChild(procRoot, 300, &child) == 0 && child == 0);
+	CHECK(launcherFirstChild(procRoot, 77, &child) == 0); // named only inside the process names
+	CHECK(launcherFirstChild(procRoot, 999, &child) == 0);
+
+	// with the file, the kernel's order is taken as it is
+	snprintf(path, sizeof(path), "%s/100/task", procRoot);
+	CHECK(mkdir(path, 0755) == 0);
+	snprintf(path, sizeof(path), "%s/100/task/100", procRoot);
+	CHECK(mkdir(path, 0755) == 0);
+	makeFixtureFile(path, "children", "230 210 205 ");
+	CHECK(launcherFirstChild(procRoot, 100, &child) == 1 && child == 230);
+	// an empty file: no children, whatever the stat files say
+	snprintf(path, sizeof(path), "%s/100/task/100/children", procRoot);
+	unlink(path);
+	snprintf(path, sizeof(path), "%s/100/task/100", procRoot);
+	makeFixtureFile(path, "children", "");
+	CHECK(launcherFirstChild(procRoot, 100, &child) == 0);
+
+	CHECK(launcherFirstChild("/nonexistent-proc", 100, &child) == -1);
+
+	snprintf(path, sizeof(path), "%s/100/task/100/children", procRoot);
+	unlink(path);
+	snprintf(path, sizeof(path), "%s/100/task/100", procRoot);
+	rmdir(path);
+	snprintf(path, sizeof(path), "%s/100/task", procRoot);
+	rmdir(path);
+	removeStatFixture(procRoot, 100);
+	removeStatFixture(procRoot, 205);
+	removeStatFixture(procRoot, 210);
+	removeStatFixture(procRoot, 230);
+	removeStatFixture(procRoot, 300);
+	removeStatFixture(procRoot, 400);
+	removeStatFixture(procRoot, 77);
+	CHECK(rmdir(procRoot) == 0);
+}
+
+// Live processes seen through a /proc view without the children files: a directory per process that
+// holds only a link to its real stat. The answer must be the one the real /proc gives.
+static void test_first_child_hidden(void)
+{
+	char view[] = "/tmp/darling-proc-hidden-XXXXXX";
+	char dir[256], link[512], target[64];
+	pid_t self = getpid(), first, second, child = -1;
+	pid_t members[3];
+	struct timespec tick = { 0, 30 * 1000 * 1000 };
+
+	first = spawnChild(false, NULL);
+	nanosleep(&tick, NULL); // a later clock tick for the second start time
+	second = spawnChild(false, NULL);
+	CHECK(first > 0 && second > 0);
+	if (first <= 0 || second <= 0)
+		goto out;
+
+	snprintf(link, sizeof(link), "/proc/%d/task/%d/children", (int) self, (int) self);
+	if (access(link, R_OK) == 0)
+		CHECK(launcherFirstChild("/proc", self, &child) == 1 && child == first);
+	else
+		printf("note: this kernel has no %s (CONFIG_PROC_CHILDREN unset)\n", link);
+
+	CHECK(mkdtemp(view) != NULL);
+	members[0] = self;
+	members[1] = first;
+	members[2] = second;
+	for (int i = 0; i < 3; i++)
+	{
+		snprintf(dir, sizeof(dir), "%s/%d", view, (int) members[i]);
+		CHECK(mkdir(dir, 0755) == 0);
+		snprintf(link, sizeof(link), "%s/stat", dir);
+		snprintf(target, sizeof(target), "/proc/%d/stat", (int) members[i]);
+		CHECK(symlink(target, link) == 0);
+	}
+	child = -1;
+	CHECK(launcherFirstChild(view, self, &child) == 1 && child == first);
+	CHECK(launcherFirstChild(view, first, &child) == 0);
+	for (int i = 0; i < 3; i++)
+	{
+		snprintf(link, sizeof(link), "%s/%d/stat", view, (int) members[i]);
+		unlink(link);
+		snprintf(dir, sizeof(dir), "%s/%d", view, (int) members[i]);
+		rmdir(dir);
+	}
+	CHECK(rmdir(view) == 0);
+
+out:
+	if (first > 0)
+		reap(first);
+	if (second > 0)
+		reap(second);
+}
+
 int main(int argc, char** argv)
 {
 	if (argc == 4 && !strcmp(argv[2], "--hold"))
@@ -478,6 +612,8 @@ int main(int argc, char** argv)
 	test_orphaned_init_parsers();
 	test_orphaned_init_scan();
 	test_exited_server();
+	test_first_child_synthetic();
+	test_first_child_hidden();
 
 	if (g_failures)
 	{

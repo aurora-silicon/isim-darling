@@ -498,19 +498,13 @@ int main(int argc, char ** argv)
 		// TODO: when we have a working launchd,
 		// this is where we ask it to shut down nicely
 
-		char path_buf[128];
-		FILE* file;
+		// launchd is the server's first child. Kernels without CONFIG_PROC_CHILDREN have no
+		// /proc/PID/task/PID/children to name it; launcherFirstChild then reads the process list.
 		pid_t launchd_pid;
-		snprintf(path_buf, sizeof(path_buf), "/proc/%d/task/%d/children", pidInit, pidInit);
-		file = fopen(path_buf, "r");
-		if (!file || fscanf(file, "%d", &launchd_pid) != 1) {
-			fprintf(stderr, "Failed to shutdown Darling container\n");
-			if (file) {
-				fclose(file);
-			}
+		if (launcherFirstChild("/proc", pidInit, &launchd_pid) != 1) {
+			fprintf(stderr, "Failed to shutdown Darling container: darlingserver %d has no launchd\n", (int)pidInit);
 			return 1;
 		}
-		fclose(file);
 
 		// Handles on both processes, taken before the signals so that a pid
 		// reused in between cannot be mistaken for them.

@@ -126,6 +126,12 @@ bool launcherServerStatusRealUid(const char* status, size_t length, uid_t* uid);
 // its parent reaps it, or dead. False if the contents cannot be parsed.
 bool launcherStatHasExited(const char* stat);
 
+// The oldest child of pid, which procPath/PID/task/PID/children lists first; for darlingserver that is
+// launchd. Kernels built without CONFIG_PROC_CHILDREN have no such file: the stat of every process of
+// procPath is read for its parent and start time instead. Returns 1 with *child set, 0 when pid has no
+// child, and -1 if neither could be read. procPath is normally /proc and is injectable for host-side tests.
+int launcherFirstChild(const char* procPath, pid_t pid, pid_t* child);
+
 // Collects the pids of the processes below root in the process tree (children, their children and so
 // on, not root itself) of procPath, as /proc is, into out, which holds up to max entries. Returns the
 // number found, or -1 if the process list cannot be read. Used by the unprivileged non-root mode, where

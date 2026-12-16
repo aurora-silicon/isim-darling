@@ -767,6 +767,95 @@ bool launcherStatHasExited(const char* stat)
 	return parseStat(stat, &state, &parent) && (state == 'Z' || state == 'X');
 }
 
+// The parent and the start time (clock ticks after boot, field 22) of the process whose /proc/PID/stat
+// contents are given. After the name come the state, the parent and 17 fields before the start time.
+static bool parseStatStart(const char* stat, pid_t* parent, unsigned long long* start)
+{
+	const char* end = strrchr(stat, ')');
+	int ppid;
+
+	if (end == NULL
+		|| sscanf(end + 1, " %*c %d %*d %*d %*d %*d %*u %*u %*u %*u %*u %*u %*u %*d %*d %*d %*d %*d %*d %llu",
+			&ppid, start) != 2
+		|| ppid < 0)
+		return false;
+	*parent = (pid_t) ppid;
+	return true;
+}
+
+int launcherFirstChild(const char* procPath, pid_t pid, pid_t* child)
+{
+	char path[PATH_MAX];
+	FILE* file;
+	DIR* dir;
+	struct dirent* ent;
+	unsigned long long firstStart = 0;
+	int dirFd;
+
+	*child = 0;
+	if (snprintf(path, sizeof(path), "%s/%d/task/%d/children", procPath, (int) pid, (int) pid) >= (int) sizeof(path))
+	{
+		errno = ENAMETOOLONG;
+		return -1;
+	}
+	file = fopen(path, "re");
+	if (file != NULL)
+	{
+		// The kernel lists the children oldest first.
+		int first, got = fscanf(file, "%d", &first);
+
+		fclose(file);
+		if (got == EOF)
+			return 0;
+		if (got != 1 || first <= 0)
+		{
+			errno = EINVAL;
+			return -1;
+		}
+		*child = (pid_t) first;
+		return 1;
+	}
+
+	// Kernels built without CONFIG_PROC_CHILDREN (it comes with CONFIG_CHECKPOINT_RESTORE) have no
+	// children file. Every process names its parent in its stat; the oldest child is the one the
+	// file would list first (a tie in the start time's clock tick goes to the lower pid).
+	dir = opendir(procPath);
+	if (dir == NULL)
+		return -1;
+	dirFd = dirfd(dir);
+	while ((ent = readdir(dir)) != NULL)
+	{
+		char* endptr;
+		long candidate = strtol(ent->d_name, &endptr, 10);
+		char buffer[1024];
+		unsigned long long start;
+		pid_t parent;
+		ssize_t got;
+		int fd;
+
+		if (*endptr != '\0' || endptr == ent->d_name || candidate <= 0 || candidate > INT_MAX)
+			continue;
+		snprintf(path, sizeof(path), "%ld/stat", candidate);
+		fd = openat(dirFd, path, O_RDONLY | O_CLOEXEC);
+		if (fd < 0)
+			continue;
+		got = read(fd, buffer, sizeof(buffer) - 1);
+		close(fd);
+		if (got <= 0)
+			continue;
+		buffer[got] = '\0';
+		if (!parseStatStart(buffer, &parent, &start) || parent != pid)
+			continue;
+		if (*child == 0 || start < firstStart || (start == firstStart && candidate < *child))
+		{
+			*child = (pid_t) candidate;
+			firstStart = start;
+		}
+	}
+	closedir(dir);
+	return *child != 0 ? 1 : 0;
+}
+
 int launcherCollectDescendants(const char* procPath, pid_t root, pid_t* out, size_t max)
 {
 	enum { MAX_PROCESSES = 1 << 18 };
